@@ -15,5 +15,6 @@
     "thick":  { "h": "━", "v": "┃", "arrowRight": "▶", "arrowLeft": "◀", "arrowDown": "▼", "arrowUp": "▲", "bi": false, "open": false },
     "open":   { "h": "─", "v": "│", "arrowRight": "─", "arrowLeft": "─", "arrowDown": "│", "arrowUp": "│", "bi": false, "open": true },
     "both":   { "h": "─", "v": "│", "arrowRight": "▶", "arrowLeft": "◀", "arrowDown": "▼", "arrowUp": "▲", "bi": true,  "open": false }
-  }
+  },
+  "junctions": {"3": "└", "5": "│", "6": "┌", "7": "├", "9": "┘", "10": "─", "11": "┴", "12": "┐", "13": "┤", "14": "┬", "15": "┼"}
 }
