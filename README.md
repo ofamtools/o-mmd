@@ -1,41 +1,92 @@
-# `o-mmd` — Interactive Vim-Style Modal Mermaid & C4-Zoom Editor
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-animated-dark.svg">
+    <img alt="o-mmd" src="assets/logo-animated-light.svg" width="280">
+  </picture>
+  <br>
+  <a href="https://github.com/ofamtools/o-mmd/tags"><img alt="Latest tag" src="https://img.shields.io/github/v/tag/ofamtools/o-mmd"></a>
+  <a href="https://pkg.go.dev/ofam.dev/o-mmd"><img alt="Go Reference" src="https://pkg.go.dev/badge/ofam.dev/o-mmd.svg"></a>
+  <a href="go.mod"><img alt="Go version" src="https://img.shields.io/github/go-mod/go-version/ofamtools/o-mmd"></a>
+  <a href="LICENSE"><img alt="License" src="https://img.shields.io/github/license/ofamtools/o-mmd"></a>
+</p>
 
-An interactive terminal Mermaid editor and viewer built on **Ochazuke** and **Oden**, engineered strictly around OFAM's **data-first / blackbox**, **declarative**, and **layered separation** principles — with native **C4 hierarchical zoom-in / zoom-out** on any node.
+<p align="center">Interactive, Vim-style modal Mermaid &amp; C4-zoom diagram editor and viewer for the terminal, built on <strong>ochazuke</strong> and <strong>oden</strong>; reached in mtm as <code>mtm mmd</code>.</p>
+
+<p align="center">
+  <img alt="o-mmd interactive demo: spatial Vim navigation, C4 zoom-in with boundary ports, 3-level drill-down, side-by-side Split View, C4 Outline tree, and universal Property Inspector" src="assets/demo.gif" width="840">
+</p>
+
+`o-mmd` is an o-family diagramming tool designed strictly around **data-first / blackbox** value objects, **declarative** configuration, and **layered separation** (`domain/` → `canvas/` + `codec/` → `app/` + `cmd/o-mmd/`). Edit diagrams visually on a Unicode spatial canvas or directly in raw Mermaid/JSONC source with full Vim motions — and **zoom into any rectangle** to drill down through C4 architectural levels while keeping `.mmd` files 100% valid standard Mermaid.
+
+- **ochazuke** owns the modal key engine, `ViewNode` renderer, `widgets/input` Vim editor, `widgets/tree` outline, `widgets/form`, and single reusable `ui.KindOverlay` modal.
+- **oden** owns subcommand dispatch, help, and family discovery (`o mmd` / `mtm mmd`).
+- **o-mermaid** *(optional)* handles SVG, PNG, and HTML export when installed on `PATH`.
+
+---
+
+## Screenshots
+
+| Visual Canvas (Level 1 · System Context) | C4 Zoom-In + Boundary Ports (Level 2 · Containers) |
+| :---: | :---: |
+| ![Visual Canvas](assets/screenshot-visual.png) | ![C4 Zoom-In](assets/screenshot-zoom.png) |
+| **Split View (Visual Canvas \| Live Raw Source)** | **Universal Property Inspector Overlay** |
+| ![Split View](assets/screenshot-split.png) | ![Property Inspector](assets/screenshot-inspector.png) |
+
+<p align="center">
+  <img alt="3-pane C4 Workspace: C4 Outline Tree, Visual Canvas, and Live Raw Source" src="assets/screenshot-outline.png" width="840">
+  <br>
+  <em>Three-pane C4 workspace: hierarchical C4 Outline tree (<code>zt</code>), spatial Visual Canvas, and live Raw Source (<code>V</code>).</em>
+</p>
+
+---
+
+## Install
+
+Requires Go 1.26+.
+
+```sh
+go install ofam.dev/oden/cmd/o@latest       # oden's o: `o mmd` runs o-mmd
+go install ofam.dev/o-mmd/cmd/o-mmd@latest
+```
+
+From a checkout:
+
+```sh
+GOWORK=off GOFLAGS=-trimpath go build -o ~/bin/o-mmd ./cmd/o-mmd
+```
+
+With `o-mmd` on `PATH`, run `o-mmd` directly, via `o mmd`, or inside Matomeru as `mtm mmd`.
 
 ---
 
 ## Quick Start
 
-`o-mmd` is installed at `~/bin/o-mmd` (`v0.1.0`).
-
 ```sh
-# Launch interactive TUI on the 3-level C4 Order Fulfillment example
-o-mmd ~/proj/o-mmd/examples/c4-architecture.mmd
+# Launch interactive TUI on the 3-level C4 Order Fulfillment sample (or omit FILE for built-in starter)
+o-mmd examples/c4-architecture.mmd
 
-# Open the structured JSONC format (.ommd)
-o-mmd ~/proj/o-mmd/examples/c4-architecture.ommd
-
-# Launch with no arguments to explore the built-in 3-level C4 starter diagram
-o-mmd
+# Open the structured JSONC (.ommd) format
+o-mmd examples/c4-architecture.ommd
 
 # Render Unicode C4 diagrams straight to stdout (root or any zoomed path)
-o-mmd render ~/proj/o-mmd/examples/c4-architecture.mmd
-o-mmd render ~/proj/o-mmd/examples/c4-architecture.mmd --path orders
-o-mmd render ~/proj/o-mmd/examples/c4-architecture.mmd --path orders/intake
+o-mmd render examples/c4-architecture.mmd
+o-mmd render examples/c4-architecture.mmd --path orders
+o-mmd render examples/c4-architecture.mmd --path orders/intake
 
 # Inspect hierarchy, validate, and export projections
-o-mmd outline ~/proj/o-mmd/examples/c4-architecture.mmd --format table
-o-mmd check ~/proj/o-mmd/examples/c4-architecture.mmd
-o-mmd export ~/proj/o-mmd/examples/c4-architecture.mmd --kind level --path orders
-o-mmd export ~/proj/o-mmd/examples/c4-architecture.mmd --kind flatten
-o-mmd export ~/proj/o-mmd/examples/c4-architecture.mmd --kind markdown
+o-mmd outline examples/c4-architecture.mmd --format table
+o-mmd check examples/c4-architecture.mmd
+o-mmd export examples/c4-architecture.mmd --kind level --path orders
+o-mmd export examples/c4-architecture.mmd --kind flatten
+o-mmd export examples/c4-architecture.mmd --kind markdown
+o-mmd --smoke
 ```
 
 ---
 
 ## Dual Editing Modes & Vim Keybindings
 
-Every keybinding lives in declarative JSONC ([`app/config/bindings.json`](app/config/bindings.json)), guarded by truthful read-only `Facts`.
+Every mode, keybinding, theme token, and UI opt-out lives in embedded declarative JSONC ([`app/config/`](app/config/bindings.json)) guarded by truthful read-only `Facts`.
 
 ### Visual Canvas Mode (`normal`)
 
@@ -54,7 +105,7 @@ Every keybinding lives in declarative JSONC ([`app/config/bindings.json`](app/co
 | `c` | Enter **Connect Mode** (`h/j/k/l` pick target, `Enter` link, `Esc` cancel) |
 | `C` | Cycle edge style (`arrow` → `dotted` → `thick` → `open` → `bidirectional`) |
 | `i` | Quick inline label edit |
-| `e` / `E` | Open **Universal Property Inspector** overlay (all properties editable, including `id`, `shape`, `class`, `childLink`, and custom props) |
+| `e` / `E` | Open **Universal Property Inspector** overlay (`id`, `label`, `shape`, `class`, `childLink`, custom props) |
 | `s` / `t` | Cycle node shape / C4 semantic class (`app` / `biz` / `dat`) |
 | `D` / `T` | Cycle level flow direction (`TD`/`LR`/`BT`/`RL`) / theme (`c4-midnight`, `c4-paper`, presets) |
 | `dd` / `x` | Delete selected node |
@@ -68,13 +119,13 @@ Every keybinding lives in declarative JSONC ([`app/config/bindings.json`](app/co
 | Key | Action |
 | --- | --- |
 | `v` (from Visual) | Switch to **Raw Source Mode** (`ochazuke/widgets/input` full Vim modal editor: `i`/`a`/`w`/`dw`/`ciw`/`dd`/`yy`/`p`/`u`/`.`/surround) |
-| `V` | Toggle side-by-side **Split View** (`Visual Canvas | Raw Source`) with live bidirectional sync |
+| `V` | Toggle side-by-side **Split View** (`Visual Canvas \| Raw Source`) with live bidirectional sync |
 | `Tab` / `q` / `gv` (in Raw Normal) | Return to Visual Canvas Mode |
 | Live Diagnostics | Half-typed syntax errors show line-numbered diagnostics without wiping the last valid Visual Canvas |
 
 ---
 
-## `o-mmd` Architecture (Data-First, Four Strictly Separated Layers)
+## Architecture (Data-First, Four Strictly Separated Layers)
 
 ```mermaid
 flowchart LR
@@ -133,11 +184,11 @@ flowchart TD
 
 ### 2. Application Logic & Core Engines
 
-| Component | Purpose | Boundary Enforcement |
+| Component | Purpose | Mechanical Guardrails (`hygiene_test.go`) |
 | --- | --- | --- |
-| Pure Domain Model (`domain/`) | Immutable `Diagram`, `Level`, `Node`, `Edge`, `Group`, `BoundaryPort`, `History`, copy-on-write mutations | Stdlib only (`TestDependencyBoundaries`) |
-| Spatial Canvas (`canvas/`) | Sugiyama layered layout (`TD`/`LR`/`BT`/`RL`), orthogonal routing, spatial `Neighbor`, ANSI `Render` | Zero Mermaid/C4 terms (`TestCanvasDomainPurity`) |
-| Pluggable Codecs (`codec/`) | `.mmd` (`%% @zoom-begin`/`@zoom-file`/`@prop`), `.ommd` JSONC, flattened/markdown/`o-mermaid` exports | Imports only `domain/` + `ochazuke/config` |
+| Pure Domain Model (`domain/`) | Immutable `Diagram`, `Level`, `Node`, `Edge`, `Group`, `BoundaryPort`, `History`, copy-on-write mutations | Stdlib only (`TestDependencyBoundaries`) + compile-time `contract_test.go` |
+| Spatial Canvas (`canvas/`) | Sugiyama layered layout (`TD`/`LR`/`BT`/`RL`), orthogonal routing, spatial `Neighbor`, ANSI `Render` | Zero Mermaid/C4 vocabulary (`TestCanvasDomainPurity`) + `contract_test.go` |
+| Pluggable Codecs (`codec/`) | `.mmd` (`%% @zoom-begin`/`@zoom-file`/`@prop`), `.ommd` JSONC, flattened/markdown/`o-mermaid` exports | Imports only `domain/` + `ochazuke/config` + `contract_test.go` |
 | Ochazuke Shell & CLI (`app/`, `cmd/o-mmd/`) | Pure `ViewNode` presenter, single reusable `ui.KindOverlay` modal, Vim `widgets/input`, Oden CLI verbs | `TestNoCustomModals`, `TestConfigInvariants`, `TestModalIsolationInvariant` |
 
 ---
@@ -170,9 +221,12 @@ When you zoom **into** `Order Fulfillment` (`Enter`), `o-mmd` derives **Boundary
 
 ---
 
-## Live Progressive C4 Export Preview
+## Progressive C4 Export Preview
 
 Generated directly by `o-mmd export examples/c4-architecture.mmd --kind markdown`:
+
+<details>
+<summary><strong>Expand all 3 progressive Mermaid C4 levels</strong></summary>
 
 ### Level 1: Root (System Context)
 
@@ -225,6 +279,8 @@ flowchart TD
   classDef dat fill:#065f46,stroke:#34d399,stroke-width:2px,color:#d1fae5
 ```
 
+</details>
+
 ---
 
 ## Atomic CLI Reference
@@ -240,4 +296,14 @@ o-mmd zoom open FILE --id dispatch --path orders
 o-mmd zoom nest FILE --target orders --nodes "a,b"
 o-mmd zoom promote FILE --id dispatch --path orders
 o-mmd export FILE --kind svg --theme tokyo-night --output ./out.svg   # delegates to o-mermaid
+```
+
+## Verification & Regenerating Assets
+
+```sh
+GOWORK=off GOFLAGS=-trimpath go test -race ./...
+GOWORK=off GOFLAGS=-trimpath go vet ./...
+o-mmd --smoke
+python3 docs/logo/build.py     # regenerate SVG icon & wordmark set
+vhs docs/vhs/demo.tape         # regenerate assets/demo.gif
 ```
