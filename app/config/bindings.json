@@ -93,7 +93,7 @@
   { "mode": "modal", "keys": ["k"], "when": "!facts.editing", "command": "motion.up", "hint": "prev" },
   { "mode": "modal", "keys": ["tab"], "command": "motion.down" },
   { "mode": "modal", "keys": ["shift+tab"], "command": "motion.up" },
-  { "mode": "modal", "keys": [" "], "when": "!facts.editing", "command": "form.toggle", "hint": "toggle" },
+  { "mode": "modal", "keys": ["space"], "when": "!facts.editing", "command": "form.toggle", "hint": "toggle" },
   { "mode": "modal", "keys": ["h"], "when": "!facts.editing", "command": "form.cycle", "args": { "dir": -1 } },
   { "mode": "modal", "keys": ["l"], "when": "!facts.editing", "command": "form.cycle", "args": { "dir": 1 } }
 ]

@@ -1,0 +1,246 @@
+{
+  "dialect": "flowchart",
+  "direction": "LR",
+  "root": {
+    "direction": "LR",
+    "order": [
+      "shop",
+      "orders",
+      "warehouse",
+      "receipts"
+    ],
+    "nodes": {
+      "orders": {
+        "id": "orders",
+        "label": "Order Fulfillment",
+        "shape": "rect",
+        "class": "biz",
+        "props": {
+          "c4Role": "System",
+          "description": "Validates, prices, and dispatches customer orders"
+        },
+        "children": {
+          "direction": "LR",
+          "order": [
+            "request",
+            "intake",
+            "dispatch",
+            "ledger",
+            "publisher"
+          ],
+          "nodes": {
+            "dispatch": {
+              "id": "dispatch",
+              "label": "Dispatch Rules",
+              "shape": "rect",
+              "class": "biz",
+              "props": {
+                "c4Role": "Container"
+              }
+            },
+            "intake": {
+              "id": "intake",
+              "label": "Order Intake",
+              "shape": "rect",
+              "class": "app",
+              "props": {
+                "c4Role": "Container"
+              },
+              "children": {
+                "direction": "TD",
+                "order": [
+                  "decode",
+                  "check",
+                  "snapshot"
+                ],
+                "nodes": {
+                  "check": {
+                    "id": "check",
+                    "label": "Check Order Rules",
+                    "shape": "rect",
+                    "class": "biz"
+                  },
+                  "decode": {
+                    "id": "decode",
+                    "label": "Decode Request",
+                    "shape": "rect",
+                    "class": "app"
+                  },
+                  "snapshot": {
+                    "id": "snapshot",
+                    "label": "Validated Order",
+                    "shape": "stadium",
+                    "class": "dat"
+                  }
+                },
+                "edges": [
+                  {
+                    "id": "e1",
+                    "from": "decode",
+                    "to": "check",
+                    "label": "parsed order",
+                    "kind": "arrow"
+                  },
+                  {
+                    "id": "e2",
+                    "from": "check",
+                    "to": "snapshot",
+                    "label": "accept",
+                    "kind": "arrow"
+                  }
+                ]
+              }
+            },
+            "ledger": {
+              "id": "ledger",
+              "label": "Order Ledger",
+              "shape": "stadium",
+              "class": "dat"
+            },
+            "publisher": {
+              "id": "publisher",
+              "label": "Receipt Publisher",
+              "shape": "rect",
+              "class": "app"
+            },
+            "request": {
+              "id": "request",
+              "label": "Order Request",
+              "shape": "stadium",
+              "class": "dat"
+            }
+          },
+          "edges": [
+            {
+              "id": "e1",
+              "from": "request",
+              "to": "intake",
+              "label": "raw order",
+              "kind": "arrow"
+            },
+            {
+              "id": "e2",
+              "from": "intake",
+              "to": "dispatch",
+              "label": "validated order",
+              "kind": "arrow"
+            },
+            {
+              "id": "e3",
+              "from": "dispatch",
+              "to": "ledger",
+              "label": "record",
+              "kind": "dotted"
+            },
+            {
+              "id": "e4",
+              "from": "ledger",
+              "to": "publisher",
+              "label": "order event",
+              "kind": "arrow"
+            },
+            {
+              "id": "e5",
+              "from": "publisher",
+              "to": "ledger",
+              "label": "record receipt",
+              "kind": "dotted"
+            }
+          ],
+          "groups": [
+            {
+              "id": "processing",
+              "label": "Order Processing",
+              "nodeIDs": [
+                "intake",
+                "dispatch"
+              ]
+            }
+          ]
+        }
+      },
+      "receipts": {
+        "id": "receipts",
+        "label": "Receipt Archive",
+        "shape": "stadium",
+        "class": "dat",
+        "props": {
+          "c4Role": "Data store"
+        }
+      },
+      "shop": {
+        "id": "shop",
+        "label": "Storefront",
+        "shape": "rect",
+        "class": "app",
+        "props": {
+          "c4Role": "External system"
+        }
+      },
+      "warehouse": {
+        "id": "warehouse",
+        "label": "Warehouse",
+        "shape": "rect",
+        "class": "app",
+        "props": {
+          "c4Role": "External system"
+        }
+      }
+    },
+    "edges": [
+      {
+        "id": "e1",
+        "from": "shop",
+        "to": "orders",
+        "label": "submit order",
+        "kind": "arrow"
+      },
+      {
+        "id": "e2",
+        "from": "orders",
+        "to": "warehouse",
+        "label": "request shipment",
+        "kind": "thick"
+      },
+      {
+        "id": "e3",
+        "from": "orders",
+        "to": "receipts",
+        "label": "save receipt",
+        "kind": "dotted"
+      }
+    ]
+  },
+  "classes": {
+    "app": {
+      "name": "app",
+      "description": "Application Logic (fixed mechanics that rarely change)",
+      "defaultShape": "rect",
+      "fill": "#1e3a8a",
+      "stroke": "#38bdf8",
+      "strokeWidth": "2px",
+      "color": "#ffffff",
+      "tone": "class.app"
+    },
+    "biz": {
+      "name": "biz",
+      "description": "Business Logic (dynamic phases, configs \u0026 rules per run)",
+      "defaultShape": "rect",
+      "fill": "#92400e",
+      "stroke": "#f59e0b",
+      "strokeWidth": "2px",
+      "color": "#fef3c7",
+      "tone": "class.biz"
+    },
+    "dat": {
+      "name": "dat",
+      "description": "Data (values \u0026 snapshots handed from step to step)",
+      "defaultShape": "stadium",
+      "fill": "#065f46",
+      "stroke": "#34d399",
+      "strokeWidth": "2px",
+      "color": "#d1fae5",
+      "tone": "class.dat"
+    }
+  }
+}

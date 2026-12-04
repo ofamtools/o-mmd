@@ -1,0 +1,45 @@
+flowchart LR
+  %% Order Fulfillment Platform — 3-level C4 architecture (Context -> Container -> Component)
+  shop["Storefront"]:::app
+  %% @prop shop c4Role="External system"
+  orders["Order Fulfillment"]:::biz
+  %% @prop orders c4Role="System"
+  %% @prop orders description="Validates, prices, and dispatches customer orders"
+  warehouse["Warehouse"]:::app
+  %% @prop warehouse c4Role="External system"
+  receipts(["Receipt Archive"]):::dat
+  %% @prop receipts c4Role="Data store"
+  shop -->|submit order| orders
+  orders ==>|request shipment| warehouse
+  orders -.->|save receipt| receipts
+
+  %% @zoom-begin orders
+  %% flowchart LR
+  %%   request(["Order Request"]):::dat
+  %%   subgraph processing ["Order Processing"]
+  %%     intake["Order Intake"]:::app
+  %%     %% @prop intake c4Role="Container"
+  %%     dispatch["Dispatch Rules"]:::biz
+  %%     %% @prop dispatch c4Role="Container"
+  %%   end
+  %%   ledger(["Order Ledger"]):::dat
+  %%   publisher["Receipt Publisher"]:::app
+  %%   request -->|raw order| intake
+  %%   intake -->|validated order| dispatch
+  %%   dispatch -.->|record| ledger
+  %%   ledger -->|order event| publisher
+  %%   publisher -.->|record receipt| ledger
+  %%
+  %%   %% @zoom-begin intake
+  %%   %% flowchart TD
+  %%   %%   decode["Decode Request"]:::app
+  %%   %%   check["Check Order Rules"]:::biz
+  %%   %%   snapshot(["Validated Order"]):::dat
+  %%   %%   decode -->|parsed order| check
+  %%   %%   check -->|accept| snapshot
+  %%   %% @zoom-end intake
+  %% @zoom-end orders
+
+  classDef app fill:#1e3a8a,stroke:#38bdf8,stroke-width:2px,color:#ffffff
+  classDef biz fill:#92400e,stroke:#f59e0b,stroke-width:2px,color:#fef3c7
+  classDef dat fill:#065f46,stroke:#34d399,stroke-width:2px,color:#d1fae5

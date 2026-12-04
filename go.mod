@@ -2,7 +2,11 @@ module ofam.dev/o-mmd
 
 go 1.26.0
 
-require ofam.dev/ochazuke v1.33.0
+require (
+	charm.land/bubbletea/v2 v2.1.0
+	ofam.dev/ochazuke v1.33.0
+	ofam.dev/oden v1.1.0
+)
 
 require (
 	charm.land/lipgloss/v2 v2.0.6 // indirect
