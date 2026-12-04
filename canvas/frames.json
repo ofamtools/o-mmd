@@ -1,0 +1,19 @@
+{
+  "frames": {
+    "rect":     { "tl": "┌", "t": "─", "tr": "┐", "l": "│", "r": "│", "bl": "└", "b": "─", "br": "┘" },
+    "rounded":  { "tl": "╭", "t": "─", "tr": "╮", "l": "│", "r": "│", "bl": "╰", "b": "─", "br": "╯" },
+    "pill":     { "tl": "╭", "t": "─", "tr": "╮", "l": "(", "r": ")", "bl": "╰", "b": "─", "br": "╯" },
+    "diamond":  { "tl": "◇", "t": "─", "tr": "◇", "l": "⟨", "r": "⟩", "bl": "◇", "b": "─", "br": "◇" },
+    "cylinder": { "tl": "╭", "t": "═", "tr": "╮", "l": "│", "r": "│", "bl": "╰", "b": "═", "br": "╯" },
+    "double":   { "tl": "╔", "t": "═", "tr": "╗", "l": "║", "r": "║", "bl": "╚", "b": "═", "br": "╝" },
+    "circle":   { "tl": "╭", "t": "─", "tr": "╮", "l": "◯", "r": "◯", "bl": "╰", "b": "─", "br": "╯" },
+    "hex":      { "tl": "⬡", "t": "─", "tr": "⬡", "l": "⟨", "r": "⟩", "bl": "⬡", "b": "─", "br": "⬡" }
+  },
+  "links": {
+    "solid":  { "h": "─", "v": "│", "arrowRight": "▶", "arrowLeft": "◀", "arrowDown": "▼", "arrowUp": "▲", "bi": false, "open": false },
+    "dotted": { "h": "┄", "v": "┆", "arrowRight": "▶", "arrowLeft": "◀", "arrowDown": "▼", "arrowUp": "▲", "bi": false, "open": false },
+    "thick":  { "h": "━", "v": "┃", "arrowRight": "▶", "arrowLeft": "◀", "arrowDown": "▼", "arrowUp": "▲", "bi": false, "open": false },
+    "open":   { "h": "─", "v": "│", "arrowRight": "─", "arrowLeft": "─", "arrowDown": "│", "arrowUp": "│", "bi": false, "open": true },
+    "both":   { "h": "─", "v": "│", "arrowRight": "▶", "arrowLeft": "◀", "arrowDown": "▼", "arrowUp": "▲", "bi": true,  "open": false }
+  }
+}

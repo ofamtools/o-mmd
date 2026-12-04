@@ -1,0 +1,42 @@
+[
+  {
+    "id": "arrow",
+    "label": "Arrow",
+    "token": "-->",
+    "labeledPrefix": "-->|",
+    "labeledSuffix": "|",
+    "linkStyle": "solid"
+  },
+  {
+    "id": "dotted",
+    "label": "Dotted Arrow",
+    "token": "-.->",
+    "labeledPrefix": "-.->|",
+    "labeledSuffix": "|",
+    "linkStyle": "dotted"
+  },
+  {
+    "id": "thick",
+    "label": "Thick Arrow",
+    "token": "==>",
+    "labeledPrefix": "==>|",
+    "labeledSuffix": "|",
+    "linkStyle": "thick"
+  },
+  {
+    "id": "open",
+    "label": "Open Link",
+    "token": "---",
+    "labeledPrefix": "---|",
+    "labeledSuffix": "|",
+    "linkStyle": "open"
+  },
+  {
+    "id": "bidirectional",
+    "label": "Bidirectional",
+    "token": "<-->",
+    "labeledPrefix": "<-->|",
+    "labeledSuffix": "|",
+    "linkStyle": "both"
+  }
+]

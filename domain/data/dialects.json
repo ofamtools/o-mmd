@@ -1,0 +1,10 @@
+[
+  {
+    "id": "flowchart",
+    "label": "Flowchart / C4 Zoom",
+    "header": "flowchart",
+    "aliases": ["graph"],
+    "directions": ["TD", "LR", "BT", "RL"],
+    "defaultDirection": "TD"
+  }
+]
