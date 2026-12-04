@@ -1,0 +1,6 @@
+[
+  { "name": "normal" },
+  { "name": "raw", "passthrough": true },
+  { "name": "connect" },
+  { "name": "modal", "passthrough": true }
+]

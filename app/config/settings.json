@@ -1,0 +1,12 @@
+// Default opt-out settings for o-mmd. Every UI/layout behavior is data-driven.
+{
+  "splitView": false,
+  "splitRatio": 0.58,
+  "showOutline": false,
+  "outlineRatio": 0.24,
+  "showBoundaryPorts": true,
+  "showZoomBadges": true,
+  "direction": "TD",
+  "density": "balanced",
+  "theme": "c4-midnight"
+}
