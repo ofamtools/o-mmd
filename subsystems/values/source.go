@@ -21,7 +21,7 @@ func (s Source) Format() Format     { return s.format }
 func (s Source) Bytes() []byte      { return slices.Clone(s.bytes) }
 
 // Sources holds a root and its loaded source units, indexed by canonical
-// identity. Additional diagnostics describe source loading and includes.
+// identity and lexical aliases. Diagnostics describe source loading and includes.
 type Sources struct {
 	root        Source
 	inputs      map[locationIdentity]Source
@@ -47,16 +47,31 @@ func (s Sources) Get(location Location) (Source, bool) {
 // Put publishes a source in a new snapshot. Replacing the root's canonical
 // identity also updates Root.
 func (s Sources) Put(source Source) Sources {
+	key := source.Location().identity()
+	s = s.withLookup(key, source)
+	if key == s.root.Location().identity() {
+		s.root = source
+	}
+	return s
+}
+
+// WithAlias adds a lexical lookup for a loaded source in a new snapshot.
+// Canonical lookups take precedence over aliases at the same location.
+func (s Sources) WithAlias(alias Location, source Source) Sources {
+	key := alias.identity()
+	if current, ok := s.inputs[key]; ok && current.Location().identity() == key {
+		return s
+	}
+	return s.withLookup(key, source)
+}
+
+func (s Sources) withLookup(key locationIdentity, source Source) Sources {
 	inputs := maps.Clone(s.inputs)
 	if inputs == nil {
 		inputs = make(map[locationIdentity]Source)
 	}
-	key := source.Location().identity()
 	inputs[key] = source
 	s.inputs = inputs
-	if key == s.root.Location().identity() {
-		s.root = source
-	}
 	return s
 }
 

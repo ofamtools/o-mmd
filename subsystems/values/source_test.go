@@ -49,6 +49,41 @@ func TestSourcesDetachBytesAndPublishCanonicalUnits(t *testing.T) {
 	}
 }
 
+func TestSourcesWithAliasPreservesCanonicalIdentity(t *testing.T) {
+	rootLocation := values.NewLocation("file", "/root.mmd", "./root.mmd")
+	canonical := values.NewLocation("file", "/shared/detail.mmd", "../shared/detail.mmd")
+	alias := values.NewLocation("file", "/links/detail.mmd", "links/detail.mmd")
+	format := values.NewFormat("mermaid", values.Definition{})
+	root := values.NewSource(rootLocation, format, []byte("root"))
+	linked := values.NewSource(canonical, format, []byte("linked"))
+	sources := values.NewSources(root, []values.Source{linked}, nil)
+
+	updated := sources.WithAlias(alias, linked).
+		WithAlias(rootLocation, linked).
+		WithAlias(canonical, root)
+
+	for _, lookup := range []struct {
+		key  values.Location
+		want values.Source
+	}{
+		{alias, linked},
+		{canonical, linked},
+		{rootLocation, root},
+	} {
+		got, ok := updated.Get(lookup.key)
+		if !ok || got.Location() != lookup.want.Location() ||
+			got.Format().Key() != format.Key() || string(got.Bytes()) != string(lookup.want.Bytes()) {
+			t.Errorf("lookup %q = %v, %v, want %v", lookup.key.Key(), got, ok, lookup.want)
+		}
+	}
+	if got := updated.Root(); got.Location() != rootLocation || string(got.Bytes()) != "root" {
+		t.Errorf("root = %v, want original root", got)
+	}
+	if _, ok := sources.Get(alias); ok {
+		t.Error("original snapshot gained an alias")
+	}
+}
+
 func TestGeometryAndClusterOwnCollections(t *testing.T) {
 	ref := values.NewRef("pane", "canvas", values.Path{})
 	rect := values.NewRect(values.Point{X: 2, Y: -3}, values.Size{Width: 4, Height: 5})
