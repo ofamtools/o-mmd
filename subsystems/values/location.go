@@ -17,10 +17,14 @@ func (l Location) Key() string    { return l.key }
 func (l Location) Origin() string { return l.origin }
 
 func (l Location) identity() locationIdentity {
-	return locationIdentity{kind: l.kind, key: l.key}
+	return newLocationIdentity(l.kind, l.key)
 }
 
 type locationIdentity struct {
 	kind string
 	key  string
+}
+
+func newLocationIdentity(kind, key string) locationIdentity {
+	return locationIdentity{kind: kind, key: key}
 }

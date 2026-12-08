@@ -119,10 +119,13 @@ func NewSpan(location Location, start, end Point) Span {
 
 // NewSpanWithOffsets also retains exact byte offsets within the source.
 func NewSpanWithOffsets(location Location, start, end Point, startOffset, endOffset int) Span {
-	span := NewSpan(location, start, end)
-	span.offsets = [2]int{startOffset, endOffset}
-	span.hasOffsets = true
-	return span
+	return Span{
+		location:   location,
+		start:      start,
+		end:        end,
+		offsets:    [2]int{startOffset, endOffset},
+		hasOffsets: true,
+	}
 }
 
 func (s Span) Location() Location { return s.location }

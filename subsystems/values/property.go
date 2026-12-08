@@ -33,6 +33,14 @@ type propertyReference struct {
 	length  int
 }
 
+func newPropertyReference(value reflect.Value) propertyReference {
+	length := 0
+	if value.Kind() == reflect.Slice {
+		length = value.Len()
+	}
+	return propertyReference{typ: value.Type(), pointer: value.Pointer(), length: length}
+}
+
 type propertyCopies map[propertyReference]reflect.Value
 
 func (copies propertyCopies) clone(value reflect.Value) reflect.Value {
@@ -61,10 +69,7 @@ func (copies propertyCopies) cloneReference(value reflect.Value) reflect.Value {
 	if value.IsNil() {
 		return value
 	}
-	ref := propertyReference{typ: value.Type(), pointer: value.Pointer()}
-	if value.Kind() == reflect.Slice {
-		ref.length = value.Len()
-	}
+	ref := newPropertyReference(value)
 	if out, found := copies[ref]; found {
 		return out
 	}
