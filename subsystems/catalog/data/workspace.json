@@ -1,0 +1,1733 @@
+{
+  "name": "workspace-actions",
+  "priority": 1,
+  "entries": [
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "help.toggle"
+      },
+      "properties": {
+        "steps": [
+          {
+            "action": "overlay.close",
+            "when": "facts.overlay == \"help\""
+          },
+          {
+            "action": "overlay.open",
+            "args": {
+              "overlay": "help"
+            },
+            "when": "facts.overlay != \"help\""
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "palette.open"
+      },
+      "properties": {
+        "steps": [
+          {
+            "action": "overlay.open",
+            "args": {
+              "overlay": "palette"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "export.open"
+      },
+      "properties": {
+        "steps": [
+          {
+            "action": "overlay.open",
+            "args": {
+              "overlay": "export"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "node.edit.label"
+      },
+      "properties": {
+        "steps": [
+          {
+            "action": "overlay.open",
+            "args": {
+              "overlay": "label"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "node.edit.props"
+      },
+      "properties": {
+        "steps": [
+          {
+            "action": "overlay.open",
+            "args": {
+              "overlay": "props"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "focus.cycle"
+      },
+      "properties": {
+        "steps": [
+          {
+            "action": "native.run",
+            "args": {
+              "command": "focus.next"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "focus.cycle.prev"
+      },
+      "properties": {
+        "steps": [
+          {
+            "action": "native.run",
+            "args": {
+              "command": "focus.prev"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "focus.canvas"
+      },
+      "properties": {
+        "steps": [
+          {
+            "action": "native.run",
+            "args": {
+              "command": "focus.to",
+              "id": "canvas"
+            }
+          },
+          {
+            "action": "native.run",
+            "args": {
+              "command": "mode.set",
+              "mode": "normal"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "mode.raw"
+      },
+      "properties": {
+        "steps": [
+          {
+            "action": "native.run",
+            "args": {
+              "command": "focus.to",
+              "id": "raw"
+            }
+          },
+          {
+            "action": "native.run",
+            "args": {
+              "command": "mode.set",
+              "mode": "raw"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "mode.visual"
+      },
+      "properties": {
+        "steps": [
+          {
+            "action": "native.run",
+            "args": {
+              "command": "focus.to",
+              "id": "canvas"
+            }
+          },
+          {
+            "action": "native.run",
+            "args": {
+              "command": "mode.set",
+              "mode": "normal"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "view.split.toggle"
+      },
+      "properties": {
+        "steps": [
+          {
+            "action": "setting.toggle",
+            "args": {
+              "key": "splitView"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "view.outline.toggle"
+      },
+      "properties": {
+        "steps": [
+          {
+            "action": "setting.toggle",
+            "args": {
+              "key": "showOutline"
+            }
+          },
+          {
+            "action": "native.run",
+            "args": {
+              "command": "focus.to",
+              "id": "outline"
+            },
+            "when": "!facts.showOutline"
+          },
+          {
+            "action": "native.run",
+            "args": {
+              "command": "mode.set",
+              "mode": "normal"
+            },
+            "when": "!facts.showOutline"
+          },
+          {
+            "action": "native.run",
+            "args": {
+              "command": "focus.to",
+              "id": "canvas"
+            },
+            "when": "facts.showOutline && facts.focusedId == \"outline\""
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "view.ports.toggle"
+      },
+      "properties": {
+        "steps": [
+          {
+            "action": "setting.toggle",
+            "args": {
+              "key": "showBoundaryPorts"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "view.badges.toggle"
+      },
+      "properties": {
+        "steps": [
+          {
+            "action": "setting.toggle",
+            "args": {
+              "key": "showZoomBadges"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "view.theme.cycle"
+      },
+      "properties": {
+        "steps": [
+          {
+            "action": "setting.cycle",
+            "args": {
+              "key": "theme",
+              "choicesKind": "theme"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "diagram.direction.cycle"
+      },
+      "properties": {
+        "steps": [
+          {
+            "action": "property.cycle",
+            "args": {
+              "scope": "level",
+              "key": "direction",
+              "choices": [
+                "TD",
+                "LR",
+                "BT",
+                "RL"
+              ]
+            }
+          },
+          {
+            "action": "viewport.center"
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "history.undo"
+      },
+      "properties": {
+        "steps": [
+          {
+            "action": "document.history",
+            "args": {
+              "direction": "undo"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "history.redo"
+      },
+      "properties": {
+        "steps": [
+          {
+            "action": "document.history",
+            "args": {
+              "direction": "redo"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "file.save"
+      },
+      "properties": {
+        "steps": [
+          {
+            "action": "document.save"
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "canvas.nav"
+      },
+      "properties": {
+        "steps": [
+          {
+            "action": "location.neighbor"
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "canvas.pan"
+      },
+      "properties": {
+        "steps": [
+          {
+            "action": "viewport.pan"
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "canvas.center"
+      },
+      "properties": {
+        "steps": [
+          {
+            "action": "viewport.center"
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "node.nudge"
+      },
+      "properties": {
+        "steps": [
+          {
+            "action": "property.adjust",
+            "args": {
+              "x": "offsetX",
+              "y": "offsetY"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "zoom.in"
+      },
+      "properties": {
+        "steps": [
+          {
+            "action": "location.enter",
+            "args": {
+              "create": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "zoom.out"
+      },
+      "properties": {
+        "steps": [
+          {
+            "action": "location.exit"
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "zoom.root"
+      },
+      "properties": {
+        "steps": [
+          {
+            "action": "location.root"
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "outline.jump"
+      },
+      "properties": {
+        "steps": [
+          {
+            "action": "location.jump"
+          },
+          {
+            "action": "native.run",
+            "args": {
+              "command": "focus.to",
+              "id": "canvas"
+            }
+          },
+          {
+            "action": "native.run",
+            "args": {
+              "command": "mode.set",
+              "mode": "normal"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "node.promote"
+      },
+      "properties": {
+        "steps": [
+          {
+            "action": "property.mutate",
+            "args": {
+              "verb": "promote-out"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "node.delete"
+      },
+      "properties": {
+        "steps": [
+          {
+            "action": "property.mutate",
+            "args": {
+              "verb": "remove"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "node.add"
+      },
+      "properties": {
+        "steps": [
+          {
+            "action": "entity.insert",
+            "args": {
+              "kind": "node",
+              "prefix": "n",
+              "labelPrefix": "Node ",
+              "properties": {
+                "shape": "rect",
+                "class": "app"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "node.add.linked"
+      },
+      "properties": {
+        "steps": [
+          {
+            "action": "entity.insert",
+            "args": {
+              "kind": "node",
+              "prefix": "n",
+              "labelPrefix": "Node ",
+              "properties": {
+                "shape": "rect",
+                "class": "app"
+              },
+              "link": "arrow"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "edge.connect.start"
+      },
+      "properties": {
+        "steps": [
+          {
+            "action": "connection.begin"
+          },
+          {
+            "action": "native.run",
+            "args": {
+              "command": "mode.set",
+              "mode": "connect"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "edge.connect.commit"
+      },
+      "properties": {
+        "steps": [
+          {
+            "action": "native.run",
+            "args": {
+              "command": "mode.set",
+              "mode": "normal"
+            }
+          },
+          {
+            "action": "connection.complete",
+            "args": {
+              "kind": "arrow"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "edge.connect.cancel"
+      },
+      "properties": {
+        "steps": [
+          {
+            "action": "connection.cancel"
+          },
+          {
+            "action": "native.run",
+            "args": {
+              "command": "mode.set",
+              "mode": "normal"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "edge.kind.cycle"
+      },
+      "properties": {
+        "steps": [
+          {
+            "action": "property.cycle",
+            "args": {
+              "scope": "outgoing",
+              "key": "kind",
+              "choicesKind": "edge-kind"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "node.shape.cycle"
+      },
+      "properties": {
+        "steps": [
+          {
+            "action": "property.cycle",
+            "args": {
+              "key": "shape",
+              "choicesKind": "shape"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "node.class.cycle"
+      },
+      "properties": {
+        "steps": [
+          {
+            "action": "property.cycle",
+            "args": {
+              "key": "class",
+              "choicesKind": "preset"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "raw.key"
+      },
+      "properties": {
+        "steps": [
+          {
+            "action": "widget.handle",
+            "args": {
+              "command": "input.key"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "modal.key"
+      },
+      "properties": {
+        "steps": [
+          {
+            "action": "widget.text"
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "modal.submit"
+      },
+      "properties": {
+        "steps": [
+          {
+            "action": "overlay.submit",
+            "when": "facts.overlayWidget == \"form\""
+          },
+          {
+            "action": "overlay.close",
+            "when": "facts.overlayWidget == \"markdown\""
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "modal.escape"
+      },
+      "properties": {
+        "steps": [
+          {
+            "action": "widget.handle",
+            "args": {
+              "command": "form.stop"
+            },
+            "when": "facts.overlayWidget == \"form\" && facts.editing && facts.overlay != \"label\""
+          },
+          {
+            "action": "widget.handle",
+            "args": {
+              "command": "picker.filter.clear"
+            },
+            "when": "facts.overlayWidget == \"picker\" && facts.overlayQuery"
+          },
+          {
+            "action": "overlay.close",
+            "when": "!(facts.overlayWidget == \"form\" && facts.editing && facts.overlay != \"label\") && !(facts.overlayWidget == \"picker\" && facts.overlayQuery)"
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "modal.enter"
+      },
+      "properties": {
+        "steps": [
+          {
+            "action": "overlay.submit",
+            "when": "facts.overlayWidget == \"form\" && (facts.overlay == \"label\" || facts.submitRow)"
+          },
+          {
+            "action": "widget.handle",
+            "args": {
+              "command": "form.stop"
+            },
+            "when": "facts.overlayWidget == \"form\" && facts.editing && facts.overlay != \"label\" && !facts.submitRow"
+          },
+          {
+            "action": "widget.handle",
+            "args": {
+              "command": "form.edit"
+            },
+            "when": "facts.overlayWidget == \"form\" && !facts.editing && !facts.submitRow && facts.overlay != \"label\" && facts.fieldEditable"
+          },
+          {
+            "action": "widget.handle",
+            "args": {
+              "command": "form.toggle"
+            },
+            "when": "facts.overlayWidget == \"form\" && !facts.editing && !facts.submitRow && facts.overlay != \"label\" && !facts.fieldEditable"
+          },
+          {
+            "action": "overlay.pick",
+            "when": "facts.overlayWidget == \"picker\""
+          },
+          {
+            "action": "overlay.close",
+            "when": "facts.overlayWidget == \"markdown\""
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "property.edit"
+      },
+      "properties": {
+        "steps": [
+          {
+            "action": "property.mutate",
+            "args": {
+              "verb": "edit"
+            }
+          }
+        ],
+        "id": "property.edit",
+        "description": "property.edit",
+        "adapter": "property.edit"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "property.edit"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "property.edit"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "location.select"
+      },
+      "properties": {
+        "steps": [
+          {
+            "action": "location.select"
+          }
+        ],
+        "id": "location.select",
+        "description": "location.select",
+        "adapter": "location.select"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "location.select"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "location.select"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "form.toggle"
+      },
+      "properties": {
+        "steps": [
+          {
+            "action": "widget.handle",
+            "args": {
+              "command": "form.toggle"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "form.cycle"
+      },
+      "properties": {
+        "steps": [
+          {
+            "action": "widget.handle",
+            "args": {
+              "command": "form.cycle"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "tree.fold.toggle"
+      },
+      "properties": {
+        "steps": [
+          {
+            "action": "widget.handle",
+            "args": {
+              "command": "tree.fold.toggle"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "tree.fold.open"
+      },
+      "properties": {
+        "steps": [
+          {
+            "action": "widget.handle",
+            "args": {
+              "command": "tree.fold.open"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "tree.fold.close"
+      },
+      "properties": {
+        "steps": [
+          {
+            "action": "widget.handle",
+            "args": {
+              "command": "tree.fold.close"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "tree.fold.open.all"
+      },
+      "properties": {
+        "steps": [
+          {
+            "action": "widget.handle",
+            "args": {
+              "command": "tree.fold.open.all"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "tree.fold.close.all"
+      },
+      "properties": {
+        "steps": [
+          {
+            "action": "widget.handle",
+            "args": {
+              "command": "tree.fold.close.all"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "tree.fold.in"
+      },
+      "properties": {
+        "steps": [
+          {
+            "action": "widget.handle",
+            "args": {
+              "command": "tree.fold.in"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "tree.fold.out"
+      },
+      "properties": {
+        "steps": [
+          {
+            "action": "widget.handle",
+            "args": {
+              "command": "tree.fold.out"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "tree.hoist.in"
+      },
+      "properties": {
+        "steps": [
+          {
+            "action": "widget.handle",
+            "args": {
+              "command": "tree.hoist.in"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "tree.hoist.out"
+      },
+      "properties": {
+        "steps": [
+          {
+            "action": "widget.handle",
+            "args": {
+              "command": "tree.hoist.out"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "tree.hoist.clear"
+      },
+      "properties": {
+        "steps": [
+          {
+            "action": "widget.handle",
+            "args": {
+              "command": "tree.hoist.clear"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "motion.up"
+      },
+      "properties": {
+        "steps": [
+          {
+            "action": "widget.handle",
+            "args": {
+              "command": "motion.up"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "motion.down"
+      },
+      "properties": {
+        "steps": [
+          {
+            "action": "widget.handle",
+            "args": {
+              "command": "motion.down"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "motion.top"
+      },
+      "properties": {
+        "steps": [
+          {
+            "action": "widget.handle",
+            "args": {
+              "command": "motion.top"
+            }
+          }
+        ],
+        "id": "motion.top",
+        "adapter": "motion.top",
+        "description": "Go to top"
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "motion.bottom"
+      },
+      "properties": {
+        "steps": [
+          {
+            "action": "widget.handle",
+            "args": {
+              "command": "motion.bottom"
+            }
+          }
+        ],
+        "id": "motion.bottom",
+        "adapter": "motion.bottom",
+        "description": "Go to bottom"
+      }
+    },
+    {
+      "ref": {
+        "kind": "overlay",
+        "id": "props"
+      },
+      "properties": {
+        "widget": "form",
+        "focus": "modal.form",
+        "form": "",
+        "submit": "property.edit",
+        "submitLabel": "Apply",
+        "submitRow": true,
+        "editing": false,
+        "extra": "newProp"
+      }
+    },
+    {
+      "ref": {
+        "kind": "overlay",
+        "id": "label"
+      },
+      "properties": {
+        "widget": "form",
+        "focus": "modal.form",
+        "form": "label",
+        "submit": "property.edit",
+        "submitLabel": "Save",
+        "submitRow": false,
+        "editing": true,
+        "extra": ""
+      }
+    },
+    {
+      "ref": {
+        "kind": "overlay",
+        "id": "export"
+      },
+      "properties": {
+        "widget": "form",
+        "focus": "modal.form",
+        "form": "export",
+        "submit": "document.export",
+        "submitLabel": "Export",
+        "submitRow": true,
+        "editing": false,
+        "extra": ""
+      }
+    },
+    {
+      "ref": {
+        "kind": "overlay",
+        "id": "palette"
+      },
+      "properties": {
+        "widget": "picker",
+        "focus": "modal.palette",
+        "form": "",
+        "submit": "",
+        "submitLabel": "",
+        "submitRow": false,
+        "editing": false,
+        "extra": ""
+      }
+    },
+    {
+      "ref": {
+        "kind": "overlay",
+        "id": "help"
+      },
+      "properties": {
+        "widget": "markdown",
+        "focus": "modal.help",
+        "form": "",
+        "submit": "",
+        "submitLabel": "",
+        "submitRow": false,
+        "editing": false,
+        "extra": ""
+      }
+    },
+    {
+      "ref": {
+        "kind": "page",
+        "id": "raw"
+      },
+      "properties": {
+        "focusMode": "raw"
+      }
+    },
+    {
+      "ref": {
+        "kind": "page",
+        "id": "canvas"
+      },
+      "properties": {
+        "focusMode": "normal"
+      }
+    },
+    {
+      "ref": {
+        "kind": "page",
+        "id": "outline"
+      },
+      "properties": {
+        "focusMode": "normal"
+      }
+    },
+    {
+      "ref": {
+        "kind": "passthrough",
+        "id": "raw"
+      },
+      "properties": {
+        "command": "raw.key"
+      }
+    },
+    {
+      "ref": {
+        "kind": "passthrough",
+        "id": "modal.form"
+      },
+      "properties": {
+        "command": "modal.key"
+      }
+    },
+    {
+      "ref": {
+        "kind": "passthrough",
+        "id": "modal.palette"
+      },
+      "properties": {
+        "command": "modal.key"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "workspace.help.close"
+      },
+      "properties": {
+        "keys": [
+          "?"
+        ],
+        "mode": "modal",
+        "scope": "modal",
+        "command": "modal.escape",
+        "when": "facts.overlay == \"help\""
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "workspace.overlay.close"
+      },
+      "properties": {
+        "keys": [
+          "q"
+        ],
+        "mode": "modal",
+        "scope": "modal",
+        "command": "modal.escape",
+        "when": "!facts.editing && facts.overlayWidget != \"picker\""
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "workspace.form.edit"
+      },
+      "properties": {
+        "keys": [
+          "i"
+        ],
+        "mode": "modal",
+        "scope": "modal",
+        "command": "modal.enter",
+        "when": "!facts.editing && facts.overlayWidget == \"form\" && facts.fieldEditable"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "workspace.readline.ctrl+u"
+      },
+      "properties": {
+        "keys": [
+          "ctrl+u"
+        ],
+        "mode": "modal",
+        "scope": "modal",
+        "command": "modal.key",
+        "when": "facts.overlayWidget == \"form\" && facts.editing",
+        "args": {
+          "widgetCommand": "input.kill.line.back"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "workspace.readline.ctrl+w"
+      },
+      "properties": {
+        "keys": [
+          "ctrl+w"
+        ],
+        "mode": "modal",
+        "scope": "modal",
+        "command": "modal.key",
+        "when": "facts.overlayWidget == \"form\" && facts.editing",
+        "args": {
+          "widgetCommand": "input.kill.word.back"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "workspace.readline.ctrl+a"
+      },
+      "properties": {
+        "keys": [
+          "ctrl+a"
+        ],
+        "mode": "modal",
+        "scope": "modal",
+        "command": "modal.key",
+        "when": "facts.overlayWidget == \"form\" && facts.editing",
+        "args": {
+          "widgetCommand": "input.line.start"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "workspace.readline.home"
+      },
+      "properties": {
+        "keys": [
+          "home"
+        ],
+        "mode": "modal",
+        "scope": "modal",
+        "command": "modal.key",
+        "when": "facts.overlayWidget == \"form\" && facts.editing",
+        "args": {
+          "widgetCommand": "input.line.start"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "workspace.readline.ctrl+e"
+      },
+      "properties": {
+        "keys": [
+          "ctrl+e"
+        ],
+        "mode": "modal",
+        "scope": "modal",
+        "command": "modal.key",
+        "when": "facts.overlayWidget == \"form\" && facts.editing",
+        "args": {
+          "widgetCommand": "input.line.end"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "workspace.readline.end"
+      },
+      "properties": {
+        "keys": [
+          "end"
+        ],
+        "mode": "modal",
+        "scope": "modal",
+        "command": "modal.key",
+        "when": "facts.overlayWidget == \"form\" && facts.editing",
+        "args": {
+          "widgetCommand": "input.line.end"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "workspace.readline.left"
+      },
+      "properties": {
+        "keys": [
+          "left"
+        ],
+        "mode": "modal",
+        "scope": "modal",
+        "command": "modal.key",
+        "when": "facts.overlayWidget == \"form\" && facts.editing",
+        "args": {
+          "widgetCommand": "input.char.left"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "workspace.readline.right"
+      },
+      "properties": {
+        "keys": [
+          "right"
+        ],
+        "mode": "modal",
+        "scope": "modal",
+        "command": "modal.key",
+        "when": "facts.overlayWidget == \"form\" && facts.editing",
+        "args": {
+          "widgetCommand": "input.char.right"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "workspace.readline.backspace"
+      },
+      "properties": {
+        "keys": [
+          "backspace"
+        ],
+        "mode": "modal",
+        "scope": "modal",
+        "command": "modal.key",
+        "when": "facts.overlayWidget == \"form\" && facts.editing",
+        "args": {
+          "widgetCommand": "form.backspace"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "workspace.palette./"
+      },
+      "properties": {
+        "keys": [
+          "/"
+        ],
+        "mode": "modal",
+        "scope": "modal",
+        "command": "modal.key",
+        "when": "facts.overlayWidget == \"picker\"",
+        "args": {
+          "widgetCommand": "picker.filter.start"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "workspace.palette.backspace"
+      },
+      "properties": {
+        "keys": [
+          "backspace"
+        ],
+        "mode": "modal",
+        "scope": "modal",
+        "command": "modal.key",
+        "when": "facts.overlayWidget == \"picker\"",
+        "args": {
+          "widgetCommand": "input.backspace"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "workspace.outline.props.e"
+      },
+      "properties": {
+        "keys": [
+          "e"
+        ],
+        "mode": "normal",
+        "scope": "outline",
+        "command": "node.edit.props",
+        "when": "facts.hasSelection"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "workspace.outline.props.E"
+      },
+      "properties": {
+        "keys": [
+          "E"
+        ],
+        "mode": "normal",
+        "scope": "outline",
+        "command": "node.edit.props",
+        "when": "facts.hasSelection"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "connection.begin"
+      },
+      "properties": {}
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "connection.cancel"
+      },
+      "properties": {}
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "connection.complete"
+      },
+      "properties": {}
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "document.history"
+      },
+      "properties": {}
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "document.save"
+      },
+      "properties": {}
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "entity.insert"
+      },
+      "properties": {}
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "location.enter"
+      },
+      "properties": {}
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "location.exit"
+      },
+      "properties": {}
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "location.jump"
+      },
+      "properties": {}
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "location.neighbor"
+      },
+      "properties": {}
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "location.root"
+      },
+      "properties": {}
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "native.run"
+      },
+      "properties": {}
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "overlay.close"
+      },
+      "properties": {}
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "overlay.open"
+      },
+      "properties": {}
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "overlay.pick"
+      },
+      "properties": {}
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "overlay.submit"
+      },
+      "properties": {}
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "property.adjust"
+      },
+      "properties": {}
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "property.cycle"
+      },
+      "properties": {}
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "property.mutate"
+      },
+      "properties": {}
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "setting.cycle"
+      },
+      "properties": {}
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "setting.toggle"
+      },
+      "properties": {}
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "viewport.center"
+      },
+      "properties": {}
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "viewport.pan"
+      },
+      "properties": {}
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "widget.handle"
+      },
+      "properties": {}
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "widget.text"
+      },
+      "properties": {}
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "motion.top"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "motion.top"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "motion.bottom"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "motion.bottom"
+        }
+      }
+    }
+  ]
+}

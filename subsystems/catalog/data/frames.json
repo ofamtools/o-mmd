@@ -1,0 +1,393 @@
+{
+  "name": "frames",
+  "priority": 0,
+  "entries": [
+    {
+      "ref": {
+        "kind": "canvas.frame",
+        "id": "rect"
+      },
+      "properties": {
+        "id": "rect",
+        "tl": "┌",
+        "t": "─",
+        "tr": "┐",
+        "l": "│",
+        "r": "│",
+        "bl": "└",
+        "b": "─",
+        "br": "┘"
+      }
+    },
+    {
+      "ref": {
+        "kind": "canvas.frame",
+        "id": "rounded"
+      },
+      "properties": {
+        "id": "rounded",
+        "tl": "╭",
+        "t": "─",
+        "tr": "╮",
+        "l": "│",
+        "r": "│",
+        "bl": "╰",
+        "b": "─",
+        "br": "╯"
+      }
+    },
+    {
+      "ref": {
+        "kind": "canvas.frame",
+        "id": "pill"
+      },
+      "properties": {
+        "id": "pill",
+        "tl": "╭",
+        "t": "─",
+        "tr": "╮",
+        "l": "(",
+        "r": ")",
+        "bl": "╰",
+        "b": "─",
+        "br": "╯"
+      }
+    },
+    {
+      "ref": {
+        "kind": "canvas.frame",
+        "id": "diamond"
+      },
+      "properties": {
+        "id": "diamond",
+        "tl": "◇",
+        "t": "─",
+        "tr": "◇",
+        "l": "⟨",
+        "r": "⟩",
+        "bl": "◇",
+        "b": "─",
+        "br": "◇"
+      }
+    },
+    {
+      "ref": {
+        "kind": "canvas.frame",
+        "id": "cylinder"
+      },
+      "properties": {
+        "id": "cylinder",
+        "tl": "╭",
+        "t": "═",
+        "tr": "╮",
+        "l": "│",
+        "r": "│",
+        "bl": "╰",
+        "b": "═",
+        "br": "╯"
+      }
+    },
+    {
+      "ref": {
+        "kind": "canvas.frame",
+        "id": "double"
+      },
+      "properties": {
+        "id": "double",
+        "tl": "╔",
+        "t": "═",
+        "tr": "╗",
+        "l": "║",
+        "r": "║",
+        "bl": "╚",
+        "b": "═",
+        "br": "╝"
+      }
+    },
+    {
+      "ref": {
+        "kind": "canvas.frame",
+        "id": "circle"
+      },
+      "properties": {
+        "id": "circle",
+        "tl": "╭",
+        "t": "─",
+        "tr": "╮",
+        "l": "◯",
+        "r": "◯",
+        "bl": "╰",
+        "b": "─",
+        "br": "╯"
+      }
+    },
+    {
+      "ref": {
+        "kind": "canvas.frame",
+        "id": "hex"
+      },
+      "properties": {
+        "id": "hex",
+        "tl": "⬡",
+        "t": "─",
+        "tr": "⬡",
+        "l": "⟨",
+        "r": "⟩",
+        "bl": "⬡",
+        "b": "─",
+        "br": "⬡"
+      }
+    },
+    {
+      "ref": {
+        "kind": "canvas.link",
+        "id": "solid"
+      },
+      "properties": {
+        "id": "solid",
+        "h": "─",
+        "v": "│",
+        "arrowRight": "▶",
+        "arrowLeft": "◀",
+        "arrowDown": "▼",
+        "arrowUp": "▲",
+        "bi": false,
+        "open": false
+      }
+    },
+    {
+      "ref": {
+        "kind": "canvas.link",
+        "id": "dotted"
+      },
+      "properties": {
+        "id": "dotted",
+        "h": "┄",
+        "v": "┆",
+        "arrowRight": "▶",
+        "arrowLeft": "◀",
+        "arrowDown": "▼",
+        "arrowUp": "▲",
+        "bi": false,
+        "open": false
+      }
+    },
+    {
+      "ref": {
+        "kind": "canvas.link",
+        "id": "thick"
+      },
+      "properties": {
+        "id": "thick",
+        "h": "━",
+        "v": "┃",
+        "arrowRight": "▶",
+        "arrowLeft": "◀",
+        "arrowDown": "▼",
+        "arrowUp": "▲",
+        "bi": false,
+        "open": false
+      }
+    },
+    {
+      "ref": {
+        "kind": "canvas.link",
+        "id": "open"
+      },
+      "properties": {
+        "id": "open",
+        "h": "─",
+        "v": "│",
+        "arrowRight": "─",
+        "arrowLeft": "─",
+        "arrowDown": "│",
+        "arrowUp": "│",
+        "bi": false,
+        "open": true
+      }
+    },
+    {
+      "ref": {
+        "kind": "canvas.link",
+        "id": "both"
+      },
+      "properties": {
+        "id": "both",
+        "h": "─",
+        "v": "│",
+        "arrowRight": "▶",
+        "arrowLeft": "◀",
+        "arrowDown": "▼",
+        "arrowUp": "▲",
+        "bi": true,
+        "open": false
+      }
+    },
+    {
+      "ref": {
+        "kind": "canvas.junction",
+        "id": "3"
+      },
+      "properties": {
+        "mask": 3,
+        "glyph": "└"
+      }
+    },
+    {
+      "ref": {
+        "kind": "canvas.junction",
+        "id": "5"
+      },
+      "properties": {
+        "mask": 5,
+        "glyph": "│"
+      }
+    },
+    {
+      "ref": {
+        "kind": "canvas.junction",
+        "id": "6"
+      },
+      "properties": {
+        "mask": 6,
+        "glyph": "┌"
+      }
+    },
+    {
+      "ref": {
+        "kind": "canvas.junction",
+        "id": "7"
+      },
+      "properties": {
+        "mask": 7,
+        "glyph": "├"
+      }
+    },
+    {
+      "ref": {
+        "kind": "canvas.junction",
+        "id": "9"
+      },
+      "properties": {
+        "mask": 9,
+        "glyph": "┘"
+      }
+    },
+    {
+      "ref": {
+        "kind": "canvas.junction",
+        "id": "10"
+      },
+      "properties": {
+        "mask": 10,
+        "glyph": "─"
+      }
+    },
+    {
+      "ref": {
+        "kind": "canvas.junction",
+        "id": "11"
+      },
+      "properties": {
+        "mask": 11,
+        "glyph": "┴"
+      }
+    },
+    {
+      "ref": {
+        "kind": "canvas.junction",
+        "id": "12"
+      },
+      "properties": {
+        "mask": 12,
+        "glyph": "┐"
+      }
+    },
+    {
+      "ref": {
+        "kind": "canvas.junction",
+        "id": "13"
+      },
+      "properties": {
+        "mask": 13,
+        "glyph": "┤"
+      }
+    },
+    {
+      "ref": {
+        "kind": "canvas.junction",
+        "id": "14"
+      },
+      "properties": {
+        "mask": 14,
+        "glyph": "┬"
+      }
+    },
+    {
+      "ref": {
+        "kind": "canvas.junction",
+        "id": "15"
+      },
+      "properties": {
+        "mask": 15,
+        "glyph": "┼"
+      }
+    },
+    {
+      "ref": {
+        "kind": "canvas.layout",
+        "id": "default"
+      },
+      "properties": {
+        "minBoxW": 10,
+        "maxBoxW": 36,
+        "gapX": 6,
+        "gapY": 4,
+        "padX": 2,
+        "padY": 1
+      }
+    },
+    {
+      "ref": {
+        "kind": "canvas.layout",
+        "id": "balanced"
+      },
+      "properties": {
+        "minBoxW": 10,
+        "maxBoxW": 36,
+        "gapX": 6,
+        "gapY": 4,
+        "padX": 2,
+        "padY": 1
+      }
+    },
+    {
+      "ref": {
+        "kind": "canvas.layout",
+        "id": "compact"
+      },
+      "properties": {
+        "minBoxW": 10,
+        "maxBoxW": 36,
+        "gapX": 4,
+        "gapY": 3,
+        "padX": 1,
+        "padY": 0
+      }
+    },
+    {
+      "ref": {
+        "kind": "canvas.layout",
+        "id": "spacious"
+      },
+      "properties": {
+        "minBoxW": 10,
+        "maxBoxW": 36,
+        "gapX": 8,
+        "gapY": 5,
+        "padX": 3,
+        "padY": 1
+      }
+    }
+  ]
+}

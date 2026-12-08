@@ -1,0 +1,59 @@
+package workspace
+
+import (
+	"fmt"
+	"slices"
+
+	"ofam.dev/o-mmd/subsystems/catalog"
+	"ofam.dev/ochazuke/ui"
+)
+
+func theme(definitions catalog.Definitions) ui.Theme {
+	themes := definitions.Themes()
+	key := definitions.Settings().String("theme", "")
+	if i := slices.IndexFunc(themes, func(t ui.Theme) bool { return t.Name == key }); i >= 0 {
+		return themes[i]
+	}
+	if len(themes) > 0 {
+		return themes[0]
+	}
+	return ui.DefaultDarkTheme()
+}
+
+func (s *Session) toggleSetting(a invocation) error {
+	key := a.text("key")
+	on := !s.definitions.Settings().Bool(key, false)
+	if err := s.configure(map[string]any{key: on}); err != nil {
+		return err
+	}
+	s.page = s.page.withStatus(fmt.Sprintf("%s %s", key, map[bool]string{true: "ON", false: "OFF"}[on]), "accent")
+	return nil
+}
+
+func (s *Session) cycleSetting(a invocation) error {
+	key := a.text("key")
+	next := nextChoice(s.definitions.Settings().String(key, ""), s.choices(a))
+	if next == "" {
+		return nil
+	}
+	return s.configure(map[string]any{key: next})
+}
+
+func (s Session) choices(a invocation) []string {
+	if explicit := a.strings("choices"); len(explicit) > 0 {
+		return explicit
+	}
+	definitions := s.definitions.ByKind(a.text("choicesKind"))
+	options := make([]string, 0, len(definitions))
+	for _, definition := range definitions {
+		options = append(options, definition.Ref().ID())
+	}
+	return options
+}
+
+func nextChoice(current string, choices []string) string {
+	if len(choices) == 0 {
+		return ""
+	}
+	return choices[(slices.Index(choices, current)+1)%len(choices)]
+}

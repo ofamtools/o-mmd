@@ -9,8 +9,11 @@ import (
 )
 
 func main() {
-	app := newCLI(os.Args[1:])
-	if err := app.Run(context.Background()); err != nil {
+	app, err := newCLI(os.Args[1:], oden.WithStdio(os.Stdin, os.Stdout, os.Stderr))
+	if err == nil {
+		err = app.Run(context.Background())
+	}
+	if err != nil {
 		if err.Error() != "" {
 			fmt.Fprintln(os.Stderr, err)
 		}

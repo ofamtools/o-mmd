@@ -1,0 +1,2057 @@
+{
+  "name": "themes",
+  "priority": 0,
+  "entries": [
+    {
+      "ref": {
+        "kind": "theme",
+        "id": "c4-midnight"
+      },
+      "properties": {
+        "name": "c4-midnight",
+        "dark": true,
+        "borderStyle": "rounded",
+        "roles": {
+          "text": "#e2e8f0",
+          "muted": "#64748b",
+          "accent": "#38bdf8",
+          "border": "#334155",
+          "surface": "#0f172a",
+          "surface.focus": "#1e293b",
+          "selection": "#1d4ed8"
+        },
+        "tones": {
+          "class.app": {
+            "fg": "#ffffff",
+            "bg": "#1e3a8a",
+            "bold": true
+          },
+          "class.biz": {
+            "fg": "#fef3c7",
+            "bg": "#92400e",
+            "bold": true
+          },
+          "class.dat": {
+            "fg": "#d1fae5",
+            "bg": "#065f46",
+            "bold": true
+          },
+          "canvas.focus": {
+            "fg": "#0f172a",
+            "bg": "#38bdf8",
+            "bold": true
+          },
+          "canvas.connect": {
+            "fg": "#0f172a",
+            "bg": "warning",
+            "bold": true
+          },
+          "canvas.nested": {
+            "fg": "#93c5fd",
+            "bold": true
+          },
+          "canvas.edge": {
+            "fg": "#94a3b8"
+          },
+          "canvas.port": {
+            "fg": "#34d399",
+            "bold": true
+          },
+          "canvas.cluster": {
+            "fg": "#64748b"
+          },
+          "selected.inactive": {
+            "fg": "text",
+            "bg": "surface.focus"
+          },
+          "canvas.background": {
+            "bg": "surface"
+          }
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "theme",
+        "id": "c4-paper"
+      },
+      "properties": {
+        "name": "c4-paper",
+        "dark": false,
+        "borderStyle": "rounded",
+        "roles": {
+          "text": "#0f172a",
+          "muted": "#64748b",
+          "accent": "#2563eb",
+          "border": "#cbd5e1",
+          "surface": "#f8fafc",
+          "surface.focus": "#e2e8f0",
+          "selection": "#bfdbfe"
+        },
+        "tones": {
+          "class.app": {
+            "fg": "#ffffff",
+            "bg": "#1e3a8a",
+            "bold": true
+          },
+          "class.biz": {
+            "fg": "#78350f",
+            "bg": "#fef3c7",
+            "bold": true
+          },
+          "class.dat": {
+            "fg": "#064e3b",
+            "bg": "#d1fae5",
+            "bold": true
+          },
+          "canvas.focus": {
+            "fg": "#ffffff",
+            "bg": "#2563eb",
+            "bold": true
+          },
+          "canvas.connect": {
+            "fg": "#ffffff",
+            "bg": "warning",
+            "bold": true
+          },
+          "canvas.nested": {
+            "fg": "#1d4ed8",
+            "bold": true
+          },
+          "canvas.edge": {
+            "fg": "#475569"
+          },
+          "canvas.port": {
+            "fg": "#059669",
+            "bold": true
+          },
+          "canvas.cluster": {
+            "fg": "#64748b"
+          },
+          "selected.inactive": {
+            "fg": "text",
+            "bg": "surface.focus"
+          },
+          "canvas.background": {
+            "bg": "surface"
+          }
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "theme",
+        "id": "ochazuke-dark"
+      },
+      "properties": {
+        "name": "ochazuke-dark",
+        "dark": true,
+        "version": 2,
+        "density": "balanced",
+        "borderStyle": "rounded",
+        "roles": {
+          "accent": "#82aaff",
+          "border": "#4a5278",
+          "error": "#ff757f",
+          "focus": "#f59e0b",
+          "info": "#86e1fc",
+          "magenta": "#c099ff",
+          "muted": "#8a93b8",
+          "selection": "#3b4f87",
+          "success": "#c3e88d",
+          "surface": "#1e2030",
+          "surface.focus": "#2d3352",
+          "surface.input": "surface",
+          "text": "#c8d3f5",
+          "warning": "#ffc777"
+        },
+        "tones": {
+          "accent": {
+            "fg": "accent"
+          },
+          "badge": {
+            "fg": "text",
+            "bg": "surface.focus"
+          },
+          "badge.accent": {
+            "fg": "surface",
+            "bg": "accent",
+            "bold": true
+          },
+          "badge.error": {
+            "fg": "surface",
+            "bg": "error",
+            "bold": true
+          },
+          "badge.filter": {
+            "fg": "surface",
+            "bg": "info",
+            "bold": true
+          },
+          "badge.info": {
+            "fg": "surface",
+            "bg": "info",
+            "bold": true
+          },
+          "badge.off": {
+            "fg": "muted",
+            "bg": "surface.focus"
+          },
+          "badge.on": {
+            "fg": "surface",
+            "bg": "success",
+            "bold": true
+          },
+          "badge.ref": {
+            "fg": "accent",
+            "bg": "surface.focus",
+            "bold": true
+          },
+          "badge.search": {
+            "fg": "surface",
+            "bg": "warning",
+            "bold": true
+          },
+          "badge.success": {
+            "fg": "surface",
+            "bg": "success",
+            "bold": true
+          },
+          "badge.warning": {
+            "fg": "surface",
+            "bg": "warning",
+            "bold": true
+          },
+          "border": {
+            "fg": "border"
+          },
+          "border.focus": {
+            "fg": "focus",
+            "bold": true
+          },
+          "border.warn": {
+            "fg": "warning",
+            "bold": true
+          },
+          "canvas": {},
+          "crumb.ancestor": {
+            "fg": "muted"
+          },
+          "crumb.current": {
+            "fg": "accent",
+            "bold": true
+          },
+          "crumb.sep": {
+            "fg": "border",
+            "dim": true
+          },
+          "dim": {
+            "fg": "muted",
+            "dim": true
+          },
+          "error": {
+            "fg": "error",
+            "bold": true
+          },
+          "filter.context": {
+            "fg": "muted",
+            "dim": true
+          },
+          "filter.match": {
+            "fg": "warning",
+            "bold": true
+          },
+          "focus.bg": {
+            "bg": "surface.focus"
+          },
+          "focus.border": {
+            "fg": "focus",
+            "bold": true
+          },
+          "focus.fg": {
+            "fg": "text",
+            "bold": true
+          },
+          "focus.indicator": {
+            "fg": "focus"
+          },
+          "focus.title": {
+            "fg": "focus",
+            "bold": true,
+            "reverse": true
+          },
+          "heading.1": {
+            "fg": "accent",
+            "bold": true
+          },
+          "heading.2": {
+            "fg": "info",
+            "bold": true
+          },
+          "heading.3": {
+            "fg": "success",
+            "bold": true
+          },
+          "heading.4": {
+            "fg": "warning",
+            "bold": true
+          },
+          "heading.5": {
+            "fg": "magenta",
+            "bold": true
+          },
+          "heading.6": {
+            "fg": "muted",
+            "bold": true
+          },
+          "hint.label": {
+            "fg": "surface",
+            "bg": "accent",
+            "bold": true
+          },
+          "hint.prefix": {
+            "fg": "text",
+            "bg": "surface.focus"
+          },
+          "icon.star": {
+            "fg": "warning",
+            "bold": true
+          },
+          "icon.unread": {
+            "fg": "warning",
+            "bold": true
+          },
+          "info": {
+            "fg": "info"
+          },
+          "input": {
+            "fg": "text",
+            "bg": "surface.input"
+          },
+          "input.edit": {
+            "fg": "text",
+            "bg": "selection",
+            "bold": true
+          },
+          "input.focus": {
+            "fg": "text",
+            "bg": "surface.focus"
+          },
+          "key": {
+            "fg": "accent",
+            "bold": true
+          },
+          "link": {
+            "fg": "accent",
+            "underline": true
+          },
+          "link.focused": {
+            "fg": "surface",
+            "bg": "accent",
+            "bold": true,
+            "underline": true
+          },
+          "match": {
+            "fg": "warning",
+            "bold": true
+          },
+          "md.bold": {
+            "bold": true
+          },
+          "md.bullet": {
+            "fg": "accent"
+          },
+          "md.code": {
+            "fg": "magenta",
+            "bg": "surface"
+          },
+          "md.em": {
+            "fg": "info",
+            "italic": true
+          },
+          "md.quote": {
+            "fg": "muted"
+          },
+          "muted": {
+            "fg": "muted"
+          },
+          "placeholder": {
+            "fg": "muted",
+            "bg": "surface"
+          },
+          "progress.active": {
+            "fg": "warning"
+          },
+          "progress.fill": {
+            "fg": "accent"
+          },
+          "progress.track": {
+            "fg": "border",
+            "dim": true
+          },
+          "query.group": {
+            "fg": "info",
+            "bold": true
+          },
+          "row.active": {
+            "fg": "text",
+            "bold": true
+          },
+          "row.attention": {
+            "fg": "magenta"
+          },
+          "row.cancelled": {
+            "fg": "muted",
+            "dim": true,
+            "strikethrough": true
+          },
+          "row.dim": {
+            "fg": "muted",
+            "dim": true
+          },
+          "row.error": {
+            "fg": "error"
+          },
+          "row.muted": {
+            "fg": "muted"
+          },
+          "search.current": {
+            "fg": "surface",
+            "bg": "accent",
+            "bold": true
+          },
+          "search.match": {
+            "fg": "surface",
+            "bg": "warning"
+          },
+          "selected": {
+            "fg": "text",
+            "bg": "selection",
+            "bold": true
+          },
+          "selected.inactive": {
+            "fg": "text",
+            "bg": "surface.focus"
+          },
+          "state.blocked": {
+            "fg": "error",
+            "bold": true
+          },
+          "state.cancelled": {
+            "fg": "muted",
+            "dim": true,
+            "strikethrough": true
+          },
+          "state.done": {
+            "fg": "success"
+          },
+          "state.done.dim": {
+            "fg": "success",
+            "dim": true
+          },
+          "state.errored": {
+            "fg": "error",
+            "bold": true
+          },
+          "state.needs-input": {
+            "fg": "warning",
+            "bold": true
+          },
+          "state.planned": {
+            "fg": "muted"
+          },
+          "state.review": {
+            "fg": "magenta",
+            "bold": true
+          },
+          "state.working": {
+            "fg": "info"
+          },
+          "success": {
+            "fg": "success"
+          },
+          "surface": {
+            "bg": "surface"
+          },
+          "table.group": {
+            "fg": "accent",
+            "bold": true
+          },
+          "form.group": {
+            "fg": "accent",
+            "bold": true
+          },
+          "table.header": {
+            "fg": "accent",
+            "bold": true
+          },
+          "text": {
+            "fg": "text"
+          },
+          "title": {
+            "fg": "text",
+            "bold": true
+          },
+          "unfocused.border": {
+            "fg": "border",
+            "dim": true
+          },
+          "unfocused.fg": {
+            "fg": "muted"
+          },
+          "unread": {
+            "fg": "warning",
+            "bold": true
+          },
+          "warning": {
+            "fg": "warning"
+          },
+          "canvas.background": {
+            "bg": "surface"
+          }
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "theme",
+        "id": "ochazuke-dark-compact"
+      },
+      "properties": {
+        "name": "ochazuke-dark-compact",
+        "dark": true,
+        "version": 2,
+        "density": "compact",
+        "borderStyle": "minimal",
+        "roles": {
+          "accent": "#82aaff",
+          "border": "#4a5278",
+          "error": "#ff757f",
+          "focus": "#f59e0b",
+          "info": "#86e1fc",
+          "magenta": "#c099ff",
+          "muted": "#8a93b8",
+          "selection": "#3b4f87",
+          "success": "#c3e88d",
+          "surface": "#1e2030",
+          "surface.focus": "#2d3352",
+          "surface.input": "surface",
+          "text": "#c8d3f5",
+          "warning": "#ffc777"
+        },
+        "tones": {
+          "accent": {
+            "fg": "accent"
+          },
+          "badge": {
+            "fg": "text",
+            "bg": "surface.focus"
+          },
+          "badge.accent": {
+            "fg": "surface",
+            "bg": "accent",
+            "bold": true
+          },
+          "badge.error": {
+            "fg": "surface",
+            "bg": "error",
+            "bold": true
+          },
+          "badge.filter": {
+            "fg": "surface",
+            "bg": "info",
+            "bold": true
+          },
+          "badge.info": {
+            "fg": "surface",
+            "bg": "info",
+            "bold": true
+          },
+          "badge.off": {
+            "fg": "muted",
+            "bg": "surface.focus"
+          },
+          "badge.on": {
+            "fg": "surface",
+            "bg": "success",
+            "bold": true
+          },
+          "badge.ref": {
+            "fg": "accent",
+            "bg": "surface.focus",
+            "bold": true
+          },
+          "badge.search": {
+            "fg": "surface",
+            "bg": "warning",
+            "bold": true
+          },
+          "badge.success": {
+            "fg": "surface",
+            "bg": "success",
+            "bold": true
+          },
+          "badge.warning": {
+            "fg": "surface",
+            "bg": "warning",
+            "bold": true
+          },
+          "border": {
+            "fg": "border"
+          },
+          "border.focus": {
+            "fg": "focus",
+            "bold": true
+          },
+          "border.warn": {
+            "fg": "warning",
+            "bold": true
+          },
+          "canvas": {},
+          "crumb.ancestor": {
+            "fg": "muted"
+          },
+          "crumb.current": {
+            "fg": "accent",
+            "bold": true
+          },
+          "crumb.sep": {
+            "fg": "border",
+            "dim": true
+          },
+          "dim": {
+            "fg": "muted",
+            "dim": true
+          },
+          "error": {
+            "fg": "error",
+            "bold": true
+          },
+          "filter.context": {
+            "fg": "muted",
+            "dim": true
+          },
+          "filter.match": {
+            "fg": "warning",
+            "bold": true
+          },
+          "focus.bg": {
+            "bg": "surface.focus"
+          },
+          "focus.border": {
+            "fg": "focus",
+            "bold": true
+          },
+          "focus.fg": {
+            "fg": "text",
+            "bold": true
+          },
+          "focus.indicator": {
+            "fg": "focus"
+          },
+          "focus.title": {
+            "fg": "focus",
+            "bold": true,
+            "reverse": true
+          },
+          "heading.1": {
+            "fg": "accent",
+            "bold": true
+          },
+          "heading.2": {
+            "fg": "info",
+            "bold": true
+          },
+          "heading.3": {
+            "fg": "success",
+            "bold": true
+          },
+          "heading.4": {
+            "fg": "warning",
+            "bold": true
+          },
+          "heading.5": {
+            "fg": "magenta",
+            "bold": true
+          },
+          "heading.6": {
+            "fg": "muted",
+            "bold": true
+          },
+          "hint.label": {
+            "fg": "surface",
+            "bg": "accent",
+            "bold": true
+          },
+          "hint.prefix": {
+            "fg": "text",
+            "bg": "surface.focus"
+          },
+          "icon.star": {
+            "fg": "warning",
+            "bold": true
+          },
+          "icon.unread": {
+            "fg": "warning",
+            "bold": true
+          },
+          "info": {
+            "fg": "info"
+          },
+          "input": {
+            "fg": "text",
+            "bg": "surface.input"
+          },
+          "input.edit": {
+            "fg": "text",
+            "bg": "selection",
+            "bold": true
+          },
+          "input.focus": {
+            "fg": "text",
+            "bg": "surface.focus"
+          },
+          "key": {
+            "fg": "accent",
+            "bold": true
+          },
+          "link": {
+            "fg": "accent",
+            "underline": true
+          },
+          "link.focused": {
+            "fg": "surface",
+            "bg": "accent",
+            "bold": true,
+            "underline": true
+          },
+          "match": {
+            "fg": "warning",
+            "bold": true
+          },
+          "md.bold": {
+            "bold": true
+          },
+          "md.bullet": {
+            "fg": "accent"
+          },
+          "md.code": {
+            "fg": "magenta",
+            "bg": "surface"
+          },
+          "md.em": {
+            "fg": "info",
+            "italic": true
+          },
+          "md.quote": {
+            "fg": "muted"
+          },
+          "muted": {
+            "fg": "muted"
+          },
+          "placeholder": {
+            "fg": "muted",
+            "bg": "surface"
+          },
+          "progress.active": {
+            "fg": "warning"
+          },
+          "progress.fill": {
+            "fg": "accent"
+          },
+          "progress.track": {
+            "fg": "border",
+            "dim": true
+          },
+          "query.group": {
+            "fg": "info",
+            "bold": true
+          },
+          "row.active": {
+            "fg": "text",
+            "bold": true
+          },
+          "row.attention": {
+            "fg": "magenta"
+          },
+          "row.cancelled": {
+            "fg": "muted",
+            "dim": true,
+            "strikethrough": true
+          },
+          "row.dim": {
+            "fg": "muted",
+            "dim": true
+          },
+          "row.error": {
+            "fg": "error"
+          },
+          "row.muted": {
+            "fg": "muted"
+          },
+          "search.current": {
+            "fg": "surface",
+            "bg": "accent",
+            "bold": true
+          },
+          "search.match": {
+            "fg": "surface",
+            "bg": "warning"
+          },
+          "selected": {
+            "fg": "text",
+            "bg": "selection",
+            "bold": true
+          },
+          "selected.inactive": {
+            "fg": "text",
+            "bg": "surface.focus"
+          },
+          "state.blocked": {
+            "fg": "error",
+            "bold": true
+          },
+          "state.cancelled": {
+            "fg": "muted",
+            "dim": true,
+            "strikethrough": true
+          },
+          "state.done": {
+            "fg": "success"
+          },
+          "state.done.dim": {
+            "fg": "success",
+            "dim": true
+          },
+          "state.errored": {
+            "fg": "error",
+            "bold": true
+          },
+          "state.needs-input": {
+            "fg": "warning",
+            "bold": true
+          },
+          "state.planned": {
+            "fg": "muted"
+          },
+          "state.review": {
+            "fg": "magenta",
+            "bold": true
+          },
+          "state.working": {
+            "fg": "info"
+          },
+          "success": {
+            "fg": "success"
+          },
+          "surface": {
+            "bg": "surface"
+          },
+          "table.group": {
+            "fg": "accent",
+            "bold": true
+          },
+          "form.group": {
+            "fg": "accent",
+            "bold": true
+          },
+          "table.header": {
+            "fg": "accent",
+            "bold": true
+          },
+          "text": {
+            "fg": "text"
+          },
+          "title": {
+            "fg": "text",
+            "bold": true
+          },
+          "unfocused.border": {
+            "fg": "border",
+            "dim": true
+          },
+          "unfocused.fg": {
+            "fg": "muted"
+          },
+          "unread": {
+            "fg": "warning",
+            "bold": true
+          },
+          "warning": {
+            "fg": "warning"
+          },
+          "canvas.background": {
+            "bg": "surface"
+          }
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "theme",
+        "id": "ochazuke-dark-spacious"
+      },
+      "properties": {
+        "name": "ochazuke-dark-spacious",
+        "dark": true,
+        "version": 2,
+        "density": "spacious",
+        "borderStyle": "rounded",
+        "roles": {
+          "accent": "#82aaff",
+          "border": "#4a5278",
+          "error": "#ff757f",
+          "focus": "#f59e0b",
+          "info": "#86e1fc",
+          "magenta": "#c099ff",
+          "muted": "#8a93b8",
+          "selection": "#3b4f87",
+          "success": "#c3e88d",
+          "surface": "#1e2030",
+          "surface.focus": "#2d3352",
+          "surface.input": "surface",
+          "text": "#c8d3f5",
+          "warning": "#ffc777"
+        },
+        "tones": {
+          "accent": {
+            "fg": "accent"
+          },
+          "badge": {
+            "fg": "text",
+            "bg": "surface.focus"
+          },
+          "badge.accent": {
+            "fg": "surface",
+            "bg": "accent",
+            "bold": true
+          },
+          "badge.error": {
+            "fg": "surface",
+            "bg": "error",
+            "bold": true
+          },
+          "badge.filter": {
+            "fg": "surface",
+            "bg": "info",
+            "bold": true
+          },
+          "badge.info": {
+            "fg": "surface",
+            "bg": "info",
+            "bold": true
+          },
+          "badge.off": {
+            "fg": "muted",
+            "bg": "surface.focus"
+          },
+          "badge.on": {
+            "fg": "surface",
+            "bg": "success",
+            "bold": true
+          },
+          "badge.ref": {
+            "fg": "accent",
+            "bg": "surface.focus",
+            "bold": true
+          },
+          "badge.search": {
+            "fg": "surface",
+            "bg": "warning",
+            "bold": true
+          },
+          "badge.success": {
+            "fg": "surface",
+            "bg": "success",
+            "bold": true
+          },
+          "badge.warning": {
+            "fg": "surface",
+            "bg": "warning",
+            "bold": true
+          },
+          "border": {
+            "fg": "border"
+          },
+          "border.focus": {
+            "fg": "focus",
+            "bold": true
+          },
+          "border.warn": {
+            "fg": "warning",
+            "bold": true
+          },
+          "canvas": {},
+          "crumb.ancestor": {
+            "fg": "muted"
+          },
+          "crumb.current": {
+            "fg": "accent",
+            "bold": true
+          },
+          "crumb.sep": {
+            "fg": "border",
+            "dim": true
+          },
+          "dim": {
+            "fg": "muted",
+            "dim": true
+          },
+          "error": {
+            "fg": "error",
+            "bold": true
+          },
+          "filter.context": {
+            "fg": "muted",
+            "dim": true
+          },
+          "filter.match": {
+            "fg": "warning",
+            "bold": true
+          },
+          "focus.bg": {
+            "bg": "surface.focus"
+          },
+          "focus.border": {
+            "fg": "focus",
+            "bold": true
+          },
+          "focus.fg": {
+            "fg": "text",
+            "bold": true
+          },
+          "focus.indicator": {
+            "fg": "focus"
+          },
+          "focus.title": {
+            "fg": "focus",
+            "bold": true,
+            "reverse": true
+          },
+          "heading.1": {
+            "fg": "accent",
+            "bold": true
+          },
+          "heading.2": {
+            "fg": "info",
+            "bold": true
+          },
+          "heading.3": {
+            "fg": "success",
+            "bold": true
+          },
+          "heading.4": {
+            "fg": "warning",
+            "bold": true
+          },
+          "heading.5": {
+            "fg": "magenta",
+            "bold": true
+          },
+          "heading.6": {
+            "fg": "muted",
+            "bold": true
+          },
+          "hint.label": {
+            "fg": "surface",
+            "bg": "accent",
+            "bold": true
+          },
+          "hint.prefix": {
+            "fg": "text",
+            "bg": "surface.focus"
+          },
+          "icon.star": {
+            "fg": "warning",
+            "bold": true
+          },
+          "icon.unread": {
+            "fg": "warning",
+            "bold": true
+          },
+          "info": {
+            "fg": "info"
+          },
+          "input": {
+            "fg": "text",
+            "bg": "surface.input"
+          },
+          "input.edit": {
+            "fg": "text",
+            "bg": "selection",
+            "bold": true
+          },
+          "input.focus": {
+            "fg": "text",
+            "bg": "surface.focus"
+          },
+          "key": {
+            "fg": "accent",
+            "bold": true
+          },
+          "link": {
+            "fg": "accent",
+            "underline": true
+          },
+          "link.focused": {
+            "fg": "surface",
+            "bg": "accent",
+            "bold": true,
+            "underline": true
+          },
+          "match": {
+            "fg": "warning",
+            "bold": true
+          },
+          "md.bold": {
+            "bold": true
+          },
+          "md.bullet": {
+            "fg": "accent"
+          },
+          "md.code": {
+            "fg": "magenta",
+            "bg": "surface"
+          },
+          "md.em": {
+            "fg": "info",
+            "italic": true
+          },
+          "md.quote": {
+            "fg": "muted"
+          },
+          "muted": {
+            "fg": "muted"
+          },
+          "placeholder": {
+            "fg": "muted",
+            "bg": "surface"
+          },
+          "progress.active": {
+            "fg": "warning"
+          },
+          "progress.fill": {
+            "fg": "accent"
+          },
+          "progress.track": {
+            "fg": "border",
+            "dim": true
+          },
+          "query.group": {
+            "fg": "info",
+            "bold": true
+          },
+          "row.active": {
+            "fg": "text",
+            "bold": true
+          },
+          "row.attention": {
+            "fg": "magenta"
+          },
+          "row.cancelled": {
+            "fg": "muted",
+            "dim": true,
+            "strikethrough": true
+          },
+          "row.dim": {
+            "fg": "muted",
+            "dim": true
+          },
+          "row.error": {
+            "fg": "error"
+          },
+          "row.muted": {
+            "fg": "muted"
+          },
+          "search.current": {
+            "fg": "surface",
+            "bg": "accent",
+            "bold": true
+          },
+          "search.match": {
+            "fg": "surface",
+            "bg": "warning"
+          },
+          "selected": {
+            "fg": "text",
+            "bg": "selection",
+            "bold": true
+          },
+          "selected.inactive": {
+            "fg": "text",
+            "bg": "surface.focus"
+          },
+          "state.blocked": {
+            "fg": "error",
+            "bold": true
+          },
+          "state.cancelled": {
+            "fg": "muted",
+            "dim": true,
+            "strikethrough": true
+          },
+          "state.done": {
+            "fg": "success"
+          },
+          "state.done.dim": {
+            "fg": "success",
+            "dim": true
+          },
+          "state.errored": {
+            "fg": "error",
+            "bold": true
+          },
+          "state.needs-input": {
+            "fg": "warning",
+            "bold": true
+          },
+          "state.planned": {
+            "fg": "muted"
+          },
+          "state.review": {
+            "fg": "magenta",
+            "bold": true
+          },
+          "state.working": {
+            "fg": "info"
+          },
+          "success": {
+            "fg": "success"
+          },
+          "surface": {
+            "bg": "surface"
+          },
+          "table.group": {
+            "fg": "accent",
+            "bold": true
+          },
+          "form.group": {
+            "fg": "accent",
+            "bold": true
+          },
+          "table.header": {
+            "fg": "accent",
+            "bold": true
+          },
+          "text": {
+            "fg": "text"
+          },
+          "title": {
+            "fg": "text",
+            "bold": true
+          },
+          "unfocused.border": {
+            "fg": "border",
+            "dim": true
+          },
+          "unfocused.fg": {
+            "fg": "muted"
+          },
+          "unread": {
+            "fg": "warning",
+            "bold": true
+          },
+          "warning": {
+            "fg": "warning"
+          },
+          "canvas.background": {
+            "bg": "surface"
+          }
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "theme",
+        "id": "ochazuke-light"
+      },
+      "properties": {
+        "name": "ochazuke-light",
+        "dark": false,
+        "version": 2,
+        "density": "balanced",
+        "borderStyle": "rounded",
+        "roles": {
+          "accent": "#0846b8",
+          "border": "#5d6582",
+          "error": "#ad0019",
+          "focus": "#d97706",
+          "info": "#00577d",
+          "magenta": "#72249f",
+          "muted": "#464c63",
+          "selection": "#b7cbf4",
+          "success": "#1b6510",
+          "surface": "#ffffff",
+          "surface.focus": "#f4f7ff",
+          "surface.input": "#d4def4",
+          "text": "#14161f",
+          "warning": "#7d4a00"
+        },
+        "tones": {
+          "accent": {
+            "fg": "accent"
+          },
+          "badge": {
+            "fg": "text",
+            "bg": "surface.focus"
+          },
+          "badge.accent": {
+            "fg": "surface",
+            "bg": "accent",
+            "bold": true
+          },
+          "badge.error": {
+            "fg": "surface",
+            "bg": "error",
+            "bold": true
+          },
+          "badge.filter": {
+            "fg": "surface",
+            "bg": "info",
+            "bold": true
+          },
+          "badge.info": {
+            "fg": "surface",
+            "bg": "info",
+            "bold": true
+          },
+          "badge.off": {
+            "fg": "muted",
+            "bg": "surface.focus"
+          },
+          "badge.on": {
+            "fg": "surface",
+            "bg": "success",
+            "bold": true
+          },
+          "badge.ref": {
+            "fg": "accent",
+            "bg": "surface.focus",
+            "bold": true
+          },
+          "badge.search": {
+            "fg": "surface",
+            "bg": "warning",
+            "bold": true
+          },
+          "badge.success": {
+            "fg": "surface",
+            "bg": "success",
+            "bold": true
+          },
+          "badge.warning": {
+            "fg": "surface",
+            "bg": "warning",
+            "bold": true
+          },
+          "border": {
+            "fg": "border"
+          },
+          "border.focus": {
+            "fg": "focus",
+            "bold": true
+          },
+          "border.warn": {
+            "fg": "warning",
+            "bold": true
+          },
+          "canvas": {
+            "fg": "text",
+            "bg": "surface"
+          },
+          "crumb.ancestor": {
+            "fg": "muted"
+          },
+          "crumb.current": {
+            "fg": "accent",
+            "bold": true
+          },
+          "crumb.sep": {
+            "fg": "border",
+            "dim": true
+          },
+          "dim": {
+            "fg": "muted",
+            "dim": true
+          },
+          "error": {
+            "fg": "error",
+            "bold": true
+          },
+          "filter.context": {
+            "fg": "muted",
+            "dim": true
+          },
+          "filter.match": {
+            "fg": "warning",
+            "bold": true
+          },
+          "focus.bg": {
+            "bg": "surface.focus"
+          },
+          "focus.border": {
+            "fg": "focus",
+            "bold": true
+          },
+          "focus.fg": {
+            "fg": "text",
+            "bold": true
+          },
+          "focus.indicator": {
+            "fg": "focus"
+          },
+          "focus.title": {
+            "fg": "focus",
+            "bold": true,
+            "reverse": true
+          },
+          "heading.1": {
+            "fg": "accent",
+            "bold": true
+          },
+          "heading.2": {
+            "fg": "info",
+            "bold": true
+          },
+          "heading.3": {
+            "fg": "success",
+            "bold": true
+          },
+          "heading.4": {
+            "fg": "warning",
+            "bold": true
+          },
+          "heading.5": {
+            "fg": "magenta",
+            "bold": true
+          },
+          "heading.6": {
+            "fg": "muted",
+            "bold": true
+          },
+          "hint.label": {
+            "fg": "surface",
+            "bg": "accent",
+            "bold": true
+          },
+          "hint.prefix": {
+            "fg": "text",
+            "bg": "surface.focus"
+          },
+          "icon.star": {
+            "fg": "warning",
+            "bold": true
+          },
+          "icon.unread": {
+            "fg": "warning",
+            "bold": true
+          },
+          "info": {
+            "fg": "info"
+          },
+          "input": {
+            "fg": "text",
+            "bg": "surface.input"
+          },
+          "input.edit": {
+            "fg": "text",
+            "bg": "selection",
+            "bold": true
+          },
+          "input.focus": {
+            "fg": "text",
+            "bg": "surface.focus"
+          },
+          "key": {
+            "fg": "accent",
+            "bold": true
+          },
+          "link": {
+            "fg": "accent",
+            "underline": true
+          },
+          "link.focused": {
+            "fg": "surface",
+            "bg": "accent",
+            "bold": true,
+            "underline": true
+          },
+          "match": {
+            "fg": "warning",
+            "bold": true
+          },
+          "md.bold": {
+            "bold": true
+          },
+          "md.bullet": {
+            "fg": "accent"
+          },
+          "md.code": {
+            "fg": "magenta",
+            "bg": "surface.input"
+          },
+          "md.em": {
+            "fg": "info",
+            "italic": true
+          },
+          "md.quote": {
+            "fg": "muted"
+          },
+          "muted": {
+            "fg": "muted"
+          },
+          "placeholder": {
+            "fg": "muted",
+            "bg": "surface.input"
+          },
+          "progress.active": {
+            "fg": "warning"
+          },
+          "progress.fill": {
+            "fg": "accent"
+          },
+          "progress.track": {
+            "fg": "border",
+            "dim": true
+          },
+          "query.group": {
+            "fg": "info",
+            "bold": true
+          },
+          "row.active": {
+            "fg": "text",
+            "bold": true
+          },
+          "row.attention": {
+            "fg": "magenta"
+          },
+          "row.cancelled": {
+            "fg": "muted",
+            "dim": true,
+            "strikethrough": true
+          },
+          "row.dim": {
+            "fg": "muted",
+            "dim": true
+          },
+          "row.error": {
+            "fg": "error"
+          },
+          "row.muted": {
+            "fg": "muted"
+          },
+          "search.current": {
+            "fg": "surface",
+            "bg": "accent",
+            "bold": true
+          },
+          "search.match": {
+            "fg": "surface",
+            "bg": "warning"
+          },
+          "selected": {
+            "fg": "text",
+            "bg": "selection",
+            "bold": true
+          },
+          "selected.inactive": {
+            "fg": "text",
+            "bg": "surface.focus"
+          },
+          "state.blocked": {
+            "fg": "error",
+            "bold": true
+          },
+          "state.cancelled": {
+            "fg": "muted",
+            "dim": true,
+            "strikethrough": true
+          },
+          "state.done": {
+            "fg": "success"
+          },
+          "state.done.dim": {
+            "fg": "success",
+            "dim": true
+          },
+          "state.errored": {
+            "fg": "error",
+            "bold": true
+          },
+          "state.needs-input": {
+            "fg": "warning",
+            "bold": true
+          },
+          "state.planned": {
+            "fg": "muted"
+          },
+          "state.review": {
+            "fg": "magenta",
+            "bold": true
+          },
+          "state.working": {
+            "fg": "info"
+          },
+          "success": {
+            "fg": "success"
+          },
+          "surface": {
+            "bg": "surface"
+          },
+          "table.group": {
+            "fg": "accent",
+            "bold": true
+          },
+          "form.group": {
+            "fg": "accent",
+            "bold": true
+          },
+          "table.header": {
+            "fg": "accent",
+            "bold": true
+          },
+          "text": {
+            "fg": "text"
+          },
+          "title": {
+            "fg": "text",
+            "bold": true
+          },
+          "unfocused.border": {
+            "fg": "border",
+            "dim": true
+          },
+          "unfocused.fg": {
+            "fg": "muted"
+          },
+          "unread": {
+            "fg": "warning",
+            "bold": true
+          },
+          "warning": {
+            "fg": "warning"
+          },
+          "canvas.background": {
+            "bg": "surface"
+          }
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "theme",
+        "id": "ochazuke-high-contrast-dark"
+      },
+      "properties": {
+        "name": "ochazuke-high-contrast-dark",
+        "dark": true,
+        "version": 2,
+        "density": "balanced",
+        "borderStyle": "sharp",
+        "roles": {
+          "accent": "#5cc8ff",
+          "border": "#a3abc6",
+          "error": "#ff5c6c",
+          "focus": "#f59e0b",
+          "info": "#6be4ff",
+          "magenta": "#e3a6ff",
+          "muted": "#c6cad6",
+          "selection": "#004f7a",
+          "success": "#7dff8a",
+          "surface": "#000000",
+          "surface.focus": "#1d2333",
+          "surface.input": "surface",
+          "text": "#ffffff",
+          "warning": "#ffd34d"
+        },
+        "tones": {
+          "accent": {
+            "fg": "accent"
+          },
+          "badge": {
+            "fg": "text",
+            "bg": "surface.focus"
+          },
+          "badge.accent": {
+            "fg": "surface",
+            "bg": "accent",
+            "bold": true
+          },
+          "badge.error": {
+            "fg": "surface",
+            "bg": "error",
+            "bold": true
+          },
+          "badge.filter": {
+            "fg": "surface",
+            "bg": "info",
+            "bold": true
+          },
+          "badge.info": {
+            "fg": "surface",
+            "bg": "info",
+            "bold": true
+          },
+          "badge.off": {
+            "fg": "muted",
+            "bg": "surface.focus"
+          },
+          "badge.on": {
+            "fg": "surface",
+            "bg": "success",
+            "bold": true
+          },
+          "badge.ref": {
+            "fg": "accent",
+            "bg": "surface.focus",
+            "bold": true
+          },
+          "badge.search": {
+            "fg": "surface",
+            "bg": "warning",
+            "bold": true
+          },
+          "badge.success": {
+            "fg": "surface",
+            "bg": "success",
+            "bold": true
+          },
+          "badge.warning": {
+            "fg": "surface",
+            "bg": "warning",
+            "bold": true
+          },
+          "border": {
+            "fg": "border"
+          },
+          "border.focus": {
+            "fg": "focus",
+            "bold": true
+          },
+          "border.warn": {
+            "fg": "warning",
+            "bold": true
+          },
+          "canvas": {},
+          "crumb.ancestor": {
+            "fg": "muted"
+          },
+          "crumb.current": {
+            "fg": "accent",
+            "bold": true
+          },
+          "crumb.sep": {
+            "fg": "border",
+            "dim": true
+          },
+          "dim": {
+            "fg": "muted"
+          },
+          "error": {
+            "fg": "error",
+            "bold": true
+          },
+          "filter.context": {
+            "fg": "muted",
+            "dim": true
+          },
+          "filter.match": {
+            "fg": "warning",
+            "bold": true
+          },
+          "focus.bg": {
+            "bg": "surface.focus"
+          },
+          "focus.border": {
+            "fg": "focus",
+            "bold": true
+          },
+          "focus.fg": {
+            "fg": "text",
+            "bold": true
+          },
+          "focus.indicator": {
+            "fg": "focus"
+          },
+          "focus.title": {
+            "fg": "focus",
+            "bold": true,
+            "reverse": true
+          },
+          "heading.1": {
+            "fg": "accent",
+            "bold": true
+          },
+          "heading.2": {
+            "fg": "info",
+            "bold": true
+          },
+          "heading.3": {
+            "fg": "success",
+            "bold": true
+          },
+          "heading.4": {
+            "fg": "warning",
+            "bold": true
+          },
+          "heading.5": {
+            "fg": "magenta",
+            "bold": true
+          },
+          "heading.6": {
+            "fg": "muted",
+            "bold": true
+          },
+          "hint.label": {
+            "fg": "surface",
+            "bg": "accent",
+            "bold": true
+          },
+          "hint.prefix": {
+            "fg": "text",
+            "bg": "surface.focus"
+          },
+          "icon.star": {
+            "fg": "warning",
+            "bold": true
+          },
+          "icon.unread": {
+            "fg": "warning",
+            "bold": true
+          },
+          "info": {
+            "fg": "info"
+          },
+          "input": {
+            "fg": "text",
+            "bg": "surface.input"
+          },
+          "input.edit": {
+            "fg": "text",
+            "bg": "selection",
+            "bold": true
+          },
+          "input.focus": {
+            "fg": "text",
+            "bg": "surface.focus"
+          },
+          "key": {
+            "fg": "accent",
+            "bold": true
+          },
+          "link": {
+            "fg": "accent",
+            "underline": true
+          },
+          "link.focused": {
+            "fg": "surface",
+            "bg": "accent",
+            "bold": true,
+            "underline": true
+          },
+          "match": {
+            "fg": "warning",
+            "bold": true
+          },
+          "md.bold": {
+            "bold": true
+          },
+          "md.bullet": {
+            "fg": "accent"
+          },
+          "md.code": {
+            "fg": "magenta",
+            "bg": "surface"
+          },
+          "md.em": {
+            "fg": "info",
+            "italic": true
+          },
+          "md.quote": {
+            "fg": "muted"
+          },
+          "muted": {
+            "fg": "muted"
+          },
+          "placeholder": {
+            "fg": "muted",
+            "bg": "surface"
+          },
+          "progress.active": {
+            "fg": "warning"
+          },
+          "progress.fill": {
+            "fg": "accent"
+          },
+          "progress.track": {
+            "fg": "border"
+          },
+          "query.group": {
+            "fg": "info",
+            "bold": true
+          },
+          "row.active": {
+            "fg": "text",
+            "bold": true
+          },
+          "row.attention": {
+            "fg": "magenta"
+          },
+          "row.cancelled": {
+            "fg": "muted",
+            "strikethrough": true
+          },
+          "row.dim": {
+            "fg": "muted"
+          },
+          "row.error": {
+            "fg": "error"
+          },
+          "row.muted": {
+            "fg": "muted"
+          },
+          "search.current": {
+            "fg": "surface",
+            "bg": "accent",
+            "bold": true
+          },
+          "search.match": {
+            "fg": "surface",
+            "bg": "warning"
+          },
+          "selected": {
+            "fg": "text",
+            "bg": "selection",
+            "bold": true
+          },
+          "selected.inactive": {
+            "fg": "text",
+            "bg": "surface.focus"
+          },
+          "state.blocked": {
+            "fg": "error",
+            "bold": true
+          },
+          "state.cancelled": {
+            "fg": "muted",
+            "strikethrough": true
+          },
+          "state.done": {
+            "fg": "success"
+          },
+          "state.done.dim": {
+            "fg": "success"
+          },
+          "state.errored": {
+            "fg": "error",
+            "bold": true
+          },
+          "state.needs-input": {
+            "fg": "warning",
+            "bold": true
+          },
+          "state.planned": {
+            "fg": "muted"
+          },
+          "state.review": {
+            "fg": "magenta",
+            "bold": true
+          },
+          "state.working": {
+            "fg": "info"
+          },
+          "success": {
+            "fg": "success"
+          },
+          "surface": {
+            "bg": "surface"
+          },
+          "table.group": {
+            "fg": "accent",
+            "bold": true
+          },
+          "form.group": {
+            "fg": "accent",
+            "bold": true
+          },
+          "table.header": {
+            "fg": "accent",
+            "bold": true
+          },
+          "text": {
+            "fg": "text"
+          },
+          "title": {
+            "fg": "text",
+            "bold": true
+          },
+          "unfocused.border": {
+            "fg": "border"
+          },
+          "unfocused.fg": {
+            "fg": "muted"
+          },
+          "unread": {
+            "fg": "warning",
+            "bold": true
+          },
+          "warning": {
+            "fg": "warning"
+          },
+          "canvas.background": {
+            "bg": "surface"
+          }
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "style",
+        "id": "app"
+      },
+      "properties": {
+        "name": "app",
+        "description": "Application Logic (fixed mechanics that rarely change)",
+        "defaultShape": "rect",
+        "fill": "#1e3a8a",
+        "stroke": "#60a5fa",
+        "strokeWidth": "2px",
+        "color": "#ffffff",
+        "tone": "class.app"
+      }
+    },
+    {
+      "ref": {
+        "kind": "style",
+        "id": "biz"
+      },
+      "properties": {
+        "name": "biz",
+        "description": "Business Logic (dynamic phases, configs & rules per run)",
+        "defaultShape": "rect",
+        "fill": "#fef3c7",
+        "stroke": "#d97706",
+        "strokeWidth": "2px",
+        "dashArray": "5 5",
+        "color": "#78350f",
+        "tone": "class.biz"
+      }
+    },
+    {
+      "ref": {
+        "kind": "style",
+        "id": "dat"
+      },
+      "properties": {
+        "name": "dat",
+        "description": "Data (values & snapshots handed from step to step)",
+        "defaultShape": "stadium",
+        "fill": "#ecfdf5",
+        "stroke": "#10b981",
+        "strokeWidth": "2px",
+        "color": "#064e3b",
+        "tone": "class.dat"
+      }
+    }
+  ]
+}

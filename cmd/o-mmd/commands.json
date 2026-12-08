@@ -1,0 +1,336 @@
+{
+  "name": "o-mmd host routes",
+  "priority": 1,
+  "entries": [
+    {
+      "ref": {
+        "kind": "cli-default",
+        "id": "default"
+      },
+      "properties": {
+        "route": "live"
+      }
+    },
+    {
+      "ref": {
+        "kind": "cli-command",
+        "id": "render"
+      },
+      "properties": {
+        "route": "workspace",
+        "action": "cli.render",
+        "source": "o-mmd/cli.go:30"
+      }
+    },
+    {
+      "ref": {
+        "kind": "cli-command",
+        "id": "outline"
+      },
+      "properties": {
+        "route": "workspace",
+        "action": "cli.outline",
+        "source": "o-mmd/cli.go:30"
+      }
+    },
+    {
+      "ref": {
+        "kind": "cli-command",
+        "id": "check"
+      },
+      "properties": {
+        "route": "workspace",
+        "action": "cli.check",
+        "requireFile": true,
+        "acceptDiagnostics": true,
+        "source": "o-mmd/cli.go:30",
+        "literalFile": true
+      }
+    },
+    {
+      "ref": {
+        "kind": "cli-command",
+        "id": "node.list"
+      },
+      "properties": {
+        "route": "workspace",
+        "action": "cli.node.list"
+      }
+    },
+    {
+      "ref": {
+        "kind": "cli-command",
+        "id": "edge.list"
+      },
+      "properties": {
+        "route": "workspace",
+        "action": "cli.edge.list"
+      }
+    },
+    {
+      "ref": {
+        "kind": "cli-command",
+        "id": "smoke"
+      },
+      "properties": {
+        "route": "smoke",
+        "source": "o-mmd/cli.go:30"
+      }
+    },
+    {
+      "ref": {
+        "kind": "cli-command",
+        "id": "node"
+      },
+      "properties": {
+        "source": "o-mmd/cli.go:30"
+      }
+    },
+    {
+      "ref": {
+        "kind": "cli-command",
+        "id": "edge"
+      },
+      "properties": {
+        "source": "o-mmd/cli.go:30"
+      }
+    },
+    {
+      "ref": {
+        "kind": "cli-command",
+        "id": "zoom"
+      },
+      "properties": {
+        "source": "o-mmd/cli.go:30"
+      }
+    },
+    {
+      "ref": {
+        "kind": "cli-command",
+        "id": "node.add"
+      },
+      "properties": {
+        "route": "change",
+        "requireFile": true,
+        "change": {
+          "verb": "add",
+          "kind": "node",
+          "target": "id",
+          "op": "add-node",
+          "fields": [
+            {
+              "key": "label",
+              "arg": "label",
+              "fallback": "id"
+            },
+            {
+              "key": "shape",
+              "arg": "shape"
+            },
+            {
+              "key": "class",
+              "arg": "class"
+            }
+          ],
+          "summary": true
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "cli-command",
+        "id": "node.set"
+      },
+      "properties": {
+        "route": "change",
+        "requireFile": true,
+        "change": {
+          "verb": "edit",
+          "kind": "node",
+          "target": "id",
+          "op": "set-node-prop",
+          "fields": [
+            {
+              "keyArg": "key",
+              "arg": "value"
+            }
+          ],
+          "echo": {
+            "key": "key",
+            "value": "value"
+          }
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "cli-command",
+        "id": "node.delete"
+      },
+      "properties": {
+        "route": "change",
+        "requireFile": true,
+        "change": {
+          "verb": "remove",
+          "kind": "node",
+          "target": "id",
+          "op": "delete-node"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "cli-command",
+        "id": "edge.connect"
+      },
+      "properties": {
+        "route": "change",
+        "requireFile": true,
+        "change": {
+          "verb": "add",
+          "kind": "edge",
+          "target": "id",
+          "op": "connect",
+          "fields": [
+            {
+              "key": "from",
+              "arg": "from"
+            },
+            {
+              "key": "to",
+              "arg": "to"
+            },
+            {
+              "key": "label",
+              "arg": "label"
+            },
+            {
+              "key": "kind",
+              "arg": "kind"
+            }
+          ],
+          "resolvedTarget": true
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "cli-command",
+        "id": "edge.disconnect"
+      },
+      "properties": {
+        "route": "change",
+        "requireFile": true,
+        "change": {
+          "verb": "remove",
+          "kind": "edge",
+          "target": "id",
+          "op": "disconnect"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "cli-command",
+        "id": "zoom.open"
+      },
+      "properties": {
+        "route": "change",
+        "requireFile": true,
+        "change": {
+          "verb": "open-child-graph",
+          "kind": "node",
+          "target": "node",
+          "op": "open-child-graph"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "cli-command",
+        "id": "zoom.nest"
+      },
+      "properties": {
+        "route": "change",
+        "requireFile": true,
+        "change": {
+          "verb": "nest-into",
+          "kind": "node",
+          "target": "target",
+          "op": "nest-into",
+          "fields": [
+            {
+              "key": "nodes",
+              "arg": "nodes",
+              "commaSeparated": true,
+              "echo": "nested"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "cli-command",
+        "id": "zoom.promote"
+      },
+      "properties": {
+        "route": "change",
+        "requireFile": true,
+        "change": {
+          "verb": "promote-out",
+          "kind": "node",
+          "target": "node",
+          "op": "promote-out"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "cli-command",
+        "id": "export"
+      },
+      "properties": {
+        "route": "export",
+        "source": "o-mmd/cli.go:30"
+      }
+    },
+    {
+      "ref": {
+        "kind": "cli-command",
+        "id": "version"
+      },
+      "properties": {
+        "route": "version",
+        "source": "o-mmd/cli.go:30"
+      }
+    },
+    {
+      "ref": {
+        "kind": "delivery",
+        "id": "svg"
+      },
+      "properties": {
+        "cliResponse": "asset"
+      }
+    },
+    {
+      "ref": {
+        "kind": "delivery",
+        "id": "png"
+      },
+      "properties": {
+        "cliResponse": "asset"
+      }
+    },
+    {
+      "ref": {
+        "kind": "delivery",
+        "id": "html"
+      },
+      "properties": {
+        "cliResponse": "asset"
+      }
+    }
+  ]
+}

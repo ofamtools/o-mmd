@@ -1,0 +1,209 @@
+package workspace
+
+import (
+	"fmt"
+	"maps"
+	"slices"
+	"strconv"
+
+	"ofam.dev/o-mmd/subsystems/catalog"
+	"ofam.dev/o-mmd/subsystems/values"
+	"ofam.dev/ochazuke/core"
+	"ofam.dev/ochazuke/expr"
+)
+
+type actionStep struct {
+	action string
+	when   string
+	args   map[string]any
+}
+
+func newActionStep(action, when string, args map[string]any) actionStep {
+	return actionStep{action: action, when: when, args: args}
+}
+
+func (s actionStep) capability() string        { return s.action }
+func (s actionStep) guard() string             { return s.when }
+func (s actionStep) arguments() map[string]any { return s.args }
+
+func verbSteps(defs catalog.Definitions, verb string) ([]actionStep, error) {
+	entry, ok := defs.Lookup(rootRef("verb", verb))
+	if !ok {
+		return nil, fmt.Errorf("unknown catalog record verb:%s", verb)
+	}
+	raw, ok := property(entry.Properties(), "steps")
+	if !ok || raw == nil {
+		return nil, nil
+	}
+	items, ok := raw.([]any)
+	if !ok {
+		return nil, nil
+	}
+	steps := make([]actionStep, 0, len(items))
+	for _, item := range items {
+		row, _ := item.(map[string]any)
+		args, _ := row["args"].(map[string]any)
+		steps = append(steps, newActionStep(text(row["action"]), text(row["when"]), args))
+	}
+	return steps, nil
+}
+
+func definitionText(defs catalog.Definitions, ref values.Ref, key string) string {
+	entry, ok := defs.Lookup(ref)
+	if !ok {
+		return ""
+	}
+	val, ok := property(entry.Properties(), key)
+	if !ok {
+		return ""
+	}
+	return text(val)
+}
+
+type invocation struct {
+	event values.Event
+	args  map[string]any
+}
+
+func newInvocation(event values.Event, args map[string]any) invocation {
+	return invocation{event: event, args: args}
+}
+
+func (a invocation) rawEvent() values.Event  { return a.event }
+func (a invocation) scope() values.Ref       { return a.event.Scope() }
+func (a invocation) argument(key string) any { return a.args[key] }
+func (a invocation) text(key string) string  { return text(a.argument(key)) }
+func (a invocation) int(key string) int      { return number(a.argument(key)) }
+func (a invocation) bool(key string) bool {
+	value, _ := a.argument(key).(bool)
+	return value
+}
+func (a invocation) strings(key string) []string {
+	switch items := a.argument(key).(type) {
+	case []string:
+		return items
+	case []any:
+		out := make([]string, 0, len(items))
+		for _, item := range items {
+			out = append(out, text(item))
+		}
+		return out
+	default:
+		return nil
+	}
+}
+
+func (a invocation) argsExcept(keys ...string) []values.Property {
+	out := make([]values.Property, 0, len(a.args))
+	for _, key := range slices.Sorted(maps.Keys(a.args)) {
+		if !slices.Contains(keys, key) {
+			out = append(out, values.NewProperty(key, a.args[key], ""))
+		}
+	}
+	return out
+}
+
+func (a invocation) native(id string) core.Command {
+	args := maps.Clone(a.args)
+	delete(args, "command")
+	delete(args, "widgetCommand")
+	delete(args, "count")
+	return core.Command{ID: id, Args: args, Count: a.int("count")}
+}
+
+var atoms = map[string]func(*Session, invocation) error{
+	"native.run":          (*Session).runNative,
+	"location.neighbor":   (*Session).selectNeighbor,
+	"location.select":     (*Session).selectLocation,
+	"location.enter":      (*Session).enterLevel,
+	"location.exit":       (*Session).exitLevel,
+	"location.root":       (*Session).rootLevel,
+	"location.jump":       (*Session).jumpOutline,
+	"viewport.pan":        (*Session).panViewport,
+	"viewport.center":     (*Session).centerViewport,
+	"connection.begin":    (*Session).beginConnection,
+	"connection.complete": (*Session).completeConnection,
+	"connection.cancel":   (*Session).cancelConnection,
+	"setting.toggle":      (*Session).toggleSetting,
+	"setting.cycle":       (*Session).cycleSetting,
+	"document.history":    (*Session).historyMove,
+	"document.save":       (*Session).saveDocument,
+	"property.mutate":     (*Session).mutate,
+	"property.adjust":     (*Session).adjustProperties,
+	"property.cycle":      (*Session).cycleProperty,
+	"entity.insert":       (*Session).insertEntity,
+	"overlay.open":        (*Session).openOverlay,
+	"overlay.close":       (*Session).closeOverlay,
+	"overlay.submit":      (*Session).submitOverlay,
+	"overlay.pick":        (*Session).pickOverlay,
+	"widget.handle":       (*Session).handleWidget,
+	"widget.text":         (*Session).handleWidgetText,
+}
+
+func (s *Session) apply(event values.Event) error {
+	steps, err := verbSteps(s.definitions, event.Verb())
+	if err != nil {
+		return err
+	}
+	if len(steps) == 0 {
+		change, err := s.definitions.Invoke(event)
+		if err != nil {
+			return err
+		}
+		return s.commit(change)
+	}
+	env := map[string]any{"facts": s.facts()}
+	for _, step := range steps {
+		if err := s.runStep(event, env, step); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+func (s *Session) runStep(event values.Event, env map[string]any, step actionStep) error {
+	condition, err := expr.Parse(step.guard())
+	if err != nil || !condition.Eval(env) {
+		return err
+	}
+	action, ok := atoms[step.capability()]
+	if !ok {
+		return fmt.Errorf("unknown workspace capability %q", step.capability())
+	}
+	stepArgs := step.arguments()
+	args := make(map[string]any, len(stepArgs)+len(event.Arguments()))
+	maps.Copy(args, stepArgs)
+	for _, arg := range event.Arguments() {
+		args[arg.Key()] = arg.Value()
+	}
+	return action(s, newInvocation(event, args))
+}
+
+func (s *Session) runNative(a invocation) error {
+	s.native = append(s.native, a.native(a.text("command")))
+	return nil
+}
+
+func property(properties []values.Property, key string) (any, bool) {
+	for _, prop := range properties {
+		if prop.Key() == key {
+			return prop.Value(), true
+		}
+	}
+	return nil, false
+}
+
+func text(value any) string {
+	if value == nil {
+		return ""
+	}
+	return fmt.Sprint(value)
+}
+
+func number(value any) int {
+	if n, ok := value.(int); ok {
+		return n
+	}
+	n, _ := strconv.Atoi(text(value))
+	return n
+}

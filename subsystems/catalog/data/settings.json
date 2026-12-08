@@ -1,0 +1,188 @@
+{
+  "name": "settings",
+  "priority": 0,
+  "entries": [
+    {
+      "ref": {
+        "kind": "setting",
+        "id": "splitView"
+      },
+      "properties": {
+        "value": false,
+        "controls": {
+          "value": {
+            "label": "splitView",
+            "editor": "bool",
+            "type": "bool",
+            "required": true
+          }
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "setting",
+        "id": "splitRatio"
+      },
+      "properties": {
+        "value": 0.58,
+        "controls": {
+          "value": {
+            "label": "splitRatio",
+            "editor": "number",
+            "type": "number",
+            "required": true
+          }
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "setting",
+        "id": "showOutline"
+      },
+      "properties": {
+        "value": false,
+        "controls": {
+          "value": {
+            "label": "showOutline",
+            "editor": "bool",
+            "type": "bool",
+            "required": true
+          }
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "setting",
+        "id": "outlineRatio"
+      },
+      "properties": {
+        "value": 0.24,
+        "controls": {
+          "value": {
+            "label": "outlineRatio",
+            "editor": "number",
+            "type": "number",
+            "required": true
+          }
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "setting",
+        "id": "showBoundaryPorts"
+      },
+      "properties": {
+        "value": true,
+        "controls": {
+          "value": {
+            "label": "showBoundaryPorts",
+            "editor": "bool",
+            "type": "bool",
+            "required": true
+          }
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "setting",
+        "id": "showZoomBadges"
+      },
+      "properties": {
+        "value": true,
+        "controls": {
+          "value": {
+            "label": "showZoomBadges",
+            "editor": "bool",
+            "type": "bool",
+            "required": true
+          }
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "setting",
+        "id": "direction"
+      },
+      "properties": {
+        "value": "TD",
+        "controls": {
+          "value": {
+            "label": "direction",
+            "editor": "text",
+            "type": "string",
+            "required": true
+          }
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "setting",
+        "id": "density"
+      },
+      "properties": {
+        "value": "balanced",
+        "controls": {
+          "value": {
+            "label": "density",
+            "editor": "enum",
+            "type": "string",
+            "required": true,
+            "choices": [
+              "compact",
+              "balanced",
+              "spacious"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "setting",
+        "id": "theme"
+      },
+      "properties": {
+        "value": "c4-midnight",
+        "controls": {
+          "value": {
+            "label": "theme",
+            "editor": "enum",
+            "type": "string",
+            "required": true,
+            "refKind": "theme",
+            "choiceKind": "theme"
+          }
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "setting",
+        "id": "trail.placement"
+      },
+      "properties": {
+        "value": "header",
+        "controls": {
+          "value": {
+            "label": "trail.placement",
+            "editor": "enum",
+            "type": "string",
+            "required": true,
+            "choices": [
+              "header",
+              "title",
+              "off"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

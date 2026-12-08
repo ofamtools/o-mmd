@@ -1,0 +1,1780 @@
+{
+  "name": "properties",
+  "priority": 0,
+  "entries": [
+    {
+      "ref": {
+        "kind": "property",
+        "id": "id",
+        "path": [
+          {
+            "kind": "diagram",
+            "id": "diagram"
+          }
+        ]
+      },
+      "properties": {
+        "label": "ID",
+        "editor": "text",
+        "type": "string",
+        "required": true
+      }
+    },
+    {
+      "ref": {
+        "kind": "property",
+        "id": "dialect",
+        "path": [
+          {
+            "kind": "diagram",
+            "id": "diagram"
+          }
+        ]
+      },
+      "properties": {
+        "label": "Dialect",
+        "editor": "enum",
+        "choiceKind": "dialect"
+      }
+    },
+    {
+      "ref": {
+        "kind": "property",
+        "id": "direction",
+        "path": [
+          {
+            "kind": "diagram",
+            "id": "diagram"
+          }
+        ]
+      },
+      "properties": {
+        "label": "Direction",
+        "editor": "enum",
+        "type": "string",
+        "choices": [
+          "TD",
+          "LR",
+          "BT",
+          "RL"
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "property",
+        "id": "id",
+        "path": [
+          {
+            "kind": "level",
+            "id": "level"
+          }
+        ]
+      },
+      "properties": {
+        "label": "ID",
+        "editor": "text",
+        "type": "string",
+        "required": true
+      }
+    },
+    {
+      "ref": {
+        "kind": "property",
+        "id": "direction",
+        "path": [
+          {
+            "kind": "level",
+            "id": "level"
+          }
+        ]
+      },
+      "properties": {
+        "label": "Direction",
+        "editor": "enum",
+        "type": "string",
+        "choices": [
+          "TD",
+          "LR",
+          "BT",
+          "RL"
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "property",
+        "id": "order",
+        "path": [
+          {
+            "kind": "level",
+            "id": "level"
+          }
+        ]
+      },
+      "properties": {
+        "label": "Order",
+        "editor": "refs",
+        "refKinds": [
+          "node"
+        ],
+        "repeatable": true
+      }
+    },
+    {
+      "ref": {
+        "kind": "property",
+        "id": "id",
+        "path": [
+          {
+            "kind": "node",
+            "id": "node"
+          }
+        ]
+      },
+      "properties": {
+        "label": "ID",
+        "editor": "text",
+        "type": "string",
+        "required": true
+      }
+    },
+    {
+      "ref": {
+        "kind": "property",
+        "id": "label",
+        "path": [
+          {
+            "kind": "node",
+            "id": "node"
+          }
+        ]
+      },
+      "properties": {
+        "label": "Label",
+        "editor": "text",
+        "type": "string"
+      }
+    },
+    {
+      "ref": {
+        "kind": "property",
+        "id": "shape",
+        "path": [
+          {
+            "kind": "node",
+            "id": "node"
+          }
+        ]
+      },
+      "properties": {
+        "label": "Shape",
+        "editor": "enum",
+        "choiceKind": "shape",
+        "default": "rect"
+      }
+    },
+    {
+      "ref": {
+        "kind": "property",
+        "id": "class",
+        "path": [
+          {
+            "kind": "node",
+            "id": "node"
+          }
+        ]
+      },
+      "properties": {
+        "label": "Class",
+        "editor": "ref",
+        "refKinds": [
+          "style"
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "property",
+        "id": "childLink",
+        "path": [
+          {
+            "kind": "node",
+            "id": "node"
+          }
+        ]
+      },
+      "properties": {
+        "label": "Child Link",
+        "editor": "path"
+      }
+    },
+    {
+      "ref": {
+        "kind": "property",
+        "id": "offsetX",
+        "path": [
+          {
+            "kind": "node",
+            "id": "node"
+          }
+        ]
+      },
+      "properties": {
+        "label": "Offset X",
+        "editor": "int"
+      }
+    },
+    {
+      "ref": {
+        "kind": "property",
+        "id": "offsetY",
+        "path": [
+          {
+            "kind": "node",
+            "id": "node"
+          }
+        ]
+      },
+      "properties": {
+        "label": "Offset Y",
+        "editor": "int"
+      }
+    },
+    {
+      "ref": {
+        "kind": "property",
+        "id": "id",
+        "path": [
+          {
+            "kind": "edge",
+            "id": "edge"
+          }
+        ]
+      },
+      "properties": {
+        "label": "ID",
+        "editor": "text",
+        "type": "string",
+        "required": true
+      }
+    },
+    {
+      "ref": {
+        "kind": "property",
+        "id": "from",
+        "path": [
+          {
+            "kind": "edge",
+            "id": "edge"
+          }
+        ]
+      },
+      "properties": {
+        "label": "From",
+        "editor": "ref",
+        "refKinds": [
+          "node",
+          "boundary"
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "property",
+        "id": "to",
+        "path": [
+          {
+            "kind": "edge",
+            "id": "edge"
+          }
+        ]
+      },
+      "properties": {
+        "label": "To",
+        "editor": "ref",
+        "refKinds": [
+          "node",
+          "boundary"
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "property",
+        "id": "label",
+        "path": [
+          {
+            "kind": "edge",
+            "id": "edge"
+          }
+        ]
+      },
+      "properties": {
+        "label": "Label",
+        "editor": "text",
+        "type": "string"
+      }
+    },
+    {
+      "ref": {
+        "kind": "property",
+        "id": "kind",
+        "path": [
+          {
+            "kind": "edge",
+            "id": "edge"
+          }
+        ]
+      },
+      "properties": {
+        "label": "Kind",
+        "editor": "enum",
+        "choiceKind": "edge-kind",
+        "default": "arrow"
+      }
+    },
+    {
+      "ref": {
+        "kind": "property",
+        "id": "id",
+        "path": [
+          {
+            "kind": "group",
+            "id": "group"
+          }
+        ]
+      },
+      "properties": {
+        "label": "ID",
+        "editor": "text",
+        "type": "string",
+        "required": true
+      }
+    },
+    {
+      "ref": {
+        "kind": "property",
+        "id": "label",
+        "path": [
+          {
+            "kind": "group",
+            "id": "group"
+          }
+        ]
+      },
+      "properties": {
+        "label": "Label",
+        "editor": "text",
+        "type": "string"
+      }
+    },
+    {
+      "ref": {
+        "kind": "property",
+        "id": "direction",
+        "path": [
+          {
+            "kind": "group",
+            "id": "group"
+          }
+        ]
+      },
+      "properties": {
+        "label": "Direction",
+        "editor": "enum",
+        "type": "string",
+        "choices": [
+          "",
+          "TD",
+          "LR",
+          "BT",
+          "RL"
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "property",
+        "id": "nodeIDs",
+        "path": [
+          {
+            "kind": "group",
+            "id": "group"
+          }
+        ]
+      },
+      "properties": {
+        "label": "Nodes",
+        "editor": "ref",
+        "refKinds": [
+          "node"
+        ],
+        "repeatable": true
+      }
+    },
+    {
+      "ref": {
+        "kind": "property",
+        "id": "name",
+        "path": [
+          {
+            "kind": "style",
+            "id": "style"
+          }
+        ]
+      },
+      "properties": {
+        "label": "Name",
+        "editor": "text"
+      }
+    },
+    {
+      "ref": {
+        "kind": "property",
+        "id": "description",
+        "path": [
+          {
+            "kind": "style",
+            "id": "style"
+          }
+        ]
+      },
+      "properties": {
+        "label": "Description",
+        "editor": "text"
+      }
+    },
+    {
+      "ref": {
+        "kind": "property",
+        "id": "defaultShape",
+        "path": [
+          {
+            "kind": "style",
+            "id": "style"
+          }
+        ]
+      },
+      "properties": {
+        "label": "Default Shape",
+        "editor": "text"
+      }
+    },
+    {
+      "ref": {
+        "kind": "property",
+        "id": "fill",
+        "path": [
+          {
+            "kind": "style",
+            "id": "style"
+          }
+        ]
+      },
+      "properties": {
+        "label": "Fill",
+        "editor": "text"
+      }
+    },
+    {
+      "ref": {
+        "kind": "property",
+        "id": "stroke",
+        "path": [
+          {
+            "kind": "style",
+            "id": "style"
+          }
+        ]
+      },
+      "properties": {
+        "label": "Stroke",
+        "editor": "text"
+      }
+    },
+    {
+      "ref": {
+        "kind": "property",
+        "id": "strokeWidth",
+        "path": [
+          {
+            "kind": "style",
+            "id": "style"
+          }
+        ]
+      },
+      "properties": {
+        "label": "Stroke Width",
+        "editor": "text"
+      }
+    },
+    {
+      "ref": {
+        "kind": "property",
+        "id": "dashArray",
+        "path": [
+          {
+            "kind": "style",
+            "id": "style"
+          }
+        ]
+      },
+      "properties": {
+        "label": "Dash Array",
+        "editor": "text"
+      }
+    },
+    {
+      "ref": {
+        "kind": "property",
+        "id": "color",
+        "path": [
+          {
+            "kind": "style",
+            "id": "style"
+          }
+        ]
+      },
+      "properties": {
+        "label": "Color",
+        "editor": "text"
+      }
+    },
+    {
+      "ref": {
+        "kind": "property",
+        "id": "tone",
+        "path": [
+          {
+            "kind": "style",
+            "id": "style"
+          }
+        ]
+      },
+      "properties": {
+        "label": "Tone",
+        "editor": "text"
+      }
+    },
+    {
+      "ref": {
+        "kind": "property",
+        "id": "id",
+        "path": [
+          {
+            "kind": "boundary",
+            "id": "boundary"
+          }
+        ]
+      },
+      "properties": {
+        "label": "ID",
+        "editor": "text",
+        "type": "string",
+        "required": true
+      }
+    },
+    {
+      "ref": {
+        "kind": "property",
+        "id": "external",
+        "path": [
+          {
+            "kind": "boundary",
+            "id": "boundary"
+          }
+        ]
+      },
+      "properties": {
+        "label": "External",
+        "editor": "ref",
+        "refKinds": [
+          "node"
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "property",
+        "id": "edge",
+        "path": [
+          {
+            "kind": "boundary",
+            "id": "boundary"
+          }
+        ]
+      },
+      "properties": {
+        "label": "Edge",
+        "editor": "ref",
+        "refKinds": [
+          "edge"
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "property",
+        "id": "side",
+        "path": [
+          {
+            "kind": "boundary",
+            "id": "boundary"
+          }
+        ]
+      },
+      "properties": {
+        "label": "Side",
+        "editor": "enum",
+        "choices": [
+          "in",
+          "out"
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "property",
+        "id": "id",
+        "path": [
+          {
+            "kind": "relation",
+            "id": "relation"
+          }
+        ]
+      },
+      "properties": {
+        "label": "ID",
+        "editor": "text",
+        "type": "string",
+        "required": true
+      }
+    },
+    {
+      "ref": {
+        "kind": "property",
+        "id": "kind",
+        "path": [
+          {
+            "kind": "relation",
+            "id": "relation"
+          }
+        ]
+      },
+      "properties": {
+        "label": "Kind",
+        "editor": "text"
+      }
+    },
+    {
+      "ref": {
+        "kind": "property",
+        "id": "from",
+        "path": [
+          {
+            "kind": "relation",
+            "id": "relation"
+          }
+        ]
+      },
+      "properties": {
+        "label": "From",
+        "editor": "ref"
+      }
+    },
+    {
+      "ref": {
+        "kind": "property",
+        "id": "to",
+        "path": [
+          {
+            "kind": "relation",
+            "id": "relation"
+          }
+        ]
+      },
+      "properties": {
+        "label": "To",
+        "editor": "ref"
+      }
+    },
+    {
+      "ref": {
+        "kind": "property",
+        "id": "id",
+        "path": [
+          {
+            "kind": "shape",
+            "id": "shape"
+          }
+        ]
+      },
+      "properties": {
+        "label": "id",
+        "editor": "text",
+        "type": "string",
+        "required": true
+      }
+    },
+    {
+      "ref": {
+        "kind": "property",
+        "id": "label",
+        "path": [
+          {
+            "kind": "shape",
+            "id": "shape"
+          }
+        ]
+      },
+      "properties": {
+        "label": "label",
+        "editor": "text",
+        "type": "string"
+      }
+    },
+    {
+      "ref": {
+        "kind": "property",
+        "id": "open",
+        "path": [
+          {
+            "kind": "shape",
+            "id": "shape"
+          }
+        ]
+      },
+      "properties": {
+        "label": "open",
+        "editor": "text",
+        "type": "string"
+      }
+    },
+    {
+      "ref": {
+        "kind": "property",
+        "id": "close",
+        "path": [
+          {
+            "kind": "shape",
+            "id": "shape"
+          }
+        ]
+      },
+      "properties": {
+        "label": "close",
+        "editor": "text",
+        "type": "string"
+      }
+    },
+    {
+      "ref": {
+        "kind": "property",
+        "id": "frame",
+        "path": [
+          {
+            "kind": "shape",
+            "id": "shape"
+          }
+        ]
+      },
+      "properties": {
+        "label": "frame",
+        "editor": "text",
+        "type": "string",
+        "refKind": "canvas.frame",
+        "required": true
+      }
+    },
+    {
+      "ref": {
+        "kind": "property",
+        "id": "id",
+        "path": [
+          {
+            "kind": "edge-kind",
+            "id": "edge-kind"
+          }
+        ]
+      },
+      "properties": {
+        "label": "id",
+        "editor": "text",
+        "type": "string",
+        "required": true
+      }
+    },
+    {
+      "ref": {
+        "kind": "property",
+        "id": "label",
+        "path": [
+          {
+            "kind": "edge-kind",
+            "id": "edge-kind"
+          }
+        ]
+      },
+      "properties": {
+        "label": "label",
+        "editor": "text",
+        "type": "string"
+      }
+    },
+    {
+      "ref": {
+        "kind": "property",
+        "id": "token",
+        "path": [
+          {
+            "kind": "edge-kind",
+            "id": "edge-kind"
+          }
+        ]
+      },
+      "properties": {
+        "label": "token",
+        "editor": "text",
+        "type": "string"
+      }
+    },
+    {
+      "ref": {
+        "kind": "property",
+        "id": "labeledPrefix",
+        "path": [
+          {
+            "kind": "edge-kind",
+            "id": "edge-kind"
+          }
+        ]
+      },
+      "properties": {
+        "label": "labeledPrefix",
+        "editor": "text",
+        "type": "string"
+      }
+    },
+    {
+      "ref": {
+        "kind": "property",
+        "id": "labeledSuffix",
+        "path": [
+          {
+            "kind": "edge-kind",
+            "id": "edge-kind"
+          }
+        ]
+      },
+      "properties": {
+        "label": "labeledSuffix",
+        "editor": "text",
+        "type": "string"
+      }
+    },
+    {
+      "ref": {
+        "kind": "property",
+        "id": "linkStyle",
+        "path": [
+          {
+            "kind": "edge-kind",
+            "id": "edge-kind"
+          }
+        ]
+      },
+      "properties": {
+        "label": "linkStyle",
+        "editor": "text",
+        "type": "string",
+        "refKind": "canvas.link",
+        "required": true
+      }
+    },
+    {
+      "ref": {
+        "kind": "property",
+        "id": "id",
+        "path": [
+          {
+            "kind": "dialect",
+            "id": "dialect"
+          }
+        ]
+      },
+      "properties": {
+        "label": "id",
+        "editor": "text",
+        "type": "string",
+        "required": true
+      }
+    },
+    {
+      "ref": {
+        "kind": "property",
+        "id": "label",
+        "path": [
+          {
+            "kind": "dialect",
+            "id": "dialect"
+          }
+        ]
+      },
+      "properties": {
+        "label": "label",
+        "editor": "text",
+        "type": "string"
+      }
+    },
+    {
+      "ref": {
+        "kind": "property",
+        "id": "header",
+        "path": [
+          {
+            "kind": "dialect",
+            "id": "dialect"
+          }
+        ]
+      },
+      "properties": {
+        "label": "header",
+        "editor": "text",
+        "type": "string",
+        "required": true
+      }
+    },
+    {
+      "ref": {
+        "kind": "property",
+        "id": "aliases",
+        "path": [
+          {
+            "kind": "dialect",
+            "id": "dialect"
+          }
+        ]
+      },
+      "properties": {
+        "label": "aliases",
+        "editor": "json",
+        "type": "list"
+      }
+    },
+    {
+      "ref": {
+        "kind": "property",
+        "id": "directions",
+        "path": [
+          {
+            "kind": "dialect",
+            "id": "dialect"
+          }
+        ]
+      },
+      "properties": {
+        "label": "directions",
+        "editor": "json",
+        "type": "list"
+      }
+    },
+    {
+      "ref": {
+        "kind": "property",
+        "id": "defaultDirection",
+        "path": [
+          {
+            "kind": "dialect",
+            "id": "dialect"
+          }
+        ]
+      },
+      "properties": {
+        "label": "defaultDirection",
+        "editor": "text",
+        "type": "string",
+        "required": true
+      }
+    },
+    {
+      "ref": {
+        "kind": "property",
+        "id": "dialect",
+        "path": [
+          {
+            "kind": "sample",
+            "id": "sample"
+          }
+        ]
+      },
+      "properties": {
+        "label": "dialect",
+        "editor": "text",
+        "type": "string",
+        "refKind": "dialect",
+        "required": true
+      }
+    },
+    {
+      "ref": {
+        "kind": "property",
+        "id": "direction",
+        "path": [
+          {
+            "kind": "sample",
+            "id": "sample"
+          }
+        ]
+      },
+      "properties": {
+        "label": "direction",
+        "editor": "text",
+        "type": "string"
+      }
+    },
+    {
+      "ref": {
+        "kind": "property",
+        "id": "props",
+        "path": [
+          {
+            "kind": "sample",
+            "id": "sample"
+          }
+        ]
+      },
+      "properties": {
+        "label": "props",
+        "editor": "json",
+        "type": "object"
+      }
+    },
+    {
+      "ref": {
+        "kind": "property",
+        "id": "root",
+        "path": [
+          {
+            "kind": "sample",
+            "id": "sample"
+          }
+        ]
+      },
+      "properties": {
+        "label": "root",
+        "editor": "json",
+        "type": "object",
+        "required": true
+      }
+    },
+    {
+      "ref": {
+        "kind": "property",
+        "id": "id",
+        "path": [
+          {
+            "kind": "canvas.frame",
+            "id": "canvas.frame"
+          }
+        ]
+      },
+      "properties": {
+        "label": "id",
+        "editor": "text",
+        "type": "string"
+      }
+    },
+    {
+      "ref": {
+        "kind": "property",
+        "id": "tl",
+        "path": [
+          {
+            "kind": "canvas.frame",
+            "id": "canvas.frame"
+          }
+        ]
+      },
+      "properties": {
+        "label": "tl",
+        "editor": "text",
+        "type": "string",
+        "required": true
+      }
+    },
+    {
+      "ref": {
+        "kind": "property",
+        "id": "t",
+        "path": [
+          {
+            "kind": "canvas.frame",
+            "id": "canvas.frame"
+          }
+        ]
+      },
+      "properties": {
+        "label": "t",
+        "editor": "text",
+        "type": "string",
+        "required": true
+      }
+    },
+    {
+      "ref": {
+        "kind": "property",
+        "id": "tr",
+        "path": [
+          {
+            "kind": "canvas.frame",
+            "id": "canvas.frame"
+          }
+        ]
+      },
+      "properties": {
+        "label": "tr",
+        "editor": "text",
+        "type": "string",
+        "required": true
+      }
+    },
+    {
+      "ref": {
+        "kind": "property",
+        "id": "l",
+        "path": [
+          {
+            "kind": "canvas.frame",
+            "id": "canvas.frame"
+          }
+        ]
+      },
+      "properties": {
+        "label": "l",
+        "editor": "text",
+        "type": "string",
+        "required": true
+      }
+    },
+    {
+      "ref": {
+        "kind": "property",
+        "id": "r",
+        "path": [
+          {
+            "kind": "canvas.frame",
+            "id": "canvas.frame"
+          }
+        ]
+      },
+      "properties": {
+        "label": "r",
+        "editor": "text",
+        "type": "string",
+        "required": true
+      }
+    },
+    {
+      "ref": {
+        "kind": "property",
+        "id": "bl",
+        "path": [
+          {
+            "kind": "canvas.frame",
+            "id": "canvas.frame"
+          }
+        ]
+      },
+      "properties": {
+        "label": "bl",
+        "editor": "text",
+        "type": "string",
+        "required": true
+      }
+    },
+    {
+      "ref": {
+        "kind": "property",
+        "id": "b",
+        "path": [
+          {
+            "kind": "canvas.frame",
+            "id": "canvas.frame"
+          }
+        ]
+      },
+      "properties": {
+        "label": "b",
+        "editor": "text",
+        "type": "string",
+        "required": true
+      }
+    },
+    {
+      "ref": {
+        "kind": "property",
+        "id": "br",
+        "path": [
+          {
+            "kind": "canvas.frame",
+            "id": "canvas.frame"
+          }
+        ]
+      },
+      "properties": {
+        "label": "br",
+        "editor": "text",
+        "type": "string",
+        "required": true
+      }
+    },
+    {
+      "ref": {
+        "kind": "property",
+        "id": "id",
+        "path": [
+          {
+            "kind": "canvas.link",
+            "id": "canvas.link"
+          }
+        ]
+      },
+      "properties": {
+        "label": "id",
+        "editor": "text",
+        "type": "string"
+      }
+    },
+    {
+      "ref": {
+        "kind": "property",
+        "id": "h",
+        "path": [
+          {
+            "kind": "canvas.link",
+            "id": "canvas.link"
+          }
+        ]
+      },
+      "properties": {
+        "label": "h",
+        "editor": "text",
+        "type": "string"
+      }
+    },
+    {
+      "ref": {
+        "kind": "property",
+        "id": "v",
+        "path": [
+          {
+            "kind": "canvas.link",
+            "id": "canvas.link"
+          }
+        ]
+      },
+      "properties": {
+        "label": "v",
+        "editor": "text",
+        "type": "string"
+      }
+    },
+    {
+      "ref": {
+        "kind": "property",
+        "id": "arrowRight",
+        "path": [
+          {
+            "kind": "canvas.link",
+            "id": "canvas.link"
+          }
+        ]
+      },
+      "properties": {
+        "label": "arrowRight",
+        "editor": "text",
+        "type": "string"
+      }
+    },
+    {
+      "ref": {
+        "kind": "property",
+        "id": "arrowLeft",
+        "path": [
+          {
+            "kind": "canvas.link",
+            "id": "canvas.link"
+          }
+        ]
+      },
+      "properties": {
+        "label": "arrowLeft",
+        "editor": "text",
+        "type": "string"
+      }
+    },
+    {
+      "ref": {
+        "kind": "property",
+        "id": "arrowDown",
+        "path": [
+          {
+            "kind": "canvas.link",
+            "id": "canvas.link"
+          }
+        ]
+      },
+      "properties": {
+        "label": "arrowDown",
+        "editor": "text",
+        "type": "string"
+      }
+    },
+    {
+      "ref": {
+        "kind": "property",
+        "id": "arrowUp",
+        "path": [
+          {
+            "kind": "canvas.link",
+            "id": "canvas.link"
+          }
+        ]
+      },
+      "properties": {
+        "label": "arrowUp",
+        "editor": "text",
+        "type": "string"
+      }
+    },
+    {
+      "ref": {
+        "kind": "property",
+        "id": "bi",
+        "path": [
+          {
+            "kind": "canvas.link",
+            "id": "canvas.link"
+          }
+        ]
+      },
+      "properties": {
+        "label": "bi",
+        "editor": "bool",
+        "type": "bool"
+      }
+    },
+    {
+      "ref": {
+        "kind": "property",
+        "id": "open",
+        "path": [
+          {
+            "kind": "canvas.link",
+            "id": "canvas.link"
+          }
+        ]
+      },
+      "properties": {
+        "label": "open",
+        "editor": "bool",
+        "type": "bool"
+      }
+    },
+    {
+      "ref": {
+        "kind": "property",
+        "id": "mask",
+        "path": [
+          {
+            "kind": "canvas.junction",
+            "id": "canvas.junction"
+          }
+        ]
+      },
+      "properties": {
+        "label": "mask",
+        "editor": "int",
+        "type": "int",
+        "required": true
+      }
+    },
+    {
+      "ref": {
+        "kind": "property",
+        "id": "glyph",
+        "path": [
+          {
+            "kind": "canvas.junction",
+            "id": "canvas.junction"
+          }
+        ]
+      },
+      "properties": {
+        "label": "glyph",
+        "editor": "text",
+        "type": "string",
+        "required": true
+      }
+    },
+    {
+      "ref": {
+        "kind": "property",
+        "id": "value",
+        "path": [
+          {
+            "kind": "setting",
+            "id": "setting"
+          }
+        ]
+      },
+      "properties": {
+        "label": "Value",
+        "editor": "json"
+      }
+    },
+    {
+      "ref": {
+        "kind": "property",
+        "id": "controls",
+        "path": [
+          {
+            "kind": "setting",
+            "id": "setting"
+          }
+        ]
+      },
+      "properties": {
+        "label": "Controls",
+        "editor": "json"
+      }
+    },
+    {
+      "ref": {
+        "kind": "property",
+        "id": "id",
+        "path": [
+          {
+            "kind": "verb",
+            "id": "verb"
+          }
+        ]
+      },
+      "properties": {
+        "label": "ID",
+        "editor": "text",
+        "type": "string",
+        "required": true
+      }
+    },
+    {
+      "ref": {
+        "kind": "property",
+        "id": "adapter",
+        "path": [
+          {
+            "kind": "verb",
+            "id": "verb"
+          }
+        ]
+      },
+      "properties": {
+        "label": "Adapter",
+        "editor": "text",
+        "type": "string",
+        "refKind": "capability"
+      }
+    },
+    {
+      "ref": {
+        "kind": "property",
+        "id": "adapter",
+        "path": [
+          {
+            "kind": "editor",
+            "id": "editor"
+          }
+        ]
+      },
+      "properties": {
+        "label": "Adapter",
+        "editor": "text",
+        "type": "string",
+        "refKind": "capability",
+        "required": true
+      }
+    },
+    {
+      "ref": {
+        "kind": "property",
+        "id": "token",
+        "path": [
+          {
+            "kind": "directive",
+            "id": "directive"
+          }
+        ]
+      },
+      "properties": {
+        "label": "Token",
+        "editor": "text",
+        "type": "string",
+        "required": true
+      }
+    },
+    {
+      "ref": {
+        "kind": "property",
+        "id": "handler",
+        "path": [
+          {
+            "kind": "directive",
+            "id": "directive"
+          }
+        ]
+      },
+      "properties": {
+        "label": "Handler",
+        "editor": "text",
+        "type": "string",
+        "required": true
+      }
+    },
+    {
+      "ref": {
+        "kind": "property",
+        "id": "adapter",
+        "path": [
+          {
+            "kind": "format",
+            "id": "format"
+          }
+        ]
+      },
+      "properties": {
+        "label": "Adapter",
+        "editor": "text",
+        "type": "string",
+        "refKind": "capability",
+        "required": true
+      }
+    },
+    {
+      "ref": {
+        "kind": "property",
+        "id": "extensions",
+        "path": [
+          {
+            "kind": "format",
+            "id": "format"
+          }
+        ]
+      },
+      "properties": {
+        "label": "Extensions",
+        "editor": "json",
+        "type": "list"
+      }
+    },
+    {
+      "ref": {
+        "kind": "property",
+        "id": "adapter",
+        "path": [
+          {
+            "kind": "delivery",
+            "id": "delivery"
+          }
+        ]
+      },
+      "properties": {
+        "label": "Adapter",
+        "editor": "text",
+        "type": "string",
+        "refKind": "capability",
+        "required": true
+      }
+    },
+    {
+      "ref": {
+        "kind": "property",
+        "id": "format",
+        "path": [
+          {
+            "kind": "delivery",
+            "id": "delivery"
+          }
+        ]
+      },
+      "properties": {
+        "label": "Format",
+        "editor": "ref",
+        "type": "string",
+        "refKind": "format"
+      }
+    },
+    {
+      "ref": {
+        "kind": "editor",
+        "id": "text"
+      },
+      "properties": {
+        "label": "Text",
+        "type": "string",
+        "adapter": "property.text"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "property.text"
+      },
+      "properties": {}
+    },
+    {
+      "ref": {
+        "kind": "editor",
+        "id": "bool"
+      },
+      "properties": {
+        "label": "Toggle",
+        "type": "bool",
+        "adapter": "property.bool"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "property.bool"
+      },
+      "properties": {}
+    },
+    {
+      "ref": {
+        "kind": "editor",
+        "id": "enum"
+      },
+      "properties": {
+        "label": "Picker",
+        "type": "string",
+        "adapter": "property.enum"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "property.enum"
+      },
+      "properties": {}
+    },
+    {
+      "ref": {
+        "kind": "editor",
+        "id": "ref"
+      },
+      "properties": {
+        "label": "Reference Picker",
+        "type": "ref",
+        "adapter": "property.ref"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "property.ref"
+      },
+      "properties": {}
+    },
+    {
+      "ref": {
+        "kind": "editor",
+        "id": "refs"
+      },
+      "properties": {
+        "label": "Reference List",
+        "type": "list",
+        "adapter": "property.refs"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "property.refs"
+      },
+      "properties": {}
+    },
+    {
+      "ref": {
+        "kind": "editor",
+        "id": "path"
+      },
+      "properties": {
+        "label": "Path",
+        "type": "path",
+        "adapter": "property.path"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "property.path"
+      },
+      "properties": {}
+    },
+    {
+      "ref": {
+        "kind": "editor",
+        "id": "number"
+      },
+      "properties": {
+        "label": "Number",
+        "type": "float",
+        "adapter": "property.number"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "property.number"
+      },
+      "properties": {}
+    },
+    {
+      "ref": {
+        "kind": "editor",
+        "id": "int"
+      },
+      "properties": {
+        "label": "Integer",
+        "type": "int",
+        "adapter": "property.int"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "property.int"
+      },
+      "properties": {}
+    },
+    {
+      "ref": {
+        "kind": "editor",
+        "id": "json"
+      },
+      "properties": {
+        "label": "JSON",
+        "type": "object",
+        "adapter": "property.json"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "property.json"
+      },
+      "properties": {}
+    }
+  ]
+}

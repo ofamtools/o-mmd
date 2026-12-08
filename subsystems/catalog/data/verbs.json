@@ -1,0 +1,1462 @@
+{
+  "name": "verbs",
+  "priority": 0,
+  "entries": [
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "help.toggle"
+      },
+      "properties": {
+        "id": "help.toggle",
+        "description": "Toggle contextual help overlay",
+        "adapter": "help.toggle"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "help.toggle"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "help.toggle"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "focus.cycle"
+      },
+      "properties": {
+        "id": "focus.cycle",
+        "description": "Cycle focus to the next workspace pane",
+        "adapter": "focus.cycle"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "focus.cycle"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "focus.cycle"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "focus.cycle.prev"
+      },
+      "properties": {
+        "id": "focus.cycle.prev",
+        "description": "Cycle focus to the previous workspace pane",
+        "adapter": "focus.cycle.prev"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "focus.cycle.prev"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "focus.cycle.prev"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "focus.canvas"
+      },
+      "properties": {
+        "id": "focus.canvas",
+        "description": "Return focus to the visual diagram canvas",
+        "adapter": "focus.canvas"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "focus.canvas"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "focus.canvas"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "mode.raw"
+      },
+      "properties": {
+        "id": "mode.raw",
+        "description": "Switch to Raw Source Vim editor mode",
+        "adapter": "mode.raw"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "mode.raw"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "mode.raw"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "mode.visual"
+      },
+      "properties": {
+        "id": "mode.visual",
+        "description": "Return to Visual Canvas mode",
+        "adapter": "mode.visual"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "mode.visual"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "mode.visual"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "view.split.toggle"
+      },
+      "properties": {
+        "id": "view.split.toggle",
+        "description": "Toggle side-by-side Visual and Raw Split View",
+        "adapter": "view.split.toggle"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "view.split.toggle"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "view.split.toggle"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "view.outline.toggle"
+      },
+      "properties": {
+        "id": "view.outline.toggle",
+        "description": "Toggle C4 Architecture Outline tree",
+        "adapter": "view.outline.toggle"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "view.outline.toggle"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "view.outline.toggle"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "view.ports.toggle"
+      },
+      "properties": {
+        "id": "view.ports.toggle",
+        "description": "Toggle C4 boundary port stubs",
+        "adapter": "view.ports.toggle"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "view.ports.toggle"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "view.ports.toggle"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "view.badges.toggle"
+      },
+      "properties": {
+        "id": "view.badges.toggle",
+        "description": "Toggle C4 child-count zoom badges",
+        "adapter": "view.badges.toggle"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "view.badges.toggle"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "view.badges.toggle"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "diagram.direction.cycle"
+      },
+      "properties": {
+        "id": "diagram.direction.cycle",
+        "description": "Cycle diagram flow direction (TD/LR/BT/RL)",
+        "adapter": "diagram.direction.cycle"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "diagram.direction.cycle"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "diagram.direction.cycle"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "view.theme.cycle"
+      },
+      "properties": {
+        "id": "view.theme.cycle",
+        "description": "Cycle theme preset",
+        "adapter": "view.theme.cycle"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "view.theme.cycle"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "view.theme.cycle"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "history.undo"
+      },
+      "properties": {
+        "id": "history.undo",
+        "description": "Undo the last diagram change",
+        "adapter": "history.undo"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "history.undo"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "history.undo"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "history.redo"
+      },
+      "properties": {
+        "id": "history.redo",
+        "description": "Redo the previously undone change",
+        "adapter": "history.redo"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "history.redo"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "history.redo"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "file.save"
+      },
+      "properties": {
+        "id": "file.save",
+        "description": "Save diagram to disk",
+        "adapter": "file.save"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "file.save"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "file.save"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "export.open"
+      },
+      "properties": {
+        "id": "export.open",
+        "description": "Open export overlay (level, flatten, markdown, svg, png, html)",
+        "adapter": "export.open"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "export.open"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "export.open"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "palette.open"
+      },
+      "properties": {
+        "id": "palette.open",
+        "description": "Open command palette",
+        "adapter": "palette.open"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "palette.open"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "palette.open"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "canvas.nav"
+      },
+      "properties": {
+        "id": "canvas.nav",
+        "description": "Move selection spatially across diagram nodes",
+        "params": [
+          {
+            "name": "dir",
+            "required": true,
+            "enum": [
+              "left",
+              "right",
+              "up",
+              "down"
+            ],
+            "type": "string"
+          }
+        ],
+        "adapter": "canvas.nav"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "canvas.nav"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "canvas.nav"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "canvas.pan"
+      },
+      "properties": {
+        "id": "canvas.pan",
+        "description": "Pan the visual canvas viewport",
+        "params": [
+          {
+            "name": "dx",
+            "type": "int"
+          },
+          {
+            "name": "dy",
+            "type": "int"
+          }
+        ],
+        "adapter": "canvas.pan"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "canvas.pan"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "canvas.pan"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "canvas.center"
+      },
+      "properties": {
+        "id": "canvas.center",
+        "description": "Center viewport on the active diagram",
+        "adapter": "canvas.center"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "canvas.center"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "canvas.center"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "node.nudge"
+      },
+      "properties": {
+        "id": "node.nudge",
+        "description": "Nudge selected node manual layout offset",
+        "params": [
+          {
+            "name": "dx",
+            "type": "int"
+          },
+          {
+            "name": "dy",
+            "type": "int"
+          }
+        ],
+        "adapter": "node.nudge"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "node.nudge"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "node.nudge"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "zoom.in"
+      },
+      "properties": {
+        "id": "zoom.in",
+        "description": "Zoom into the selected node (creates inner graph if leaf)",
+        "adapter": "zoom.in"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "zoom.in"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "zoom.in"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "zoom.out"
+      },
+      "properties": {
+        "id": "zoom.out",
+        "description": "Zoom out to the parent C4 level",
+        "adapter": "zoom.out"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "zoom.out"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "zoom.out"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "zoom.root"
+      },
+      "properties": {
+        "id": "zoom.root",
+        "description": "Jump back to the Root C4 level",
+        "adapter": "zoom.root"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "zoom.root"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "zoom.root"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "node.promote"
+      },
+      "properties": {
+        "id": "node.promote",
+        "description": "Promote selected node up to parent C4 level",
+        "adapter": "node.promote"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "node.promote"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "node.promote"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "node.add"
+      },
+      "properties": {
+        "id": "node.add",
+        "description": "Add a new node to the active level",
+        "adapter": "node.add"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "node.add"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "node.add"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "node.add.linked"
+      },
+      "properties": {
+        "id": "node.add.linked",
+        "description": "Add a new node connected from the selected node",
+        "adapter": "node.add.linked"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "node.add.linked"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "node.add.linked"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "edge.connect.start"
+      },
+      "properties": {
+        "id": "edge.connect.start",
+        "description": "Enter connect mode to link selected node to a target",
+        "adapter": "edge.connect.start"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "edge.connect.start"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "edge.connect.start"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "edge.connect.commit"
+      },
+      "properties": {
+        "id": "edge.connect.commit",
+        "description": "Connect source node to the selected target node",
+        "adapter": "edge.connect.commit"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "edge.connect.commit"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "edge.connect.commit"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "edge.connect.cancel"
+      },
+      "properties": {
+        "id": "edge.connect.cancel",
+        "description": "Cancel connect mode",
+        "adapter": "edge.connect.cancel"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "edge.connect.cancel"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "edge.connect.cancel"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "edge.kind.cycle"
+      },
+      "properties": {
+        "id": "edge.kind.cycle",
+        "description": "Cycle edge style on outgoing edge of selected node",
+        "adapter": "edge.kind.cycle"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "edge.kind.cycle"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "edge.kind.cycle"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "node.edit.label"
+      },
+      "properties": {
+        "id": "node.edit.label",
+        "description": "Edit label of the selected node",
+        "adapter": "node.edit.label"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "node.edit.label"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "node.edit.label"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "node.edit.props"
+      },
+      "properties": {
+        "id": "node.edit.props",
+        "description": "Open universal Property Inspector for the selected node",
+        "adapter": "node.edit.props"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "node.edit.props"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "node.edit.props"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "node.shape.cycle"
+      },
+      "properties": {
+        "id": "node.shape.cycle",
+        "description": "Cycle node shape preset",
+        "adapter": "node.shape.cycle"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "node.shape.cycle"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "node.shape.cycle"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "node.class.cycle"
+      },
+      "properties": {
+        "id": "node.class.cycle",
+        "description": "Cycle C4 semantic style class (app, biz, dat)",
+        "adapter": "node.class.cycle"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "node.class.cycle"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "node.class.cycle"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "node.delete"
+      },
+      "properties": {
+        "id": "node.delete",
+        "description": "Delete the selected node",
+        "adapter": "node.delete"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "node.delete"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "node.delete"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "outline.jump"
+      },
+      "properties": {
+        "id": "outline.jump",
+        "description": "Jump canvas to the focused outline level and node",
+        "adapter": "outline.jump"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "outline.jump"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "outline.jump"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "raw.key"
+      },
+      "properties": {
+        "id": "raw.key",
+        "description": "Forward key to Raw Source Vim editor",
+        "adapter": "raw.key"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "raw.key"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "raw.key"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "modal.key"
+      },
+      "properties": {
+        "id": "modal.key",
+        "description": "Forward key to active modal widget",
+        "adapter": "modal.key",
+        "params": [
+          {
+            "name": "widgetCommand",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "modal.key"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "modal.key"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "modal.submit"
+      },
+      "properties": {
+        "id": "modal.submit",
+        "description": "Submit active modal form or action",
+        "adapter": "modal.submit"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "modal.submit"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "modal.submit"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "modal.escape"
+      },
+      "properties": {
+        "id": "modal.escape",
+        "description": "Stop editing field or close active modal",
+        "adapter": "modal.escape"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "modal.escape"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "modal.escape"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "modal.enter"
+      },
+      "properties": {
+        "id": "modal.enter",
+        "description": "Edit field, toggle option, or confirm active modal",
+        "adapter": "modal.enter"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "modal.enter"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "modal.enter"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "form.toggle"
+      },
+      "properties": {
+        "description": "Toggle bool or cycle enum field in active form",
+        "id": "form.toggle",
+        "adapter": "form.toggle"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "form.toggle"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "form.toggle"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "form.cycle"
+      },
+      "properties": {
+        "description": "Cycle enum field in active form",
+        "id": "form.cycle",
+        "adapter": "form.cycle"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "form.cycle"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "form.cycle"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "tree.fold.toggle"
+      },
+      "properties": {
+        "id": "tree.fold.toggle",
+        "description": "Toggle fold on the focused tree node",
+        "tags": [
+          "tree"
+        ],
+        "adapter": "tree.fold.toggle"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "tree.fold.toggle"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "tree.fold.toggle"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "tree.fold.open"
+      },
+      "properties": {
+        "id": "tree.fold.open",
+        "description": "Expand the focused tree node",
+        "tags": [
+          "tree"
+        ],
+        "adapter": "tree.fold.open"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "tree.fold.open"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "tree.fold.open"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "tree.fold.close"
+      },
+      "properties": {
+        "id": "tree.fold.close",
+        "description": "Collapse the focused tree node",
+        "tags": [
+          "tree"
+        ],
+        "adapter": "tree.fold.close"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "tree.fold.close"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "tree.fold.close"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "tree.fold.open.all"
+      },
+      "properties": {
+        "id": "tree.fold.open.all",
+        "description": "Expand all tree nodes",
+        "tags": [
+          "tree"
+        ],
+        "adapter": "tree.fold.open.all"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "tree.fold.open.all"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "tree.fold.open.all"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "tree.fold.close.all"
+      },
+      "properties": {
+        "id": "tree.fold.close.all",
+        "description": "Collapse all tree nodes",
+        "tags": [
+          "tree"
+        ],
+        "adapter": "tree.fold.close.all"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "tree.fold.close.all"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "tree.fold.close.all"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "tree.fold.in"
+      },
+      "properties": {
+        "id": "tree.fold.in",
+        "description": "Unfold collapsed node or step into first child",
+        "tags": [
+          "tree"
+        ],
+        "adapter": "tree.fold.in"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "tree.fold.in"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "tree.fold.in"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "tree.fold.out"
+      },
+      "properties": {
+        "id": "tree.fold.out",
+        "description": "Fold expanded node or step to parent",
+        "tags": [
+          "tree"
+        ],
+        "adapter": "tree.fold.out"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "tree.fold.out"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "tree.fold.out"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "tree.hoist.in"
+      },
+      "properties": {
+        "id": "tree.hoist.in",
+        "description": "Zoom into the focused tree node subtree",
+        "tags": [
+          "tree"
+        ],
+        "params": [
+          {
+            "name": "id",
+            "type": "string",
+            "description": "node ID to hoist (default: focused node)"
+          }
+        ],
+        "adapter": "tree.hoist.in"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "tree.hoist.in"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "tree.hoist.in"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "tree.hoist.out"
+      },
+      "properties": {
+        "id": "tree.hoist.out",
+        "description": "Zoom out one level from the hoisted subtree",
+        "tags": [
+          "tree"
+        ],
+        "adapter": "tree.hoist.out"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "tree.hoist.out"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "tree.hoist.out"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "tree.hoist.clear"
+      },
+      "properties": {
+        "id": "tree.hoist.clear",
+        "description": "Clear all hoisting and return to the full tree",
+        "tags": [
+          "tree"
+        ],
+        "adapter": "tree.hoist.clear"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "tree.hoist.clear"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "tree.hoist.clear"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "app.quit"
+      },
+      "properties": {
+        "id": "app.quit",
+        "description": "Quit o-mmd",
+        "adapter": "app.quit"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "app.quit"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "app.quit"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "motion.up"
+      },
+      "properties": {
+        "id": "motion.up",
+        "description": "Move up",
+        "adapter": "motion.up"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "motion.up"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "motion.up"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "motion.down"
+      },
+      "properties": {
+        "id": "motion.down",
+        "description": "Move down",
+        "adapter": "motion.down"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "motion.down"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "motion.down"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "page.prev"
+      },
+      "properties": {
+        "id": "page.prev",
+        "description": "Go to the previous page",
+        "adapter": "page.prev"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "page.prev"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "page.prev"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "page.next"
+      },
+      "properties": {
+        "id": "page.next",
+        "description": "Go to the next page",
+        "adapter": "page.next"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "page.next"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "page.next"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "property.apply"
+      },
+      "properties": {
+        "id": "property.apply",
+        "description": "Apply properties to the active record",
+        "adapter": "property.apply"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "property.apply"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "property.apply"
+        }
+      }
+    }
+  ]
+}

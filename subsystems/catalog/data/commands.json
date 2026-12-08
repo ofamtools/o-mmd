@@ -1,0 +1,625 @@
+{
+  "name": "commands",
+  "priority": 0,
+  "entries": [
+    {
+      "ref": {
+        "kind": "cli-command",
+        "id": "render"
+      },
+      "properties": {
+        "name": "render",
+        "summary": "render a diagram level as styled Unicode art to stdout",
+        "category": "View",
+        "usage": "[FILE] [--path a/b] [--width 100] [--height 32] [--theme c4-midnight]",
+        "parameters": [
+          {
+            "name": "path",
+            "flag": "--path",
+            "type": "string",
+            "description": "C4 zoom path (e.g. orders/intake)"
+          },
+          {
+            "name": "width",
+            "flag": "--width",
+            "type": "int",
+            "default": "100",
+            "description": "viewport width in columns"
+          },
+          {
+            "name": "height",
+            "flag": "--height",
+            "type": "int",
+            "default": "32",
+            "description": "viewport height in rows"
+          },
+          {
+            "name": "theme",
+            "flag": "--theme",
+            "type": "string",
+            "default": "c4-midnight",
+            "description": "theme preset name"
+          },
+          {
+            "name": "density",
+            "flag": "--density",
+            "type": "string",
+            "default": "balanced",
+            "description": "layout density (compact|balanced|spacious)"
+          },
+          {
+            "name": "ports",
+            "flag": "--ports",
+            "type": "bool",
+            "default": "true",
+            "description": "show C4 boundary ports"
+          },
+          {
+            "name": "badges",
+            "flag": "--badges",
+            "type": "bool",
+            "default": "true",
+            "description": "show child-count zoom badges"
+          }
+        ],
+        "action": "cli.render"
+      }
+    },
+    {
+      "ref": {
+        "kind": "cli-command",
+        "id": "outline"
+      },
+      "properties": {
+        "name": "outline",
+        "summary": "print the hierarchical C4 architecture outline",
+        "category": "View",
+        "usage": "[FILE] [--format json|table]",
+        "action": "cli.outline"
+      }
+    },
+    {
+      "ref": {
+        "kind": "cli-command",
+        "id": "check"
+      },
+      "properties": {
+        "name": "check",
+        "summary": "decode and validate a .mmd or .ommd diagram file",
+        "category": "Inspect",
+        "usage": "FILE [--format json|table]",
+        "action": "cli.check"
+      }
+    },
+    {
+      "ref": {
+        "kind": "cli-command",
+        "id": "smoke"
+      },
+      "properties": {
+        "name": "smoke",
+        "summary": "run the headless end-to-end TUI smoke verification",
+        "category": "Inspect",
+        "usage": "[FILE] [--dump] [--width 120] [--height 36]",
+        "aliases": [
+          "--smoke"
+        ],
+        "parameters": [
+          {
+            "name": "dump",
+            "flag": "--dump",
+            "type": "bool",
+            "description": "print the final rendered frame"
+          },
+          {
+            "name": "width",
+            "flag": "--width",
+            "type": "int",
+            "default": "120",
+            "description": "terminal width"
+          },
+          {
+            "name": "height",
+            "flag": "--height",
+            "type": "int",
+            "default": "36",
+            "description": "terminal height"
+          }
+        ],
+        "action": "cli.smoke"
+      }
+    },
+    {
+      "ref": {
+        "kind": "cli-command",
+        "id": "node"
+      },
+      "properties": {
+        "name": "node",
+        "summary": "list, add, update, or delete nodes in a diagram file",
+        "category": "Edit"
+      }
+    },
+    {
+      "ref": {
+        "kind": "cli-command",
+        "id": "node.list"
+      },
+      "properties": {
+        "name": "list",
+        "summary": "list nodes at a C4 zoom level",
+        "usage": "[FILE] [--path a/b] [--format json|table]",
+        "parameters": [
+          {
+            "name": "path",
+            "flag": "--path",
+            "type": "string",
+            "description": "C4 zoom path"
+          }
+        ],
+        "parent": "node",
+        "action": "cli.node.list"
+      }
+    },
+    {
+      "ref": {
+        "kind": "cli-command",
+        "id": "node.add"
+      },
+      "properties": {
+        "name": "add",
+        "summary": "add a node to a diagram file",
+        "usage": "FILE --id ID [--label LABEL] [--shape rect] [--class app] [--path a/b]",
+        "parameters": [
+          {
+            "name": "id",
+            "flag": "--id",
+            "type": "string",
+            "description": "node ID",
+            "required": true
+          },
+          {
+            "name": "label",
+            "flag": "--label",
+            "type": "string",
+            "description": "display label"
+          },
+          {
+            "name": "shape",
+            "flag": "--shape",
+            "type": "string",
+            "default": "rect",
+            "description": "node shape"
+          },
+          {
+            "name": "class",
+            "flag": "--class",
+            "type": "string",
+            "description": "style class (app|biz|dat)"
+          },
+          {
+            "name": "path",
+            "flag": "--path",
+            "type": "string",
+            "description": "C4 zoom path"
+          }
+        ],
+        "parent": "node",
+        "action": "cli.node.add"
+      }
+    },
+    {
+      "ref": {
+        "kind": "cli-command",
+        "id": "node.set"
+      },
+      "properties": {
+        "name": "set",
+        "summary": "set any property on a node (id, label, shape, class, childLink, or custom)",
+        "usage": "FILE --id ID --key KEY --value VALUE [--path a/b]",
+        "parameters": [
+          {
+            "name": "id",
+            "flag": "--id",
+            "type": "string",
+            "description": "node ID",
+            "required": true
+          },
+          {
+            "name": "key",
+            "flag": "--key",
+            "type": "string",
+            "description": "property key",
+            "required": true
+          },
+          {
+            "name": "value",
+            "flag": "--value",
+            "type": "string",
+            "description": "property value",
+            "required": true
+          },
+          {
+            "name": "path",
+            "flag": "--path",
+            "type": "string",
+            "description": "C4 zoom path"
+          }
+        ],
+        "parent": "node",
+        "action": "cli.node.set",
+        "parseOptional": [
+          "value"
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "cli-command",
+        "id": "node.delete"
+      },
+      "properties": {
+        "name": "delete",
+        "summary": "delete a node from a diagram file",
+        "usage": "FILE --id ID [--path a/b]",
+        "parameters": [
+          {
+            "name": "id",
+            "flag": "--id",
+            "type": "string",
+            "description": "node ID",
+            "required": true
+          },
+          {
+            "name": "path",
+            "flag": "--path",
+            "type": "string",
+            "description": "C4 zoom path"
+          }
+        ],
+        "parent": "node",
+        "action": "cli.node.delete"
+      }
+    },
+    {
+      "ref": {
+        "kind": "cli-command",
+        "id": "edge"
+      },
+      "properties": {
+        "name": "edge",
+        "summary": "list, connect, or disconnect edges in a diagram file",
+        "category": "Edit"
+      }
+    },
+    {
+      "ref": {
+        "kind": "cli-command",
+        "id": "edge.list"
+      },
+      "properties": {
+        "name": "list",
+        "summary": "list edges at a C4 zoom level",
+        "usage": "[FILE] [--path a/b] [--format json|table]",
+        "parameters": [
+          {
+            "name": "path",
+            "flag": "--path",
+            "type": "string",
+            "description": "C4 zoom path"
+          }
+        ],
+        "parent": "edge",
+        "action": "cli.edge.list"
+      }
+    },
+    {
+      "ref": {
+        "kind": "cli-command",
+        "id": "edge.connect"
+      },
+      "properties": {
+        "name": "connect",
+        "summary": "connect two nodes with an edge",
+        "usage": "FILE --from ID --to ID [--label LABEL] [--kind arrow] [--id EDGE_ID] [--path a/b]",
+        "parameters": [
+          {
+            "name": "from",
+            "flag": "--from",
+            "type": "string",
+            "description": "source node ID",
+            "required": true
+          },
+          {
+            "name": "to",
+            "flag": "--to",
+            "type": "string",
+            "description": "target node ID",
+            "required": true
+          },
+          {
+            "name": "label",
+            "flag": "--label",
+            "type": "string",
+            "description": "edge label"
+          },
+          {
+            "name": "kind",
+            "flag": "--kind",
+            "type": "string",
+            "default": "arrow",
+            "description": "edge kind"
+          },
+          {
+            "name": "id",
+            "flag": "--id",
+            "type": "string",
+            "description": "optional edge ID"
+          },
+          {
+            "name": "path",
+            "flag": "--path",
+            "type": "string",
+            "description": "C4 zoom path"
+          }
+        ],
+        "parent": "edge",
+        "action": "cli.edge.connect"
+      }
+    },
+    {
+      "ref": {
+        "kind": "cli-command",
+        "id": "edge.disconnect"
+      },
+      "properties": {
+        "name": "disconnect",
+        "summary": "remove an edge by ID",
+        "usage": "FILE --id EDGE_ID [--path a/b]",
+        "parameters": [
+          {
+            "name": "id",
+            "flag": "--id",
+            "type": "string",
+            "description": "edge ID",
+            "required": true
+          },
+          {
+            "name": "path",
+            "flag": "--path",
+            "type": "string",
+            "description": "C4 zoom path"
+          }
+        ],
+        "parent": "edge",
+        "action": "cli.edge.disconnect"
+      }
+    },
+    {
+      "ref": {
+        "kind": "cli-command",
+        "id": "zoom"
+      },
+      "properties": {
+        "name": "zoom",
+        "summary": "manage C4 zoom levels (open child graph, nest nodes, promote out)",
+        "category": "Edit"
+      }
+    },
+    {
+      "ref": {
+        "kind": "cli-command",
+        "id": "zoom.open"
+      },
+      "properties": {
+        "name": "open",
+        "summary": "initialize an inline child graph on a node",
+        "usage": "FILE --node ID [--path a/b]",
+        "parameters": [
+          {
+            "name": "node",
+            "flag": "--node",
+            "type": "string",
+            "description": "composite node ID",
+            "required": true
+          },
+          {
+            "name": "path",
+            "flag": "--path",
+            "type": "string",
+            "description": "parent zoom path"
+          }
+        ],
+        "parent": "zoom",
+        "action": "cli.zoom.open"
+      }
+    },
+    {
+      "ref": {
+        "kind": "cli-command",
+        "id": "zoom.nest"
+      },
+      "properties": {
+        "name": "nest",
+        "summary": "move sibling nodes inside a composite target node",
+        "usage": "FILE --target ID --nodes a,b [--path a/b]",
+        "parameters": [
+          {
+            "name": "target",
+            "flag": "--target",
+            "type": "string",
+            "description": "container node ID",
+            "required": true
+          },
+          {
+            "name": "nodes",
+            "flag": "--nodes",
+            "type": "string",
+            "description": "comma-separated node IDs",
+            "required": true
+          },
+          {
+            "name": "path",
+            "flag": "--path",
+            "type": "string",
+            "description": "zoom path"
+          }
+        ],
+        "parent": "zoom",
+        "action": "cli.zoom.nest"
+      }
+    },
+    {
+      "ref": {
+        "kind": "cli-command",
+        "id": "zoom.promote"
+      },
+      "properties": {
+        "name": "promote",
+        "summary": "lift a node from a zoomed child graph to its parent level",
+        "usage": "FILE --node ID --path a/b",
+        "parameters": [
+          {
+            "name": "node",
+            "flag": "--node",
+            "type": "string",
+            "description": "node ID to promote",
+            "required": true
+          },
+          {
+            "name": "path",
+            "flag": "--path",
+            "type": "string",
+            "description": "child zoom path",
+            "required": true
+          }
+        ],
+        "parent": "zoom",
+        "action": "cli.zoom.promote"
+      }
+    },
+    {
+      "ref": {
+        "kind": "cli-command",
+        "id": "export"
+      },
+      "properties": {
+        "name": "export",
+        "summary": "export a diagram to level, flattened Mermaid, C4 Markdown, .ommd, or SVG/PNG/HTML",
+        "category": "Export",
+        "usage": "[FILE] --kind level|flatten|markdown|ommd|svg|png|html [--path a/b] [--depth 0] [--output -|PATH]",
+        "parameters": [
+          {
+            "name": "kind",
+            "flag": "--kind",
+            "type": "string",
+            "default": "level",
+            "description": "projection kind"
+          },
+          {
+            "name": "path",
+            "flag": "--path",
+            "type": "string",
+            "description": "zoom path for level/image export"
+          },
+          {
+            "name": "depth",
+            "flag": "--depth",
+            "type": "int",
+            "default": "0",
+            "description": "max flatten depth (0 = unlimited)"
+          },
+          {
+            "name": "theme",
+            "flag": "--theme",
+            "type": "string",
+            "description": "optional theme for o-mermaid"
+          },
+          {
+            "name": "output",
+            "flag": "--output",
+            "type": "string",
+            "default": "-",
+            "description": "output path or - for stdout"
+          }
+        ],
+        "action": "cli.export"
+      }
+    },
+    {
+      "ref": {
+        "kind": "cli-command",
+        "id": "version"
+      },
+      "properties": {
+        "name": "version",
+        "summary": "print version and build info",
+        "category": "Inspect",
+        "action": "cli.version"
+      }
+    },
+    {
+      "ref": {
+        "kind": "cli-default",
+        "id": "default"
+      },
+      "properties": {
+        "parameters": [
+          {
+            "name": "smoke",
+            "flag": "--smoke",
+            "type": "bool",
+            "description": "run headless smoke verification"
+          },
+          {
+            "name": "dump",
+            "flag": "--dump",
+            "type": "bool",
+            "description": "print final smoke frame"
+          },
+          {
+            "name": "theme",
+            "flag": "--theme",
+            "type": "string",
+            "description": "initial theme preset"
+          },
+          {
+            "name": "split",
+            "flag": "--split",
+            "type": "bool",
+            "description": "start in Split View"
+          },
+          {
+            "name": "outline",
+            "flag": "--outline",
+            "type": "bool",
+            "description": "start with C4 Outline open"
+          },
+          {
+            "name": "width",
+            "flag": "--width",
+            "type": "int",
+            "default": "120",
+            "description": "smoke width"
+          },
+          {
+            "name": "height",
+            "flag": "--height",
+            "type": "int",
+            "default": "36",
+            "description": "smoke height"
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "help",
+        "id": "cli"
+      },
+      "properties": {
+        "text": "Run `o-mmd` or `o-mmd FILE` to open the interactive Vim/C4 diagram editor, or pass a subcommand."
+      }
+    }
+  ]
+}

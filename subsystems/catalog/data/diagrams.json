@@ -1,0 +1,474 @@
+{
+  "name": "diagrams",
+  "priority": 0,
+  "entries": [
+    {
+      "ref": {
+        "kind": "shape",
+        "id": "rect"
+      },
+      "properties": {
+        "id": "rect",
+        "label": "Rectangle",
+        "open": "[",
+        "close": "]",
+        "frame": "rect"
+      }
+    },
+    {
+      "ref": {
+        "kind": "shape",
+        "id": "rounded"
+      },
+      "properties": {
+        "id": "rounded",
+        "label": "Rounded",
+        "open": "(",
+        "close": ")",
+        "frame": "rounded"
+      }
+    },
+    {
+      "ref": {
+        "kind": "shape",
+        "id": "stadium"
+      },
+      "properties": {
+        "id": "stadium",
+        "label": "Stadium (Data)",
+        "open": "([",
+        "close": "])",
+        "frame": "pill"
+      }
+    },
+    {
+      "ref": {
+        "kind": "shape",
+        "id": "diamond"
+      },
+      "properties": {
+        "id": "diamond",
+        "label": "Decision",
+        "open": "{",
+        "close": "}",
+        "frame": "diamond"
+      }
+    },
+    {
+      "ref": {
+        "kind": "shape",
+        "id": "cylinder"
+      },
+      "properties": {
+        "id": "cylinder",
+        "label": "Database",
+        "open": "[(",
+        "close": ")]",
+        "frame": "cylinder"
+      }
+    },
+    {
+      "ref": {
+        "kind": "shape",
+        "id": "subroutine"
+      },
+      "properties": {
+        "id": "subroutine",
+        "label": "Subroutine",
+        "open": "[[",
+        "close": "]]",
+        "frame": "double"
+      }
+    },
+    {
+      "ref": {
+        "kind": "shape",
+        "id": "circle"
+      },
+      "properties": {
+        "id": "circle",
+        "label": "Circle",
+        "open": "((",
+        "close": "))",
+        "frame": "circle"
+      }
+    },
+    {
+      "ref": {
+        "kind": "shape",
+        "id": "hexagon"
+      },
+      "properties": {
+        "id": "hexagon",
+        "label": "Hexagon",
+        "open": "{{",
+        "close": "}}",
+        "frame": "hex"
+      }
+    },
+    {
+      "ref": {
+        "kind": "edge-kind",
+        "id": "arrow"
+      },
+      "properties": {
+        "id": "arrow",
+        "label": "Arrow",
+        "token": "-->",
+        "labeledPrefix": "-->|",
+        "labeledSuffix": "|",
+        "linkStyle": "solid",
+        "inlinePrefix": "--",
+        "inlineSuffix": "-->"
+      }
+    },
+    {
+      "ref": {
+        "kind": "edge-kind",
+        "id": "dotted"
+      },
+      "properties": {
+        "id": "dotted",
+        "label": "Dotted Arrow",
+        "token": "-.->",
+        "labeledPrefix": "-.->|",
+        "labeledSuffix": "|",
+        "linkStyle": "dotted",
+        "inlinePrefix": "-.",
+        "inlineSuffix": ".->"
+      }
+    },
+    {
+      "ref": {
+        "kind": "edge-kind",
+        "id": "thick"
+      },
+      "properties": {
+        "id": "thick",
+        "label": "Thick Arrow",
+        "token": "==>",
+        "labeledPrefix": "==>|",
+        "labeledSuffix": "|",
+        "linkStyle": "thick",
+        "inlinePrefix": "==",
+        "inlineSuffix": "==>"
+      }
+    },
+    {
+      "ref": {
+        "kind": "edge-kind",
+        "id": "open"
+      },
+      "properties": {
+        "id": "open",
+        "label": "Open Link",
+        "token": "---",
+        "labeledPrefix": "---|",
+        "labeledSuffix": "|",
+        "linkStyle": "open",
+        "inlinePrefix": "--",
+        "inlineSuffix": "---"
+      }
+    },
+    {
+      "ref": {
+        "kind": "edge-kind",
+        "id": "bidirectional"
+      },
+      "properties": {
+        "id": "bidirectional",
+        "label": "Bidirectional",
+        "token": "<-->",
+        "labeledPrefix": "<-->|",
+        "labeledSuffix": "|",
+        "linkStyle": "both"
+      }
+    },
+    {
+      "ref": {
+        "kind": "dialect",
+        "id": "flowchart"
+      },
+      "properties": {
+        "id": "flowchart",
+        "label": "Flowchart / C4 Zoom",
+        "header": "flowchart",
+        "aliases": [
+          "graph"
+        ],
+        "directions": [
+          "TD",
+          "LR",
+          "BT",
+          "RL"
+        ],
+        "defaultDirection": "TD"
+      }
+    },
+    {
+      "ref": {
+        "kind": "sample",
+        "id": "default"
+      },
+      "properties": {
+        "dialect": "flowchart",
+        "direction": "LR",
+        "props": {
+          "title": "Order Fulfillment",
+          "description": "Progressive views of the order fulfillment system"
+        },
+        "root": {
+          "order": [
+            "shop",
+            "orders",
+            "warehouse",
+            "receipts"
+          ],
+          "nodes": {
+            "shop": {
+              "id": "shop",
+              "label": "Storefront",
+              "shape": "rect",
+              "class": "app",
+              "props": {
+                "c4Role": "External system"
+              }
+            },
+            "orders": {
+              "id": "orders",
+              "label": "Order Fulfillment",
+              "shape": "rect",
+              "class": "biz",
+              "props": {
+                "c4Role": "System",
+                "description": "Validates and dispatches new orders"
+              },
+              "children": {
+                "direction": "LR",
+                "order": [
+                  "request",
+                  "intake",
+                  "dispatch",
+                  "ledger",
+                  "publisher"
+                ],
+                "nodes": {
+                  "request": {
+                    "id": "request",
+                    "label": "Order Request",
+                    "shape": "stadium",
+                    "class": "dat"
+                  },
+                  "intake": {
+                    "id": "intake",
+                    "label": "Order Intake",
+                    "shape": "rect",
+                    "class": "app",
+                    "props": {
+                      "c4Role": "Container"
+                    },
+                    "children": {
+                      "direction": "TD",
+                      "order": [
+                        "decode",
+                        "check",
+                        "snapshot"
+                      ],
+                      "nodes": {
+                        "decode": {
+                          "id": "decode",
+                          "label": "Decode Request",
+                          "shape": "rect",
+                          "class": "app"
+                        },
+                        "check": {
+                          "id": "check",
+                          "label": "Check Order Rules",
+                          "shape": "rect",
+                          "class": "biz"
+                        },
+                        "snapshot": {
+                          "id": "snapshot",
+                          "label": "Validated Order",
+                          "shape": "stadium",
+                          "class": "dat"
+                        }
+                      },
+                      "edges": [
+                        {
+                          "id": "decode-order",
+                          "from": "decode",
+                          "to": "check",
+                          "label": "parsed order"
+                        },
+                        {
+                          "id": "validate-order",
+                          "from": "check",
+                          "to": "snapshot",
+                          "label": "accept"
+                        }
+                      ]
+                    }
+                  },
+                  "dispatch": {
+                    "id": "dispatch",
+                    "label": "Dispatch Rules",
+                    "shape": "rect",
+                    "class": "biz"
+                  },
+                  "ledger": {
+                    "id": "ledger",
+                    "label": "Order Ledger",
+                    "shape": "stadium",
+                    "class": "dat"
+                  },
+                  "publisher": {
+                    "id": "publisher",
+                    "label": "Receipt Publisher",
+                    "shape": "rect",
+                    "class": "app"
+                  }
+                },
+                "edges": [
+                  {
+                    "id": "read-order",
+                    "from": "request",
+                    "to": "intake",
+                    "label": "raw order"
+                  },
+                  {
+                    "id": "valid-order",
+                    "from": "intake",
+                    "to": "dispatch",
+                    "label": "validated order"
+                  },
+                  {
+                    "id": "ledger-write",
+                    "from": "dispatch",
+                    "to": "ledger",
+                    "label": "record",
+                    "kind": "dotted"
+                  },
+                  {
+                    "id": "receipt-event",
+                    "from": "ledger",
+                    "to": "publisher",
+                    "label": "order event"
+                  },
+                  {
+                    "id": "receipt-audit",
+                    "from": "publisher",
+                    "to": "ledger",
+                    "label": "record receipt",
+                    "kind": "dotted"
+                  }
+                ],
+                "groups": [
+                  {
+                    "id": "processing",
+                    "label": "Order Processing",
+                    "nodeIDs": [
+                      "intake",
+                      "dispatch"
+                    ]
+                  }
+                ]
+              }
+            },
+            "warehouse": {
+              "id": "warehouse",
+              "label": "Warehouse",
+              "shape": "rect",
+              "class": "app",
+              "props": {
+                "c4Role": "External system"
+              }
+            },
+            "receipts": {
+              "id": "receipts",
+              "label": "Receipt Archive",
+              "shape": "stadium",
+              "class": "dat",
+              "props": {
+                "c4Role": "Data store"
+              }
+            }
+          },
+          "edges": [
+            {
+              "id": "submit",
+              "from": "shop",
+              "to": "orders",
+              "label": "submit order"
+            },
+            {
+              "id": "dispatch-order",
+              "from": "orders",
+              "to": "warehouse",
+              "label": "request shipment",
+              "kind": "thick"
+            },
+            {
+              "id": "store-receipt",
+              "from": "orders",
+              "to": "receipts",
+              "label": "save receipt",
+              "kind": "dotted"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "sample",
+        "id": "empty"
+      },
+      "properties": {
+        "dialect": "flowchart",
+        "direction": "TD",
+        "root": {}
+      }
+    },
+    {
+      "ref": {
+        "kind": "directive",
+        "id": "zoom-begin"
+      },
+      "properties": {
+        "token": "@zoom-begin",
+        "handler": "zoom-begin"
+      }
+    },
+    {
+      "ref": {
+        "kind": "directive",
+        "id": "zoom-end"
+      },
+      "properties": {
+        "token": "@zoom-end",
+        "handler": "zoom-end"
+      }
+    },
+    {
+      "ref": {
+        "kind": "directive",
+        "id": "zoom-file"
+      },
+      "properties": {
+        "token": "@zoom-file",
+        "handler": "zoom-file"
+      }
+    },
+    {
+      "ref": {
+        "kind": "directive",
+        "id": "prop"
+      },
+      "properties": {
+        "token": "@prop",
+        "handler": "prop"
+      }
+    }
+  ]
+}

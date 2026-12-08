@@ -1,0 +1,254 @@
+{
+  "name": "delivery",
+  "priority": 0,
+  "entries": [
+    {
+      "ref": {
+        "kind": "format",
+        "id": "mmd"
+      },
+      "properties": {
+        "name": "mmd",
+        "label": "Mermaid",
+        "extensions": [
+          ".mmd",
+          ".mermaid"
+        ],
+        "adapter": "codec.mermaid",
+        "codec": "mmd",
+        "default": true
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "codec.mermaid"
+      },
+      "properties": {}
+    },
+    {
+      "ref": {
+        "kind": "format",
+        "id": "ommd"
+      },
+      "properties": {
+        "name": "ommd",
+        "label": "o-mmd",
+        "extensions": [
+          ".ommd",
+          ".json",
+          ".jsonc"
+        ],
+        "adapter": "codec.ommd",
+        "codec": "ommd"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "codec.ommd"
+      },
+      "properties": {}
+    },
+    {
+      "ref": {
+        "kind": "format",
+        "id": "markdown"
+      },
+      "properties": {
+        "name": "markdown",
+        "label": "C4 Markdown",
+        "extensions": [
+          ".md"
+        ],
+        "adapter": "projection.markdown",
+        "codec": "markdown"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "projection.markdown"
+      },
+      "properties": {}
+    },
+    {
+      "ref": {
+        "kind": "format",
+        "id": "svg"
+      },
+      "properties": {
+        "name": "svg",
+        "label": "SVG",
+        "extensions": [
+          ".svg"
+        ],
+        "adapter": "asset.svg",
+        "codec": "svg"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "asset.svg"
+      },
+      "properties": {}
+    },
+    {
+      "ref": {
+        "kind": "format",
+        "id": "png"
+      },
+      "properties": {
+        "name": "png",
+        "label": "PNG",
+        "extensions": [
+          ".png"
+        ],
+        "adapter": "asset.png",
+        "codec": "png"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "asset.png"
+      },
+      "properties": {}
+    },
+    {
+      "ref": {
+        "kind": "format",
+        "id": "html"
+      },
+      "properties": {
+        "name": "html",
+        "label": "HTML",
+        "extensions": [
+          ".html"
+        ],
+        "adapter": "asset.html",
+        "codec": "html"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "asset.html"
+      },
+      "properties": {}
+    },
+    {
+      "ref": {
+        "kind": "delivery",
+        "id": "level"
+      },
+      "properties": {
+        "name": "level",
+        "label": "Current level",
+        "format": "mmd",
+        "projection": "level",
+        "driver": "stream",
+        "adapter": "delivery.stream"
+      }
+    },
+    {
+      "ref": {
+        "kind": "delivery",
+        "id": "flatten"
+      },
+      "properties": {
+        "name": "flatten",
+        "label": "Flattened Mermaid",
+        "format": "mmd",
+        "projection": "flatten",
+        "driver": "stream",
+        "adapter": "delivery.stream"
+      }
+    },
+    {
+      "ref": {
+        "kind": "delivery",
+        "id": "markdown"
+      },
+      "properties": {
+        "name": "markdown",
+        "label": "C4 Markdown",
+        "format": "markdown",
+        "projection": "bundle",
+        "driver": "stream",
+        "adapter": "delivery.stream"
+      }
+    },
+    {
+      "ref": {
+        "kind": "delivery",
+        "id": "ommd"
+      },
+      "properties": {
+        "name": "ommd",
+        "label": "o-mmd",
+        "format": "ommd",
+        "projection": "encode",
+        "driver": "stream",
+        "adapter": "delivery.stream"
+      }
+    },
+    {
+      "ref": {
+        "kind": "delivery",
+        "id": "svg"
+      },
+      "properties": {
+        "name": "svg",
+        "label": "SVG",
+        "format": "svg",
+        "projection": "level",
+        "driver": "o-mermaid",
+        "adapter": "delivery.o-mermaid"
+      }
+    },
+    {
+      "ref": {
+        "kind": "delivery",
+        "id": "png"
+      },
+      "properties": {
+        "name": "png",
+        "label": "PNG",
+        "format": "png",
+        "projection": "level",
+        "driver": "o-mermaid",
+        "adapter": "delivery.o-mermaid"
+      }
+    },
+    {
+      "ref": {
+        "kind": "delivery",
+        "id": "html"
+      },
+      "properties": {
+        "name": "html",
+        "label": "HTML",
+        "format": "html",
+        "projection": "level",
+        "driver": "o-mermaid",
+        "adapter": "delivery.o-mermaid"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "delivery.stream"
+      },
+      "properties": {}
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "delivery.o-mermaid"
+      },
+      "properties": {}
+    }
+  ]
+}

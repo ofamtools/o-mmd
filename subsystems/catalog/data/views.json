@@ -1,0 +1,525 @@
+{
+  "name": "views",
+  "priority": 0,
+  "entries": [
+    {
+      "ref": {
+        "kind": "page",
+        "id": "workspace"
+      },
+      "properties": {
+        "view": {
+          "id": "root",
+          "kind": "vstack",
+          "children": [
+            {
+              "id": "header",
+              "kind": "text",
+              "box": {
+                "fixedH": 1
+              }
+            },
+            {
+              "id": "body",
+              "kind": "vstack",
+              "box": {
+                "flex": 1
+              }
+            },
+            {
+              "id": "info",
+              "kind": "text",
+              "box": {
+                "fixedH": 1
+              }
+            },
+            {
+              "id": "footer.hints",
+              "kind": "text",
+              "tone": "muted",
+              "box": {
+                "fixedH": 1
+              }
+            },
+            {
+              "id": "footer.status",
+              "kind": "text",
+              "box": {
+                "fixedH": 1
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "page",
+        "id": "canvas"
+      },
+      "properties": {
+        "view": {
+          "id": "canvas",
+          "kind": "raw",
+          "scope": "canvas",
+          "border": true,
+          "focusable": true,
+          "box": {
+            "flex": 1
+          },
+          "title": "Canvas"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "page",
+        "id": "raw"
+      },
+      "properties": {
+        "view": {
+          "id": "raw",
+          "kind": "input",
+          "scope": "raw",
+          "border": true,
+          "focusable": true,
+          "box": {
+            "flex": 1
+          },
+          "title": "Raw Source"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "page",
+        "id": "outline"
+      },
+      "properties": {
+        "view": {
+          "id": "outline",
+          "kind": "tree",
+          "scope": "outline",
+          "border": true,
+          "focusable": true,
+          "box": {
+            "flex": 1
+          },
+          "title": "C4 Outline",
+          "traits": [
+            "nav",
+            "scroll",
+            "filter",
+            "select"
+          ]
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "page",
+        "id": "workspace.split"
+      },
+      "properties": {
+        "view": {
+          "id": "workspace.split",
+          "kind": "split",
+          "gap": 1,
+          "box": {
+            "flex": 1
+          }
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "page",
+        "id": "main.split"
+      },
+      "properties": {
+        "view": {
+          "id": "main.split",
+          "kind": "split",
+          "gap": 1,
+          "box": {
+            "flex": 1
+          }
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "page",
+        "id": "property.show"
+      },
+      "properties": {
+        "view": {
+          "id": "property.show",
+          "kind": "vstack",
+          "title": "Properties"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "page",
+        "id": "property.edit"
+      },
+      "properties": {
+        "view": {
+          "id": "property.edit",
+          "kind": "form",
+          "title": "Edit Properties"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "page",
+        "id": "property.index"
+      },
+      "properties": {
+        "view": {
+          "id": "property.index",
+          "kind": "table",
+          "title": "Properties",
+          "traits": [
+            "nav",
+            "scroll",
+            "filter",
+            "select"
+          ]
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "page",
+        "id": "settings"
+      },
+      "properties": {
+        "view": {
+          "id": "settings",
+          "kind": "vstack",
+          "title": "Settings"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "overlay",
+        "id": "props"
+      },
+      "properties": {
+        "mode": "modal",
+        "view": {
+          "id": "modal",
+          "kind": "overlay",
+          "scope": "modal",
+          "title": "Property Inspector · %s · enter edit · ctrl+s apply · esc close",
+          "facts": {
+            "isolate": true
+          },
+          "props": {
+            "focusTrap": true,
+            "isolate": true,
+            "widthPct": 70,
+            "heightPct": 72
+          },
+          "children": [
+            {
+              "id": "modal.form",
+              "kind": "form",
+              "focusable": true,
+              "scope": "modal",
+              "box": {
+                "flex": 1
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "overlay",
+        "id": "label"
+      },
+      "properties": {
+        "mode": "modal",
+        "view": {
+          "id": "modal",
+          "kind": "overlay",
+          "scope": "modal",
+          "title": "Edit Label · %s · enter save · esc cancel",
+          "facts": {
+            "isolate": true
+          },
+          "props": {
+            "focusTrap": true,
+            "isolate": true,
+            "widthPct": 56,
+            "heightPct": 30
+          },
+          "children": [
+            {
+              "id": "modal.form",
+              "kind": "form",
+              "focusable": true,
+              "scope": "modal",
+              "box": {
+                "flex": 1
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "overlay",
+        "id": "export"
+      },
+      "properties": {
+        "mode": "modal",
+        "view": {
+          "id": "modal",
+          "kind": "overlay",
+          "scope": "modal",
+          "title": "Export Diagram · enter edit/cycle · ctrl+s export · esc close",
+          "facts": {
+            "isolate": true
+          },
+          "props": {
+            "focusTrap": true,
+            "isolate": true,
+            "widthPct": 66,
+            "heightPct": 60
+          },
+          "children": [
+            {
+              "id": "modal.form",
+              "kind": "form",
+              "focusable": true,
+              "scope": "modal",
+              "box": {
+                "flex": 1
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "overlay",
+        "id": "palette"
+      },
+      "properties": {
+        "mode": "modal",
+        "view": {
+          "id": "modal",
+          "kind": "overlay",
+          "scope": "modal",
+          "title": "Command Palette · type to filter · enter run · esc close",
+          "facts": {
+            "isolate": true
+          },
+          "props": {
+            "focusTrap": true,
+            "isolate": true,
+            "widthPct": 68,
+            "heightPct": 68
+          },
+          "children": [
+            {
+              "id": "modal.palette",
+              "kind": "picker",
+              "focusable": true,
+              "scope": "modal",
+              "box": {
+                "flex": 1
+              },
+              "traits": [
+                "nav",
+                "scroll",
+                "filter",
+                "select"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "overlay",
+        "id": "help"
+      },
+      "properties": {
+        "mode": "modal",
+        "view": {
+          "id": "modal",
+          "kind": "overlay",
+          "scope": "modal",
+          "title": "o-mmd Keybindings & C4 Workflow · esc/q/? closes",
+          "facts": {
+            "isolate": true
+          },
+          "props": {
+            "focusTrap": true,
+            "isolate": true,
+            "widthPct": 76,
+            "heightPct": 78
+          }
+        },
+        "viewChildren": [
+          {
+            "kind": "help",
+            "id": "workspace"
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "overlay-part",
+        "id": "notice"
+      },
+      "properties": {
+        "view": {
+          "id": "modal.notice",
+          "kind": "text",
+          "tone": "error",
+          "box": {
+            "fixedH": 1
+          }
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "help",
+        "id": "workspace"
+      },
+      "properties": {
+        "fromBindings": true,
+        "view": {
+          "id": "modal.help",
+          "kind": "markdown",
+          "scope": "modal",
+          "focusable": true,
+          "box": {
+            "flex": 1
+          },
+          "props": {
+            "markdown": "# o-mmd — Modal Mermaid & C4-Zoom Editor\n\n## Spatial Navigation (Visual Canvas)\n- **h / j / k / l** — Move selection geometrically to neighbor node\n- **H / J / K / L** — Pan viewport; **0** re-centers diagram\n- **Alt+h/j/k/l** — Nudge selected node manual layout offset\n\n## C4 Hierarchical Zoom\n- **Enter** or **z i** — Zoom into selected node (creates inner graph if leaf)\n- **Backspace**, **z o**, or **-** — Zoom out to parent level\n- **g g** or **z 0** — Jump to Root level\n- **z p u** — Promote selected node up to parent level\n- **z t** — Toggle C4 Outline tree (**Enter** jumps, **h/l** fold/unfold)\n- **z p** / **z b** — Toggle boundary ports / child-count badges\n\n## Editing & Universal Property Inspector\n- **a** — Add node; **o** — Add node connected from selection\n- **c** — Connect selected node to target (**Enter** link, **Esc** cancel)\n- **C** — Cycle outgoing edge style (arrow, dotted, thick, open, bidirectional)\n- **i** — Quick inline label edit\n- **e / E** — Universal Property Inspector (every property editable, plus new custom props)\n- **s** — Cycle shape; **t** — Cycle C4 class (app, biz, dat); **D** — Cycle flow direction\n- **d d / x** — Delete node; **u / Ctrl+r** — Undo / Redo\n\n## Dual Modes, Split View & Export\n- **v** — Switch to Raw Source Vim editor (**Tab** / **g v** / **q** in Normal returns to Visual)\n- **V** — Toggle side-by-side Split View (live bidirectional sync!)\n- **T** — Cycle themes (c4-midnight, c4-paper, Ochazuke presets)\n- **Ctrl+s / W** — Save file; **X** — Export overlay; **:** — Command Palette"
+          }
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "palette",
+        "id": "commands"
+      },
+      "properties": {
+        "title": "Commands",
+        "placeholder": "type command name...",
+        "sourceKind": "verb"
+      }
+    },
+    {
+      "ref": {
+        "kind": "form",
+        "id": "props"
+      },
+      "properties": {
+        "title": "Properties · %s",
+        "submitLabel": "Apply",
+        "submitRow": true,
+        "params": [
+          {
+            "name": "newProp",
+            "type": "string",
+            "description": "Add custom property (key=value)"
+          }
+        ],
+        "initial": {
+          "newProp": ""
+        },
+        "allProperties": true
+      }
+    },
+    {
+      "ref": {
+        "kind": "form",
+        "id": "label"
+      },
+      "properties": {
+        "title": "Rename · %s",
+        "submitLabel": "Save",
+        "submitRow": false,
+        "editing": true,
+        "params": [
+          {
+            "name": "label",
+            "type": "string",
+            "required": true,
+            "description": "Node display label"
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "form",
+        "id": "export"
+      },
+      "properties": {
+        "title": "Export Diagram",
+        "submitLabel": "Export",
+        "submitRow": true,
+        "params": [
+          {
+            "name": "kind",
+            "type": "string",
+            "required": true,
+            "enum": [
+              "level",
+              "flatten",
+              "markdown",
+              "ommd",
+              "svg",
+              "png",
+              "html"
+            ],
+            "description": "Export projection format"
+          },
+          {
+            "name": "output",
+            "type": "path",
+            "required": true,
+            "description": "Destination file path"
+          },
+          {
+            "name": "depth",
+            "type": "int",
+            "description": "Max flatten depth (0 = unlimited)"
+          },
+          {
+            "name": "theme",
+            "type": "string",
+            "description": "Optional o-mermaid theme name (for svg/png/html)"
+          }
+        ],
+        "initial": {
+          "kind": "level",
+          "output": "diagram-export.mmd",
+          "depth": 0,
+          "theme": ""
+        }
+      }
+    }
+  ]
+}
