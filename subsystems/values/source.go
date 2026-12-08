@@ -1,6 +1,7 @@
 package values
 
 import (
+	"fmt"
 	"maps"
 	"slices"
 )
@@ -119,6 +120,16 @@ func NewInclude(key string, span Span) Include {
 
 func (i Include) Key() string { return i.key }
 func (i Include) Span() Span  { return i.span }
+
+// IncludeAlias identifies a raw include reference within its canonical source.
+func IncludeAlias(include Include) Location {
+	span := include.Span()
+	location := span.Location()
+	reference := include.Key()
+	// Quoting each component keeps tuple boundaries unambiguous.
+	key := fmt.Sprintf("%q:%q:%q", location.Kind(), location.Key(), reference)
+	return NewLocation("include-alias", key, reference)
+}
 
 // Diagnostic describes a message at a source span.
 type Diagnostic struct {

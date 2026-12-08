@@ -84,6 +84,55 @@ func TestSourcesWithAliasPreservesCanonicalIdentity(t *testing.T) {
 	}
 }
 
+func TestIncludeAliasResolvesLexicalReferences(t *testing.T) {
+	rootLocation := values.NewLocation("file", "/one/root.mmd", "./one/./root.mmd")
+	format := values.NewFormat("mermaid", values.Definition{})
+	root := values.NewSource(rootLocation, format, nil)
+	sources := values.NewSources(root, nil, nil)
+
+	fixtures := []struct {
+		name   string
+		parent values.Location
+		raw    string
+	}{
+		{"root", rootLocation, "./detail.mmd"},
+		{"other-directory", values.NewLocation("file", "/two/root.mmd", "root.mmd"), "./detail.mmd"},
+		{"other-kind", values.NewLocation("stream", rootLocation.Key(), "stdin"), "./detail.mmd"},
+		{"other-spelling", rootLocation, "detail.mmd"},
+		{"delimiter-in-parent", values.NewLocation("file", "/one/root.mmd:sub", "root.mmd:sub"), "detail.mmd"},
+		{"delimiter-in-reference", rootLocation, "sub:detail.mmd"},
+	}
+
+	targets := make([]values.Location, len(fixtures))
+	aliases := make([]values.Location, len(fixtures))
+	for n, fixture := range fixtures {
+		targets[n] = values.NewLocation("file", "/canonical/"+fixture.name+".mmd", fixture.raw)
+		span := values.NewSpan(fixture.parent, values.Point{}, values.Point{})
+		aliases[n] = values.IncludeAlias(values.NewInclude(fixture.raw, span))
+		target := values.NewSource(targets[n], format, []byte(fixture.name))
+		sources = sources.Put(target).WithAlias(aliases[n], target)
+	}
+	for n, fixture := range fixtures {
+		alias := aliases[n]
+		if alias.Kind() == fixture.parent.Kind() || alias.Origin() != fixture.raw {
+			t.Errorf("%s: alias kind = %q, origin = %q", fixture.name, alias.Kind(), alias.Origin())
+		}
+		got, ok := sources.Get(alias)
+		if !ok || got.Location() != targets[n] || string(got.Bytes()) != fixture.name {
+			t.Errorf("%s: lookup = %v, %v, want %v", fixture.name, got, ok, targets[n])
+		}
+	}
+
+	otherOrigin := values.NewLocation(rootLocation.Kind(), rootLocation.Key(), "../one/root.mmd")
+	otherSpan := values.NewSpanWithOffsets(otherOrigin, values.Point{Y: 1}, values.Point{Y: 1}, 10, 22)
+	if got := values.IncludeAlias(values.NewInclude(fixtures[0].raw, otherSpan)); got != aliases[0] {
+		t.Errorf("alias changed with origin spelling or span coordinates: %v, want %v", got, aliases[0])
+	}
+	if got := sources.Root().Location(); got != rootLocation {
+		t.Errorf("root provenance = %v, want %v", got, rootLocation)
+	}
+}
+
 func TestGeometryAndClusterOwnCollections(t *testing.T) {
 	ref := values.NewRef("pane", "canvas", values.Path{})
 	rect := values.NewRect(values.Point{X: 2, Y: -3}, values.Size{Width: 4, Height: 5})
