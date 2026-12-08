@@ -99,6 +99,7 @@ type Delivery struct {
 	location    Location
 	format      Format
 	diagnostics []Diagnostic
+	byteCount   int64
 }
 
 func NewDelivery(location Location, format Format, diagnostics []Diagnostic) Delivery {
@@ -108,3 +109,12 @@ func NewDelivery(location Location, format Format, diagnostics []Diagnostic) Del
 func (d Delivery) Location() Location        { return d.location }
 func (d Delivery) Format() Format            { return d.format }
 func (d Delivery) Diagnostics() []Diagnostic { return slices.Clone(d.diagnostics) }
+
+// WithByteCount returns a copy with the supplied output byte count.
+func (d Delivery) WithByteCount(count int64) Delivery {
+	d.byteCount = count
+	return d
+}
+
+// ByteCount returns the output byte count, which defaults to zero.
+func (d Delivery) ByteCount() int64 { return d.byteCount }
