@@ -1,6 +1,7 @@
 package values_test
 
 import (
+	"reflect"
 	"testing"
 
 	"ofam.dev/o-mmd/subsystems/values"
@@ -81,6 +82,50 @@ func TestSourcesWithAliasPreservesCanonicalIdentity(t *testing.T) {
 	}
 	if _, ok := sources.Get(alias); ok {
 		t.Error("original snapshot gained an alias")
+	}
+}
+
+func TestSourcesWithAliasesMatchesSingleUpdatesAndKeepsSnapshots(t *testing.T) {
+	rootLocation := values.NewLocation("file", "/root.mmd", "./root.mmd")
+	detailLocation := values.NewLocation("file", "/detail.mmd", "./detail.mmd")
+	lateLocation := values.NewLocation("file", "/late.mmd", "late.mmd")
+	format := values.NewFormat("mermaid", values.Definition{})
+	root := values.NewSource(rootLocation, format, []byte("root"))
+	detail := values.NewSource(detailLocation, format, []byte("detail"))
+	late := values.NewSource(lateLocation, format, []byte("late"))
+	rootSpan := values.NewSpan(rootLocation, values.Point{}, values.Point{})
+	detailSpan := values.NewSpan(detailLocation, values.Point{}, values.Point{})
+	first := values.IncludeAlias(values.NewInclude("detail.mmd", rootSpan))
+	second := values.IncludeAlias(values.NewInclude("late.mmd", detailSpan))
+	duplicate := values.NewLocation("file", "/link.mmd", "./link.mmd")
+	otherSpelling := values.NewLocation("file", "/link.mmd", "link.mmd")
+	lateAlias := values.NewLocation("file", "/late.mmd", "./late.mmd")
+	diagnostic := values.NewDiagnostic("warning", rootSpan, "check")
+	sources := values.NewSources(root, []values.Source{detail}, []values.Diagnostic{diagnostic}).
+		WithAlias(duplicate, root)
+
+	aliases := map[values.Location]values.Source{
+		first: detail, second: late,
+		rootLocation: detail, detailLocation: root,
+		duplicate: detail, otherSpelling: root,
+		lateLocation: late, lateAlias: root,
+	}
+	bulk := sources.WithAliases(aliases)
+	aliases[first] = root
+	delete(aliases, second)
+	want := sources.WithAlias(first, detail).WithAlias(second, late).
+		WithAlias(otherSpelling, root).WithAlias(duplicate, detail).
+		WithAlias(lateLocation, late).WithAlias(lateAlias, root)
+	if !reflect.DeepEqual(bulk, want) {
+		t.Errorf("bulk aliases = %v, want sequential snapshot %v", bulk, want)
+	}
+	for _, key := range []values.Location{first, second, lateLocation} {
+		if _, ok := sources.Get(key); ok {
+			t.Errorf("original snapshot gained %v", key)
+		}
+	}
+	if got, ok := sources.Get(duplicate); !ok || !reflect.DeepEqual(got, root) {
+		t.Errorf("original alias = %v, %v, want original root", got, ok)
 	}
 }
 

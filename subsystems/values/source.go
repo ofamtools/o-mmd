@@ -49,7 +49,8 @@ func (s Sources) Get(location Location) (Source, bool) {
 // identity also updates Root.
 func (s Sources) Put(source Source) Sources {
 	key := source.Location().identity()
-	s = s.withLookup(key, source)
+	s.inputs = s.cloneInputs(1)
+	s.inputs[key] = source
 	if key == s.root.Location().identity() {
 		s.root = source
 	}
@@ -59,21 +60,46 @@ func (s Sources) Put(source Source) Sources {
 // WithAlias adds a lexical lookup for a loaded source in a new snapshot.
 // Canonical lookups take precedence over aliases at the same location.
 func (s Sources) WithAlias(alias Location, source Source) Sources {
-	key := alias.identity()
-	if current, ok := s.inputs[key]; ok && current.Location().identity() == key {
-		return s
-	}
-	return s.withLookup(key, source)
+	return s.WithAliases(map[Location]Source{alias: source})
 }
 
-func (s Sources) withLookup(key locationIdentity, source Source) Sources {
-	inputs := maps.Clone(s.inputs)
-	if inputs == nil {
-		inputs = make(map[locationIdentity]Source)
+// WithAliases adds lexical lookups in a new snapshot. Existing canonical
+// lookups take precedence. For duplicate alias identities, prefer a source
+// at that identity, then the alias with the lexicographically smallest origin.
+func (s Sources) WithAliases(aliases map[Location]Source) Sources {
+	selected := make(map[locationIdentity]Location, len(aliases))
+	for alias, source := range aliases {
+		key := alias.identity()
+		if current, ok := s.inputs[key]; ok && current.Location().identity() == key {
+			continue
+		}
+		if previous, ok := selected[key]; !ok || preferAlias(key, alias, source, previous, aliases[previous]) {
+			selected[key] = alias
+		}
 	}
-	inputs[key] = source
-	s.inputs = inputs
+	if len(selected) == 0 {
+		return s
+	}
+	s.inputs = s.cloneInputs(len(selected))
+	for key, alias := range selected {
+		s.inputs[key] = aliases[alias]
+	}
 	return s
+}
+
+func preferAlias(key locationIdentity, alias Location, source Source, previous Location, current Source) bool {
+	canonical := source.Location().identity() == key
+	currentCanonical := current.Location().identity() == key
+	if canonical != currentCanonical {
+		return canonical
+	}
+	return alias.Origin() < previous.Origin()
+}
+
+func (s Sources) cloneInputs(extra int) map[locationIdentity]Source {
+	inputs := make(map[locationIdentity]Source, len(s.inputs)+extra)
+	maps.Copy(inputs, s.inputs)
+	return inputs
 }
 
 func (s Sources) Diagnostics() []Diagnostic { return slices.Clone(s.diagnostics) }
