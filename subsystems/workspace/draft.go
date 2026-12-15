@@ -22,13 +22,12 @@ type draftForm struct {
 	labels  map[string][]string
 }
 
-func newDraftForm(layer overlayPage, snapshot presentation.Snapshot) (*draftForm, error) {
-	config := layer.config()
+func newDraftForm(config overlayDefinition, snapshot presentation.Snapshot, target values.Ref) (*draftForm, error) {
 	if config.formName() != "" {
-		return parameterForm(config, snapshot, layer.scope())
+		return parameterForm(config, snapshot, target)
 	}
-	node := ui.ViewNode{Kind: ui.KindForm, ID: layer.focusID()}
-	presenter := presentation.PropertiesFor(snapshot, layer.scope())
+	node := ui.ViewNode{Kind: ui.KindForm, ID: config.focusTarget()}
+	presenter := presentation.NewProperties(snapshot, target)
 	configured := presenter.Compose(node)
 	fields, _ := configured.Props["fields"].([]core.ParamSpec)
 	initial, _ := configured.Props["values"].(map[string]any)

@@ -10,7 +10,7 @@ import (
 func (s *Session) selectNeighbor(a invocation) error {
 	from, _ := s.pair.Location().Entity()
 	next, ok := s.scene.Neighbor(from, values.Direction(a.text("dir")))
-	if _, exists := s.scene.Box(from); !exists {
+	if _, exists := selectionBounds(s.pair.Location(), s.scene); !exists {
 		next, ok = s.scene.FirstID()
 	}
 	if ok {
@@ -24,12 +24,15 @@ func (s *Session) selectLocation(a invocation) error {
 	if ref == (values.Ref{}) {
 		return fmt.Errorf("selection needs an entity reference")
 	}
+	previous := s.pair.Location()
 	if s.focus.Is(pane("outline")) {
 		s.pair = s.pair.FromOutline(ref)
 	} else {
 		s.pair = s.pair.FromCanvas(ref)
 	}
-	s.viewport = s.viewport.Reveal(s.pair.Location(), s.scene)
+	if s.pair.Location() == previous {
+		s.viewport = s.viewport.Reveal(previous, s.scene)
+	}
 	return nil
 }
 
@@ -84,12 +87,20 @@ func (s *Session) jumpOutline(a invocation) error {
 }
 
 func (s *Session) panViewport(a invocation) error {
-	s.viewport = s.viewport.PanBy(values.Point{X: a.int("dx"), Y: a.int("dy")})
+	s.viewport = s.viewport.PanBy(s.motionDelta(a))
 	return nil
 }
 
 func (s *Session) centerViewport(invocation) error {
-	s.viewport = s.viewport.Center().Reveal(s.pair.Location(), s.scene)
+	s.viewport = s.viewport.Center()
 	s.page = s.page.withStatus("Centered viewport", "muted")
+	return nil
+}
+
+func (s *Session) centerSelection(invocation) error {
+	if _, ok := selectionBounds(s.pair.Location(), s.scene); ok {
+		s.viewport = s.viewport.CenterSelection()
+		s.page = s.page.withStatus("Centered selection", "muted")
+	}
 	return nil
 }

@@ -24,6 +24,8 @@ type Session struct {
 	focus       Focus
 	viewport    Viewport
 	connection  Connection
+	activeEdge  values.Ref
+	edgeOrigin  values.Ref
 	page        Page
 	scene       canvas.Scene
 	snapshot    presentation.Snapshot
@@ -68,6 +70,7 @@ func (s Session) start(origin values.Location) (Session, error) {
 	s.documents = documents.NewWithStreams(origin, s.launch.Input(), s.launch.Output())
 	s.page = newPage()
 	s.focus = newFocus(canvasPane, "normal")
+	s.viewport = s.viewport.Center()
 	s.revision = s.buffer.Snapshot()
 	s.pair = s.pair.Reconcile(s.revision.Diagram())
 	s.page.sync(s.revision.Diagram(), s.revision.Source(), true)
@@ -105,16 +108,31 @@ func (s Session) Reconcile() Session { return s.reconcile(s.pair.Location(), tru
 func (s Session) reconcile(before values.Selection, reveal bool) Session {
 	rev := s.buffer.Snapshot()
 	rebuild := rev.ID() != s.revision.ID()
+	keepVisible := rebuild && s.viewport.measurable() &&
+		s.viewport.Reveal(before, s.scene).Position() == s.viewport.Position()
 	if rebuild {
 		s.pair = s.pair.Transfer(rev.Transfer())
 		s.connection = s.connection.Begin(rev.Transfer().Ref(s.connection.First()))
+		s.activeEdge = rev.Transfer().Ref(s.activeEdge)
+		s.edgeOrigin = rev.Transfer().Ref(s.edgeOrigin)
 		s.page.sync(rev.Diagram(), rev.Source(), true)
 		s.revision = rev
 	}
 	s.pair = s.pair.Reconcile(rev.Diagram())
+	if before.Path() != s.pair.Location().Path() {
+		s.viewport = s.viewport.Center()
+	}
+	if selected, ok := s.pair.Location().Entity(); ok && selected.Kind() == diagrams.KindEdge {
+		s.activeEdge = selected
+		if prior, ok := before.Entity(); ok && prior.Kind() == diagrams.KindNode {
+			s.edgeOrigin = prior
+		}
+	}
+	s.viewport.infinite = s.definitions.Settings().Bool("canvas.infinitePan", true)
 	s.scene = canvas.Layout(presentation.CanvasGraph(s.pair.ActiveLevel(), s.definitions))
-	reveal = reveal || before != s.pair.Location()
+	reveal = reveal || keepVisible || before != s.pair.Location()
 	s.viewport = s.viewport.Reconcile(s.pair.Location(), s.scene, reveal)
+	s.syncProperties(rebuild)
 	s.page.withGeometry(s.viewport.Bounds(), reveal || rebuild, s.pair)
 	s.viewport = s.viewport.WithOutline(s.page.outlineOffset())
 	return s
@@ -127,28 +145,39 @@ func (s Session) settle(focus Focus, geometry values.Geometry, screen values.Siz
 		return s, false
 	}
 	s.focus = focus
+	// Resizing a visible selection can reveal it again. Preserve an intentional
+	// pan away from the selection across focus and geometry changes.
+	reveal := resize && s.viewport.measurable() &&
+		s.viewport.Reveal(s.pair.Location(), s.scene).Position() == s.viewport.Position()
 	s.viewport = s.viewport.Resize(geometry).WithScreen(screen)
-	return s.reconcile(s.pair.Location(), resize).publish(), true
+	return s.reconcile(s.pair.Location(), reveal).publish(), true
+}
+
+func (s Session) project() presentation.Snapshot {
+	interaction := values.NewPage(s.pair.Location(), s.viewport.Bounds(), s.focus.Active(),
+		rootRef("page", "workspace"), s.page.Overlay(), s.page.Notice())
+	return presentation.NewSnapshot(s.revision.Diagram(), s.pair.ActiveLevel(), interaction,
+		s.definitions, s.revision.Source(), s.revision.Diagnostics())
 }
 
 func (s Session) publish() Session {
-	interaction := values.NewPage(s.pair.Location(), s.viewport.Bounds(), s.focus.Active(),
-		rootRef("page", "workspace"), s.page.Overlay(), s.page.Notice())
 	frame := presentation.NewNativeFrame(s.activeTheme(), s.page.widgets(), s.facts())
-	s.snapshot = presentation.NewSnapshot(s.revision.Diagram(), s.pair.ActiveLevel(), interaction,
-		s.definitions, s.revision.Source(), s.revision.Diagnostics()).WithNative(frame)
+	s.snapshot = s.project().WithNative(frame)
 	return s
 }
 
 func (s Session) facts() map[string]any {
 	settings := s.definitions.Settings()
 	screen := s.viewport.Screen()
+	selected, _ := s.pair.Location().Entity()
 	facts := map[string]any{
 		"mode": s.focus.Mode(), "focusedId": s.focus.Active().ID(),
 		"rawMode": string(s.page.rawMode()), "rawNormal": s.page.rawNormal(),
 		"canUndo": s.buffer.CanUndo(), "canRedo": s.buffer.CanRedo(), "dirty": s.buffer.Dirty(),
 		"splitView": settings.Bool("splitView", false), "showOutline": settings.Bool("showOutline", false),
-		"screenWidth": screen.Width, "screenHeight": screen.Height,
+		"showProperties": settings.Bool("showProperties", false), "selectedKind": selected.Kind(),
+		"propertiesEditing": s.page.propertiesEditing(),
+		"screenWidth":       screen.Width, "screenHeight": screen.Height,
 		"connectFrom": s.connection.First(), "modalTarget": s.page.current().scope(),
 		"modalNotice": s.page.current().noticeText(), "hasSelection": !s.pair.Empty(),
 		"canZoomOut": !s.pair.AtRoot(), "parseError": len(s.revision.Diagnostics()) > 0,

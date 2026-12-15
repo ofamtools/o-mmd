@@ -642,7 +642,7 @@
           {
             "action": "property.cycle",
             "args": {
-              "scope": "outgoing",
+              "scope": "active-edge",
               "key": "kind",
               "choicesKind": "edge-kind"
             }
@@ -1759,6 +1759,509 @@
           "kind": "verb",
           "id": "motion.bottom"
         }
+      }
+    },
+    {
+      "ref": {
+        "kind": "page",
+        "id": "properties"
+      },
+      "properties": {
+        "focusMode": "normal",
+        "editMode": "property-edit",
+        "submitLabel": "Edit / Apply",
+        "widget": "form",
+        "focus": "properties",
+        "extra": "newProp"
+      }
+    },
+    {
+      "ref": {
+        "kind": "passthrough",
+        "id": "properties"
+      },
+      "properties": {
+        "command": "properties.key"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "viewport.centerSelection"
+      },
+      "properties": {}
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "location.edge.step"
+      },
+      "properties": {}
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "location.endpoint"
+      },
+      "properties": {}
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "property.reset"
+      },
+      "properties": {}
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "widget.form.apply"
+      },
+      "properties": {}
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "widget.form.cancel"
+      },
+      "properties": {}
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "view.properties.toggle"
+      },
+      "properties": {
+        "steps": [
+          {
+            "action": "setting.toggle",
+            "args": {
+              "key": "showProperties"
+            }
+          },
+          {
+            "action": "native.run",
+            "when": "facts.showProperties && facts.focusedId == \"properties\"",
+            "args": {
+              "command": "focus.to",
+              "id": "canvas"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "canvas.centerSelection"
+      },
+      "properties": {
+        "steps": [
+          {
+            "action": "viewport.centerSelection"
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "edge.select.next"
+      },
+      "properties": {
+        "steps": [
+          {
+            "action": "location.edge.step",
+            "args": {
+              "dir": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "edge.select.prev"
+      },
+      "properties": {
+        "steps": [
+          {
+            "action": "location.edge.step",
+            "args": {
+              "dir": -1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "edge.jumpEndpoint"
+      },
+      "properties": {
+        "steps": [
+          {
+            "action": "location.endpoint"
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "edge.fromSide.cycle"
+      },
+      "properties": {
+        "steps": [
+          {
+            "action": "property.cycle",
+            "args": {
+              "key": "fromSide",
+              "choices": [
+                "auto",
+                "top",
+                "right",
+                "bottom",
+                "left"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "edge.toSide.cycle"
+      },
+      "properties": {
+        "steps": [
+          {
+            "action": "property.cycle",
+            "args": {
+              "key": "toSide",
+              "choices": [
+                "auto",
+                "top",
+                "right",
+                "bottom",
+                "left"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "node.edgeSide.cycle"
+      },
+      "properties": {
+        "steps": [
+          {
+            "action": "property.cycle",
+            "args": {
+              "key": "fromSide",
+              "incomingKey": "toSide",
+              "scope": "active-edge",
+              "choices": [
+                "auto",
+                "top",
+                "right",
+                "bottom",
+                "left"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "edge.arrows.cycle"
+      },
+      "properties": {
+        "steps": [
+          {
+            "action": "property.cycle",
+            "args": {
+              "key": "arrows",
+              "scope": "active-edge",
+              "choices": [
+                "end",
+                "both",
+                "start",
+                "none"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "selection.nudge"
+      },
+      "properties": {
+        "steps": [
+          {
+            "action": "property.adjust",
+            "when": "facts.selectedKind == \"node\"",
+            "args": {
+              "x": "offsetX",
+              "y": "offsetY"
+            }
+          },
+          {
+            "action": "property.adjust",
+            "when": "facts.selectedKind == \"edge\"",
+            "args": {
+              "x": "bendOffset",
+              "y": [
+                "fromOffset",
+                "toOffset"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "selection.nudge.reset"
+      },
+      "properties": {
+        "steps": [
+          {
+            "action": "property.reset",
+            "when": "facts.selectedKind == \"node\"",
+            "args": {
+              "values": {
+                "offsetX": 0,
+                "offsetY": 0
+              }
+            }
+          },
+          {
+            "action": "property.reset",
+            "when": "facts.selectedKind == \"edge\"",
+            "args": {
+              "values": {
+                "fromOffset": 0,
+                "toOffset": 0,
+                "bendOffset": 0,
+                "fromSide": "auto",
+                "toSide": "auto"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "mode.nudge.toggle"
+      },
+      "properties": {
+        "steps": [
+          {
+            "action": "native.run",
+            "when": "facts.mode == \"nudge\"",
+            "args": {
+              "command": "mode.set",
+              "mode": "normal"
+            }
+          },
+          {
+            "action": "native.run",
+            "when": "facts.mode != \"nudge\"",
+            "args": {
+              "command": "mode.set",
+              "mode": "nudge"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "mode.pan.toggle"
+      },
+      "properties": {
+        "steps": [
+          {
+            "action": "native.run",
+            "when": "facts.mode == \"pan\"",
+            "args": {
+              "command": "mode.set",
+              "mode": "normal"
+            }
+          },
+          {
+            "action": "native.run",
+            "when": "facts.mode != \"pan\"",
+            "args": {
+              "command": "mode.set",
+              "mode": "pan"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "mode.canvas.normal"
+      },
+      "properties": {
+        "steps": [
+          {
+            "action": "native.run",
+            "args": {
+              "command": "mode.set",
+              "mode": "normal"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "properties.key"
+      },
+      "properties": {
+        "steps": [
+          {
+            "action": "widget.text"
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "properties.begin"
+      },
+      "properties": {
+        "steps": [
+          {
+            "action": "widget.handle",
+            "args": {
+              "command": "form.edit"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "properties.apply"
+      },
+      "properties": {
+        "steps": [
+          {
+            "action": "widget.form.apply"
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "properties.cancel"
+      },
+      "properties": {
+        "steps": [
+          {
+            "action": "widget.form.cancel"
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "properties.toggle"
+      },
+      "properties": {
+        "steps": [
+          {
+            "action": "widget.handle",
+            "args": {
+              "command": "form.toggle"
+            }
+          },
+          {
+            "action": "widget.form.apply"
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "properties.cycle"
+      },
+      "properties": {
+        "steps": [
+          {
+            "action": "widget.handle",
+            "args": {
+              "command": "form.cycle"
+            }
+          },
+          {
+            "action": "widget.form.apply"
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "properties.focus.next"
+      },
+      "properties": {
+        "steps": [
+          {
+            "action": "widget.form.apply"
+          },
+          {
+            "action": "native.run",
+            "args": {
+              "command": "focus.next"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "properties.focus.prev"
+      },
+      "properties": {
+        "steps": [
+          {
+            "action": "widget.form.apply"
+          },
+          {
+            "action": "native.run",
+            "args": {
+              "command": "focus.prev"
+            }
+          }
+        ]
       }
     }
   ]

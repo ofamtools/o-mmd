@@ -117,8 +117,7 @@ func (p canvasProjection) links() ([]values.Link, []values.Definition) {
 	for _, edge := range edges {
 		from := refProperty(edge, "from")
 		to := refProperty(edge, "to")
-		style, _ := p.definitions.Lookup(localRef("edge-kind", edge.EdgeKind()))
-		links = append(links, values.NewLink(from, to, firstText(propertyDefinitionText(style, "linkStyle"), "solid")))
+		links = append(links, values.NewLink(from, to, edge.EdgeLineStyle()).WithRouting(edge.EdgeRouting()))
 		rows = append(rows, annotation(edge.Ref(), edge.Label()))
 	}
 	return links, rows

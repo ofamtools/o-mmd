@@ -445,6 +445,10 @@
           {
             "name": "dy",
             "type": "int"
+          },
+          {
+            "name": "stepSetting",
+            "type": "string"
           }
         ],
         "adapter": "canvas.pan"
@@ -732,7 +736,7 @@
       },
       "properties": {
         "id": "edge.kind.cycle",
-        "description": "Cycle edge style on outgoing edge of selected node",
+        "description": "Cycle style on the selected or attached edge",
         "adapter": "edge.kind.cycle"
       }
     },
@@ -755,7 +759,7 @@
       },
       "properties": {
         "id": "node.edit.label",
-        "description": "Edit label of the selected node",
+        "description": "Edit the selected entity label",
         "adapter": "node.edit.label"
       }
     },
@@ -778,7 +782,7 @@
       },
       "properties": {
         "id": "node.edit.props",
-        "description": "Open universal Property Inspector for the selected node",
+        "description": "Open the universal Property Inspector for the selected entity",
         "adapter": "node.edit.props"
       }
     },
@@ -847,7 +851,7 @@
       },
       "properties": {
         "id": "node.delete",
-        "description": "Delete the selected node",
+        "description": "Delete the selected entity",
         "adapter": "node.delete"
       }
     },
@@ -1501,6 +1505,538 @@
         "schema": {
           "kind": "verb",
           "id": "property.apply"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "view.properties.toggle"
+      },
+      "properties": {
+        "id": "view.properties.toggle",
+        "description": "Toggle the docked Properties pane",
+        "adapter": "view.properties.toggle"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "view.properties.toggle"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "view.properties.toggle"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "canvas.centerSelection"
+      },
+      "properties": {
+        "id": "canvas.centerSelection",
+        "description": "Center the viewport on the selected entity",
+        "adapter": "canvas.centerSelection"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "canvas.centerSelection"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "canvas.centerSelection"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "edge.select.next"
+      },
+      "properties": {
+        "id": "edge.select.next",
+        "description": "Focus the next edge",
+        "adapter": "edge.select.next"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "edge.select.next"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "edge.select.next"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "edge.select.prev"
+      },
+      "properties": {
+        "id": "edge.select.prev",
+        "description": "Focus the prev edge",
+        "adapter": "edge.select.prev"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "edge.select.prev"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "edge.select.prev"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "edge.jumpEndpoint"
+      },
+      "properties": {
+        "id": "edge.jumpEndpoint",
+        "description": "Focus an endpoint of the selected edge",
+        "adapter": "edge.jumpEndpoint"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "edge.jumpEndpoint"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "edge.jumpEndpoint"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "edge.fromSide.cycle"
+      },
+      "properties": {
+        "id": "edge.fromSide.cycle",
+        "description": "Cycle the from side of the selected edge",
+        "adapter": "edge.fromSide.cycle"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "edge.fromSide.cycle"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "edge.fromSide.cycle"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "edge.toSide.cycle"
+      },
+      "properties": {
+        "id": "edge.toSide.cycle",
+        "description": "Cycle the to side of the selected edge",
+        "adapter": "edge.toSide.cycle"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "edge.toSide.cycle"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "edge.toSide.cycle"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "node.edgeSide.cycle"
+      },
+      "properties": {
+        "id": "node.edgeSide.cycle",
+        "description": "Cycle the active edge side on the selected node",
+        "adapter": "node.edgeSide.cycle"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "node.edgeSide.cycle"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "node.edgeSide.cycle"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "edge.arrows.cycle"
+      },
+      "properties": {
+        "id": "edge.arrows.cycle",
+        "description": "Cycle arrows on the selected or attached edge",
+        "adapter": "edge.arrows.cycle"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "edge.arrows.cycle"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "edge.arrows.cycle"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "selection.nudge"
+      },
+      "properties": {
+        "id": "selection.nudge",
+        "description": "Nudge the selected box or route by the configured distance",
+        "adapter": "selection.nudge",
+        "params": [
+          {
+            "name": "dx",
+            "type": "int"
+          },
+          {
+            "name": "dy",
+            "type": "int"
+          },
+          {
+            "name": "stepSetting",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "selection.nudge"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "selection.nudge"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "selection.nudge.reset"
+      },
+      "properties": {
+        "id": "selection.nudge.reset",
+        "description": "Reset manual offsets on the selected entity",
+        "adapter": "selection.nudge.reset"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "selection.nudge.reset"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "selection.nudge.reset"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "mode.nudge.toggle"
+      },
+      "properties": {
+        "id": "mode.nudge.toggle",
+        "description": "Toggle sticky nudge mode",
+        "adapter": "mode.nudge.toggle"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "mode.nudge.toggle"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "mode.nudge.toggle"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "mode.pan.toggle"
+      },
+      "properties": {
+        "id": "mode.pan.toggle",
+        "description": "Toggle sticky pan mode",
+        "adapter": "mode.pan.toggle"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "mode.pan.toggle"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "mode.pan.toggle"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "mode.canvas.normal"
+      },
+      "properties": {
+        "id": "mode.canvas.normal",
+        "description": "Return the canvas to normal mode",
+        "adapter": "mode.canvas.normal"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "mode.canvas.normal"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "mode.canvas.normal"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "properties.key"
+      },
+      "properties": {
+        "id": "properties.key",
+        "description": "Send a key to the docked Properties form",
+        "adapter": "properties.key",
+        "params": [
+          {
+            "name": "widgetCommand",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "properties.key"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "properties.key"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "properties.begin"
+      },
+      "properties": {
+        "id": "properties.begin",
+        "description": "Edit the focused property or add a custom property",
+        "adapter": "properties.begin"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "properties.begin"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "properties.begin"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "properties.apply"
+      },
+      "properties": {
+        "id": "properties.apply",
+        "description": "Apply the active Properties edit",
+        "adapter": "properties.apply"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "properties.apply"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "properties.apply"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "properties.cancel"
+      },
+      "properties": {
+        "id": "properties.cancel",
+        "description": "Cancel the active Properties edit",
+        "adapter": "properties.cancel"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "properties.cancel"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "properties.cancel"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "properties.toggle"
+      },
+      "properties": {
+        "id": "properties.toggle",
+        "description": "Toggle a property value",
+        "adapter": "properties.toggle"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "properties.toggle"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "properties.toggle"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "properties.cycle"
+      },
+      "properties": {
+        "id": "properties.cycle",
+        "description": "Cycle property choices",
+        "adapter": "properties.cycle",
+        "params": [
+          {
+            "name": "dir",
+            "type": "int"
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "properties.cycle"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "properties.cycle"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "properties.focus.next"
+      },
+      "properties": {
+        "id": "properties.focus.next",
+        "description": "Apply the edit and focus the next pane",
+        "adapter": "properties.focus.next"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "properties.focus.next"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "properties.focus.next"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "properties.focus.prev"
+      },
+      "properties": {
+        "id": "properties.focus.prev",
+        "description": "Apply the edit and focus the previous pane",
+        "adapter": "properties.focus.prev"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "properties.focus.prev"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "properties.focus.prev"
         }
       }
     }

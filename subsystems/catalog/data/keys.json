@@ -10,7 +10,8 @@
       "properties": {
         "name": "normal",
         "label": "Visual",
-        "tone": "accent"
+        "tone": "accent",
+        "followsFocus": true
       }
     },
     {
@@ -22,7 +23,8 @@
         "name": "raw",
         "passthrough": true,
         "label": "Raw",
-        "tone": "class.biz"
+        "tone": "class.biz",
+        "followsFocus": true
       }
     },
     {
@@ -459,10 +461,11 @@
           "alt+h"
         ],
         "when": "facts.hasSelection",
-        "command": "node.nudge",
+        "command": "selection.nudge",
         "args": {
-          "dx": -2,
-          "dy": 0
+          "dx": -1,
+          "dy": 0,
+          "stepSetting": "nudge.step"
         }
       }
     },
@@ -478,10 +481,11 @@
           "alt+j"
         ],
         "when": "facts.hasSelection",
-        "command": "node.nudge",
+        "command": "selection.nudge",
         "args": {
           "dx": 0,
-          "dy": 1
+          "dy": 1,
+          "stepSetting": "nudge.step"
         }
       }
     },
@@ -497,10 +501,11 @@
           "alt+k"
         ],
         "when": "facts.hasSelection",
-        "command": "node.nudge",
+        "command": "selection.nudge",
         "args": {
           "dx": 0,
-          "dy": -1
+          "dy": -1,
+          "stepSetting": "nudge.step"
         }
       }
     },
@@ -516,10 +521,11 @@
           "alt+l"
         ],
         "when": "facts.hasSelection",
-        "command": "node.nudge",
+        "command": "selection.nudge",
         "args": {
-          "dx": 2,
-          "dy": 0
+          "dx": 1,
+          "dy": 0,
+          "stepSetting": "nudge.step"
         }
       }
     },
@@ -549,7 +555,7 @@
         "keys": [
           "enter"
         ],
-        "when": "facts.hasSelection",
+        "when": "facts.selectedKind == \"node\"",
         "command": "zoom.in",
         "hint": "zoom in"
       }
@@ -566,7 +572,7 @@
           "z",
           "i"
         ],
-        "when": "facts.hasSelection",
+        "when": "facts.selectedKind == \"node\"",
         "command": "zoom.in",
         "hint": "zoom in"
       }
@@ -711,7 +717,7 @@
         "keys": [
           "c"
         ],
-        "when": "facts.hasSelection",
+        "when": "facts.selectedKind == \"node\"",
         "command": "edge.connect.start",
         "hint": "connect"
       }
@@ -791,7 +797,7 @@
         "keys": [
           "s"
         ],
-        "when": "facts.hasSelection",
+        "when": "facts.selectedKind == \"node\"",
         "command": "node.shape.cycle",
         "hint": "shape"
       }
@@ -807,7 +813,7 @@
         "keys": [
           "t"
         ],
-        "when": "facts.hasSelection",
+        "when": "facts.selectedKind == \"node\"",
         "command": "node.class.cycle",
         "hint": "C4 class"
       }
@@ -1064,7 +1070,7 @@
         "keys": [
           "tab"
         ],
-        "when": "facts.rawNormal",
+        "when": "facts.rawNormal && !facts.showProperties",
         "command": "mode.visual",
         "hint": "visual"
       }
@@ -1342,8 +1348,2140 @@
           "]": "page.next"
         },
         "isolatedModes": [
-          "modal"
+          "modal",
+          "property-edit"
         ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "mode",
+        "id": "property-edit"
+      },
+      "properties": {
+        "name": "property-edit",
+        "label": "Edit property",
+        "tone": "class.app",
+        "passthrough": true,
+        "followsFocus": true
+      }
+    },
+    {
+      "ref": {
+        "kind": "mode",
+        "id": "nudge"
+      },
+      "properties": {
+        "name": "nudge",
+        "label": "Nudge",
+        "tone": "class.biz",
+        "base": "normal",
+        "resetOnBlur": true
+      }
+    },
+    {
+      "ref": {
+        "kind": "mode",
+        "id": "pan"
+      },
+      "properties": {
+        "name": "pan",
+        "label": "Pan",
+        "tone": "class.biz",
+        "base": "normal",
+        "resetOnBlur": true
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "normal/app/P"
+      },
+      "properties": {
+        "scope": "app",
+        "mode": "normal",
+        "keys": [
+          "P"
+        ],
+        "command": "view.properties.toggle",
+        "hint": "properties"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "normal/canvas/z z"
+      },
+      "properties": {
+        "scope": "canvas",
+        "mode": "normal",
+        "keys": [
+          "z",
+          "z"
+        ],
+        "command": "canvas.centerSelection",
+        "when": "facts.hasSelection",
+        "hint": "center selection"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "normal/canvas/n"
+      },
+      "properties": {
+        "scope": "canvas",
+        "mode": "normal",
+        "keys": [
+          "n"
+        ],
+        "command": "edge.select.next",
+        "hint": "next edge"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "normal/canvas/N"
+      },
+      "properties": {
+        "scope": "canvas",
+        "mode": "normal",
+        "keys": [
+          "N"
+        ],
+        "command": "edge.select.prev",
+        "hint": "previous edge"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "normal/canvas/enter.edge"
+      },
+      "properties": {
+        "scope": "canvas",
+        "mode": "normal",
+        "keys": [
+          "enter"
+        ],
+        "command": "edge.jumpEndpoint",
+        "when": "facts.selectedKind == \"edge\"",
+        "hint": "endpoint"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "normal/canvas/s.edge"
+      },
+      "properties": {
+        "scope": "canvas",
+        "mode": "normal",
+        "keys": [
+          "s"
+        ],
+        "command": "edge.fromSide.cycle",
+        "when": "facts.selectedKind == \"edge\"",
+        "hint": "from side"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "normal/canvas/S.edge"
+      },
+      "properties": {
+        "scope": "canvas",
+        "mode": "normal",
+        "keys": [
+          "S"
+        ],
+        "command": "edge.toSide.cycle",
+        "when": "facts.selectedKind == \"edge\"",
+        "hint": "to side"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "normal/canvas/S.node"
+      },
+      "properties": {
+        "scope": "canvas",
+        "mode": "normal",
+        "keys": [
+          "S"
+        ],
+        "command": "node.edgeSide.cycle",
+        "when": "facts.selectedKind == \"node\"",
+        "hint": "attachment side"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "normal/canvas/r"
+      },
+      "properties": {
+        "scope": "canvas",
+        "mode": "normal",
+        "keys": [
+          "r"
+        ],
+        "command": "edge.arrows.cycle",
+        "when": "facts.hasSelection",
+        "hint": "arrows"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "normal/canvas/alt+0"
+      },
+      "properties": {
+        "scope": "canvas",
+        "mode": "normal",
+        "keys": [
+          "alt+0"
+        ],
+        "command": "selection.nudge.reset",
+        "when": "facts.hasSelection",
+        "hint": "reset offsets"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "normal/canvas/m"
+      },
+      "properties": {
+        "scope": "canvas",
+        "mode": "normal",
+        "keys": [
+          "m"
+        ],
+        "command": "mode.nudge.toggle",
+        "hint": "nudge mode"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "normal/canvas/g p"
+      },
+      "properties": {
+        "scope": "canvas",
+        "mode": "normal",
+        "keys": [
+          "g",
+          "p"
+        ],
+        "command": "mode.pan.toggle",
+        "hint": "pan mode"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "normal/canvas/alt-double-tap"
+      },
+      "properties": {
+        "scope": "canvas",
+        "mode": "normal",
+        "keys": [
+          "alt-double-tap"
+        ],
+        "command": "mode.nudge.toggle"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "normal/canvas/ctrl-double-tap"
+      },
+      "properties": {
+        "scope": "canvas",
+        "mode": "normal",
+        "keys": [
+          "ctrl-double-tap"
+        ],
+        "command": "mode.pan.toggle"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "nudge/canvas/alt-double-tap"
+      },
+      "properties": {
+        "scope": "canvas",
+        "mode": "nudge",
+        "keys": [
+          "alt-double-tap"
+        ],
+        "command": "mode.nudge.toggle"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "nudge/canvas/ctrl-double-tap"
+      },
+      "properties": {
+        "scope": "canvas",
+        "mode": "nudge",
+        "keys": [
+          "ctrl-double-tap"
+        ],
+        "command": "mode.pan.toggle"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "pan/canvas/alt-double-tap"
+      },
+      "properties": {
+        "scope": "canvas",
+        "mode": "pan",
+        "keys": [
+          "alt-double-tap"
+        ],
+        "command": "mode.nudge.toggle"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "pan/canvas/ctrl-double-tap"
+      },
+      "properties": {
+        "scope": "canvas",
+        "mode": "pan",
+        "keys": [
+          "ctrl-double-tap"
+        ],
+        "command": "mode.pan.toggle"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "nudge/canvas/esc"
+      },
+      "properties": {
+        "scope": "canvas",
+        "mode": "nudge",
+        "keys": [
+          "esc"
+        ],
+        "command": "mode.canvas.normal",
+        "hint": "visual"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "pan/canvas/esc"
+      },
+      "properties": {
+        "scope": "canvas",
+        "mode": "pan",
+        "keys": [
+          "esc"
+        ],
+        "command": "mode.canvas.normal",
+        "hint": "visual"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "nudge/canvas/0"
+      },
+      "properties": {
+        "scope": "canvas",
+        "mode": "nudge",
+        "keys": [
+          "0"
+        ],
+        "command": "selection.nudge.reset",
+        "when": "facts.hasSelection"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "nudge/canvas/alt+0"
+      },
+      "properties": {
+        "scope": "canvas",
+        "mode": "nudge",
+        "keys": [
+          "alt+0"
+        ],
+        "command": "selection.nudge.reset",
+        "when": "facts.hasSelection"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "pan/canvas/0"
+      },
+      "properties": {
+        "scope": "canvas",
+        "mode": "pan",
+        "keys": [
+          "0"
+        ],
+        "command": "canvas.center"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "pan/canvas/z z"
+      },
+      "properties": {
+        "scope": "canvas",
+        "mode": "pan",
+        "keys": [
+          "z",
+          "z"
+        ],
+        "command": "canvas.centerSelection",
+        "when": "facts.hasSelection"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "normal/canvas/alt+H"
+      },
+      "properties": {
+        "scope": "canvas",
+        "mode": "normal",
+        "keys": [
+          "alt+H"
+        ],
+        "command": "selection.nudge",
+        "when": "facts.hasSelection",
+        "args": {
+          "dx": -1,
+          "dy": 0,
+          "stepSetting": "nudge.stepShift"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "normal/canvas/alt+J"
+      },
+      "properties": {
+        "scope": "canvas",
+        "mode": "normal",
+        "keys": [
+          "alt+J"
+        ],
+        "command": "selection.nudge",
+        "when": "facts.hasSelection",
+        "args": {
+          "dx": 0,
+          "dy": 1,
+          "stepSetting": "nudge.stepShift"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "normal/canvas/alt+K"
+      },
+      "properties": {
+        "scope": "canvas",
+        "mode": "normal",
+        "keys": [
+          "alt+K"
+        ],
+        "command": "selection.nudge",
+        "when": "facts.hasSelection",
+        "args": {
+          "dx": 0,
+          "dy": -1,
+          "stepSetting": "nudge.stepShift"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "normal/canvas/alt+L"
+      },
+      "properties": {
+        "scope": "canvas",
+        "mode": "normal",
+        "keys": [
+          "alt+L"
+        ],
+        "command": "selection.nudge",
+        "when": "facts.hasSelection",
+        "args": {
+          "dx": 1,
+          "dy": 0,
+          "stepSetting": "nudge.stepShift"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "normal/canvas/alt+shift+h"
+      },
+      "properties": {
+        "scope": "canvas",
+        "mode": "normal",
+        "keys": [
+          "alt+shift+h"
+        ],
+        "command": "selection.nudge",
+        "when": "facts.hasSelection",
+        "args": {
+          "dx": -1,
+          "dy": 0,
+          "stepSetting": "nudge.stepShift"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "normal/canvas/alt+shift+j"
+      },
+      "properties": {
+        "scope": "canvas",
+        "mode": "normal",
+        "keys": [
+          "alt+shift+j"
+        ],
+        "command": "selection.nudge",
+        "when": "facts.hasSelection",
+        "args": {
+          "dx": 0,
+          "dy": 1,
+          "stepSetting": "nudge.stepShift"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "normal/canvas/alt+shift+k"
+      },
+      "properties": {
+        "scope": "canvas",
+        "mode": "normal",
+        "keys": [
+          "alt+shift+k"
+        ],
+        "command": "selection.nudge",
+        "when": "facts.hasSelection",
+        "args": {
+          "dx": 0,
+          "dy": -1,
+          "stepSetting": "nudge.stepShift"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "normal/canvas/alt+shift+l"
+      },
+      "properties": {
+        "scope": "canvas",
+        "mode": "normal",
+        "keys": [
+          "alt+shift+l"
+        ],
+        "command": "selection.nudge",
+        "when": "facts.hasSelection",
+        "args": {
+          "dx": 1,
+          "dy": 0,
+          "stepSetting": "nudge.stepShift"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "normal/canvas/ctrl+h"
+      },
+      "properties": {
+        "scope": "canvas",
+        "mode": "normal",
+        "keys": [
+          "ctrl+h"
+        ],
+        "command": "canvas.pan",
+        "args": {
+          "dx": -1,
+          "dy": 0,
+          "stepSetting": "pan.step"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "normal/canvas/ctrl+j"
+      },
+      "properties": {
+        "scope": "canvas",
+        "mode": "normal",
+        "keys": [
+          "ctrl+j"
+        ],
+        "command": "canvas.pan",
+        "args": {
+          "dx": 0,
+          "dy": 1,
+          "stepSetting": "pan.step"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "normal/canvas/ctrl+k"
+      },
+      "properties": {
+        "scope": "canvas",
+        "mode": "normal",
+        "keys": [
+          "ctrl+k"
+        ],
+        "command": "canvas.pan",
+        "args": {
+          "dx": 0,
+          "dy": -1,
+          "stepSetting": "pan.step"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "normal/canvas/ctrl+l"
+      },
+      "properties": {
+        "scope": "canvas",
+        "mode": "normal",
+        "keys": [
+          "ctrl+l"
+        ],
+        "command": "canvas.pan",
+        "args": {
+          "dx": 1,
+          "dy": 0,
+          "stepSetting": "pan.step"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "normal/canvas/ctrl+H"
+      },
+      "properties": {
+        "scope": "canvas",
+        "mode": "normal",
+        "keys": [
+          "ctrl+H"
+        ],
+        "command": "canvas.pan",
+        "args": {
+          "dx": -1,
+          "dy": 0,
+          "stepSetting": "pan.stepShift"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "normal/canvas/ctrl+J"
+      },
+      "properties": {
+        "scope": "canvas",
+        "mode": "normal",
+        "keys": [
+          "ctrl+J"
+        ],
+        "command": "canvas.pan",
+        "args": {
+          "dx": 0,
+          "dy": 1,
+          "stepSetting": "pan.stepShift"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "normal/canvas/ctrl+K"
+      },
+      "properties": {
+        "scope": "canvas",
+        "mode": "normal",
+        "keys": [
+          "ctrl+K"
+        ],
+        "command": "canvas.pan",
+        "args": {
+          "dx": 0,
+          "dy": -1,
+          "stepSetting": "pan.stepShift"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "normal/canvas/ctrl+L"
+      },
+      "properties": {
+        "scope": "canvas",
+        "mode": "normal",
+        "keys": [
+          "ctrl+L"
+        ],
+        "command": "canvas.pan",
+        "args": {
+          "dx": 1,
+          "dy": 0,
+          "stepSetting": "pan.stepShift"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "normal/canvas/ctrl+shift+h"
+      },
+      "properties": {
+        "scope": "canvas",
+        "mode": "normal",
+        "keys": [
+          "ctrl+shift+h"
+        ],
+        "command": "canvas.pan",
+        "args": {
+          "dx": -1,
+          "dy": 0,
+          "stepSetting": "pan.stepShift"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "normal/canvas/ctrl+shift+j"
+      },
+      "properties": {
+        "scope": "canvas",
+        "mode": "normal",
+        "keys": [
+          "ctrl+shift+j"
+        ],
+        "command": "canvas.pan",
+        "args": {
+          "dx": 0,
+          "dy": 1,
+          "stepSetting": "pan.stepShift"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "normal/canvas/ctrl+shift+k"
+      },
+      "properties": {
+        "scope": "canvas",
+        "mode": "normal",
+        "keys": [
+          "ctrl+shift+k"
+        ],
+        "command": "canvas.pan",
+        "args": {
+          "dx": 0,
+          "dy": -1,
+          "stepSetting": "pan.stepShift"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "normal/canvas/ctrl+shift+l"
+      },
+      "properties": {
+        "scope": "canvas",
+        "mode": "normal",
+        "keys": [
+          "ctrl+shift+l"
+        ],
+        "command": "canvas.pan",
+        "args": {
+          "dx": 1,
+          "dy": 0,
+          "stepSetting": "pan.stepShift"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "nudge/canvas/h"
+      },
+      "properties": {
+        "scope": "canvas",
+        "mode": "nudge",
+        "keys": [
+          "h"
+        ],
+        "command": "selection.nudge",
+        "when": "facts.hasSelection",
+        "args": {
+          "dx": -1,
+          "dy": 0,
+          "stepSetting": "nudge.step"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "nudge/canvas/j"
+      },
+      "properties": {
+        "scope": "canvas",
+        "mode": "nudge",
+        "keys": [
+          "j"
+        ],
+        "command": "selection.nudge",
+        "when": "facts.hasSelection",
+        "args": {
+          "dx": 0,
+          "dy": 1,
+          "stepSetting": "nudge.step"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "nudge/canvas/k"
+      },
+      "properties": {
+        "scope": "canvas",
+        "mode": "nudge",
+        "keys": [
+          "k"
+        ],
+        "command": "selection.nudge",
+        "when": "facts.hasSelection",
+        "args": {
+          "dx": 0,
+          "dy": -1,
+          "stepSetting": "nudge.step"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "nudge/canvas/l"
+      },
+      "properties": {
+        "scope": "canvas",
+        "mode": "nudge",
+        "keys": [
+          "l"
+        ],
+        "command": "selection.nudge",
+        "when": "facts.hasSelection",
+        "args": {
+          "dx": 1,
+          "dy": 0,
+          "stepSetting": "nudge.step"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "nudge/canvas/H"
+      },
+      "properties": {
+        "scope": "canvas",
+        "mode": "nudge",
+        "keys": [
+          "H"
+        ],
+        "command": "selection.nudge",
+        "when": "facts.hasSelection",
+        "args": {
+          "dx": -1,
+          "dy": 0,
+          "stepSetting": "nudge.stepShift"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "nudge/canvas/J"
+      },
+      "properties": {
+        "scope": "canvas",
+        "mode": "nudge",
+        "keys": [
+          "J"
+        ],
+        "command": "selection.nudge",
+        "when": "facts.hasSelection",
+        "args": {
+          "dx": 0,
+          "dy": 1,
+          "stepSetting": "nudge.stepShift"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "nudge/canvas/K"
+      },
+      "properties": {
+        "scope": "canvas",
+        "mode": "nudge",
+        "keys": [
+          "K"
+        ],
+        "command": "selection.nudge",
+        "when": "facts.hasSelection",
+        "args": {
+          "dx": 0,
+          "dy": -1,
+          "stepSetting": "nudge.stepShift"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "nudge/canvas/L"
+      },
+      "properties": {
+        "scope": "canvas",
+        "mode": "nudge",
+        "keys": [
+          "L"
+        ],
+        "command": "selection.nudge",
+        "when": "facts.hasSelection",
+        "args": {
+          "dx": 1,
+          "dy": 0,
+          "stepSetting": "nudge.stepShift"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "nudge/canvas/shift+h"
+      },
+      "properties": {
+        "scope": "canvas",
+        "mode": "nudge",
+        "keys": [
+          "shift+h"
+        ],
+        "command": "selection.nudge",
+        "when": "facts.hasSelection",
+        "args": {
+          "dx": -1,
+          "dy": 0,
+          "stepSetting": "nudge.stepShift"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "nudge/canvas/shift+j"
+      },
+      "properties": {
+        "scope": "canvas",
+        "mode": "nudge",
+        "keys": [
+          "shift+j"
+        ],
+        "command": "selection.nudge",
+        "when": "facts.hasSelection",
+        "args": {
+          "dx": 0,
+          "dy": 1,
+          "stepSetting": "nudge.stepShift"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "nudge/canvas/shift+k"
+      },
+      "properties": {
+        "scope": "canvas",
+        "mode": "nudge",
+        "keys": [
+          "shift+k"
+        ],
+        "command": "selection.nudge",
+        "when": "facts.hasSelection",
+        "args": {
+          "dx": 0,
+          "dy": -1,
+          "stepSetting": "nudge.stepShift"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "nudge/canvas/shift+l"
+      },
+      "properties": {
+        "scope": "canvas",
+        "mode": "nudge",
+        "keys": [
+          "shift+l"
+        ],
+        "command": "selection.nudge",
+        "when": "facts.hasSelection",
+        "args": {
+          "dx": 1,
+          "dy": 0,
+          "stepSetting": "nudge.stepShift"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "nudge/canvas/alt+h"
+      },
+      "properties": {
+        "scope": "canvas",
+        "mode": "nudge",
+        "keys": [
+          "alt+h"
+        ],
+        "command": "selection.nudge",
+        "when": "facts.hasSelection",
+        "args": {
+          "dx": -1,
+          "dy": 0,
+          "stepSetting": "nudge.stepAlt"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "nudge/canvas/alt+j"
+      },
+      "properties": {
+        "scope": "canvas",
+        "mode": "nudge",
+        "keys": [
+          "alt+j"
+        ],
+        "command": "selection.nudge",
+        "when": "facts.hasSelection",
+        "args": {
+          "dx": 0,
+          "dy": 1,
+          "stepSetting": "nudge.stepAlt"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "nudge/canvas/alt+k"
+      },
+      "properties": {
+        "scope": "canvas",
+        "mode": "nudge",
+        "keys": [
+          "alt+k"
+        ],
+        "command": "selection.nudge",
+        "when": "facts.hasSelection",
+        "args": {
+          "dx": 0,
+          "dy": -1,
+          "stepSetting": "nudge.stepAlt"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "nudge/canvas/alt+l"
+      },
+      "properties": {
+        "scope": "canvas",
+        "mode": "nudge",
+        "keys": [
+          "alt+l"
+        ],
+        "command": "selection.nudge",
+        "when": "facts.hasSelection",
+        "args": {
+          "dx": 1,
+          "dy": 0,
+          "stepSetting": "nudge.stepAlt"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "nudge/canvas/alt+H"
+      },
+      "properties": {
+        "scope": "canvas",
+        "mode": "nudge",
+        "keys": [
+          "alt+H"
+        ],
+        "command": "selection.nudge",
+        "when": "facts.hasSelection",
+        "args": {
+          "dx": -1,
+          "dy": 0,
+          "stepSetting": "nudge.stepAltShift"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "nudge/canvas/alt+J"
+      },
+      "properties": {
+        "scope": "canvas",
+        "mode": "nudge",
+        "keys": [
+          "alt+J"
+        ],
+        "command": "selection.nudge",
+        "when": "facts.hasSelection",
+        "args": {
+          "dx": 0,
+          "dy": 1,
+          "stepSetting": "nudge.stepAltShift"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "nudge/canvas/alt+K"
+      },
+      "properties": {
+        "scope": "canvas",
+        "mode": "nudge",
+        "keys": [
+          "alt+K"
+        ],
+        "command": "selection.nudge",
+        "when": "facts.hasSelection",
+        "args": {
+          "dx": 0,
+          "dy": -1,
+          "stepSetting": "nudge.stepAltShift"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "nudge/canvas/alt+L"
+      },
+      "properties": {
+        "scope": "canvas",
+        "mode": "nudge",
+        "keys": [
+          "alt+L"
+        ],
+        "command": "selection.nudge",
+        "when": "facts.hasSelection",
+        "args": {
+          "dx": 1,
+          "dy": 0,
+          "stepSetting": "nudge.stepAltShift"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "nudge/canvas/alt+shift+h"
+      },
+      "properties": {
+        "scope": "canvas",
+        "mode": "nudge",
+        "keys": [
+          "alt+shift+h"
+        ],
+        "command": "selection.nudge",
+        "when": "facts.hasSelection",
+        "args": {
+          "dx": -1,
+          "dy": 0,
+          "stepSetting": "nudge.stepAltShift"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "nudge/canvas/alt+shift+j"
+      },
+      "properties": {
+        "scope": "canvas",
+        "mode": "nudge",
+        "keys": [
+          "alt+shift+j"
+        ],
+        "command": "selection.nudge",
+        "when": "facts.hasSelection",
+        "args": {
+          "dx": 0,
+          "dy": 1,
+          "stepSetting": "nudge.stepAltShift"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "nudge/canvas/alt+shift+k"
+      },
+      "properties": {
+        "scope": "canvas",
+        "mode": "nudge",
+        "keys": [
+          "alt+shift+k"
+        ],
+        "command": "selection.nudge",
+        "when": "facts.hasSelection",
+        "args": {
+          "dx": 0,
+          "dy": -1,
+          "stepSetting": "nudge.stepAltShift"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "nudge/canvas/alt+shift+l"
+      },
+      "properties": {
+        "scope": "canvas",
+        "mode": "nudge",
+        "keys": [
+          "alt+shift+l"
+        ],
+        "command": "selection.nudge",
+        "when": "facts.hasSelection",
+        "args": {
+          "dx": 1,
+          "dy": 0,
+          "stepSetting": "nudge.stepAltShift"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "pan/canvas/h"
+      },
+      "properties": {
+        "scope": "canvas",
+        "mode": "pan",
+        "keys": [
+          "h"
+        ],
+        "command": "canvas.pan",
+        "args": {
+          "dx": -1,
+          "dy": 0,
+          "stepSetting": "pan.step"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "pan/canvas/j"
+      },
+      "properties": {
+        "scope": "canvas",
+        "mode": "pan",
+        "keys": [
+          "j"
+        ],
+        "command": "canvas.pan",
+        "args": {
+          "dx": 0,
+          "dy": 1,
+          "stepSetting": "pan.step"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "pan/canvas/k"
+      },
+      "properties": {
+        "scope": "canvas",
+        "mode": "pan",
+        "keys": [
+          "k"
+        ],
+        "command": "canvas.pan",
+        "args": {
+          "dx": 0,
+          "dy": -1,
+          "stepSetting": "pan.step"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "pan/canvas/l"
+      },
+      "properties": {
+        "scope": "canvas",
+        "mode": "pan",
+        "keys": [
+          "l"
+        ],
+        "command": "canvas.pan",
+        "args": {
+          "dx": 1,
+          "dy": 0,
+          "stepSetting": "pan.step"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "pan/canvas/H"
+      },
+      "properties": {
+        "scope": "canvas",
+        "mode": "pan",
+        "keys": [
+          "H"
+        ],
+        "command": "canvas.pan",
+        "args": {
+          "dx": -1,
+          "dy": 0,
+          "stepSetting": "pan.stepShift"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "pan/canvas/J"
+      },
+      "properties": {
+        "scope": "canvas",
+        "mode": "pan",
+        "keys": [
+          "J"
+        ],
+        "command": "canvas.pan",
+        "args": {
+          "dx": 0,
+          "dy": 1,
+          "stepSetting": "pan.stepShift"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "pan/canvas/K"
+      },
+      "properties": {
+        "scope": "canvas",
+        "mode": "pan",
+        "keys": [
+          "K"
+        ],
+        "command": "canvas.pan",
+        "args": {
+          "dx": 0,
+          "dy": -1,
+          "stepSetting": "pan.stepShift"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "pan/canvas/L"
+      },
+      "properties": {
+        "scope": "canvas",
+        "mode": "pan",
+        "keys": [
+          "L"
+        ],
+        "command": "canvas.pan",
+        "args": {
+          "dx": 1,
+          "dy": 0,
+          "stepSetting": "pan.stepShift"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "pan/canvas/shift+h"
+      },
+      "properties": {
+        "scope": "canvas",
+        "mode": "pan",
+        "keys": [
+          "shift+h"
+        ],
+        "command": "canvas.pan",
+        "args": {
+          "dx": -1,
+          "dy": 0,
+          "stepSetting": "pan.stepShift"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "pan/canvas/shift+j"
+      },
+      "properties": {
+        "scope": "canvas",
+        "mode": "pan",
+        "keys": [
+          "shift+j"
+        ],
+        "command": "canvas.pan",
+        "args": {
+          "dx": 0,
+          "dy": 1,
+          "stepSetting": "pan.stepShift"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "pan/canvas/shift+k"
+      },
+      "properties": {
+        "scope": "canvas",
+        "mode": "pan",
+        "keys": [
+          "shift+k"
+        ],
+        "command": "canvas.pan",
+        "args": {
+          "dx": 0,
+          "dy": -1,
+          "stepSetting": "pan.stepShift"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "pan/canvas/shift+l"
+      },
+      "properties": {
+        "scope": "canvas",
+        "mode": "pan",
+        "keys": [
+          "shift+l"
+        ],
+        "command": "canvas.pan",
+        "args": {
+          "dx": 1,
+          "dy": 0,
+          "stepSetting": "pan.stepShift"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "pan/canvas/ctrl+h"
+      },
+      "properties": {
+        "scope": "canvas",
+        "mode": "pan",
+        "keys": [
+          "ctrl+h"
+        ],
+        "command": "canvas.pan",
+        "args": {
+          "dx": -1,
+          "dy": 0,
+          "stepSetting": "pan.stepCtrl"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "pan/canvas/ctrl+j"
+      },
+      "properties": {
+        "scope": "canvas",
+        "mode": "pan",
+        "keys": [
+          "ctrl+j"
+        ],
+        "command": "canvas.pan",
+        "args": {
+          "dx": 0,
+          "dy": 1,
+          "stepSetting": "pan.stepCtrl"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "pan/canvas/ctrl+k"
+      },
+      "properties": {
+        "scope": "canvas",
+        "mode": "pan",
+        "keys": [
+          "ctrl+k"
+        ],
+        "command": "canvas.pan",
+        "args": {
+          "dx": 0,
+          "dy": -1,
+          "stepSetting": "pan.stepCtrl"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "pan/canvas/ctrl+l"
+      },
+      "properties": {
+        "scope": "canvas",
+        "mode": "pan",
+        "keys": [
+          "ctrl+l"
+        ],
+        "command": "canvas.pan",
+        "args": {
+          "dx": 1,
+          "dy": 0,
+          "stepSetting": "pan.stepCtrl"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "pan/canvas/ctrl+H"
+      },
+      "properties": {
+        "scope": "canvas",
+        "mode": "pan",
+        "keys": [
+          "ctrl+H"
+        ],
+        "command": "canvas.pan",
+        "args": {
+          "dx": -1,
+          "dy": 0,
+          "stepSetting": "pan.stepCtrlShift"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "pan/canvas/ctrl+J"
+      },
+      "properties": {
+        "scope": "canvas",
+        "mode": "pan",
+        "keys": [
+          "ctrl+J"
+        ],
+        "command": "canvas.pan",
+        "args": {
+          "dx": 0,
+          "dy": 1,
+          "stepSetting": "pan.stepCtrlShift"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "pan/canvas/ctrl+K"
+      },
+      "properties": {
+        "scope": "canvas",
+        "mode": "pan",
+        "keys": [
+          "ctrl+K"
+        ],
+        "command": "canvas.pan",
+        "args": {
+          "dx": 0,
+          "dy": -1,
+          "stepSetting": "pan.stepCtrlShift"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "pan/canvas/ctrl+L"
+      },
+      "properties": {
+        "scope": "canvas",
+        "mode": "pan",
+        "keys": [
+          "ctrl+L"
+        ],
+        "command": "canvas.pan",
+        "args": {
+          "dx": 1,
+          "dy": 0,
+          "stepSetting": "pan.stepCtrlShift"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "pan/canvas/ctrl+shift+h"
+      },
+      "properties": {
+        "scope": "canvas",
+        "mode": "pan",
+        "keys": [
+          "ctrl+shift+h"
+        ],
+        "command": "canvas.pan",
+        "args": {
+          "dx": -1,
+          "dy": 0,
+          "stepSetting": "pan.stepCtrlShift"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "pan/canvas/ctrl+shift+j"
+      },
+      "properties": {
+        "scope": "canvas",
+        "mode": "pan",
+        "keys": [
+          "ctrl+shift+j"
+        ],
+        "command": "canvas.pan",
+        "args": {
+          "dx": 0,
+          "dy": 1,
+          "stepSetting": "pan.stepCtrlShift"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "pan/canvas/ctrl+shift+k"
+      },
+      "properties": {
+        "scope": "canvas",
+        "mode": "pan",
+        "keys": [
+          "ctrl+shift+k"
+        ],
+        "command": "canvas.pan",
+        "args": {
+          "dx": 0,
+          "dy": -1,
+          "stepSetting": "pan.stepCtrlShift"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "pan/canvas/ctrl+shift+l"
+      },
+      "properties": {
+        "scope": "canvas",
+        "mode": "pan",
+        "keys": [
+          "ctrl+shift+l"
+        ],
+        "command": "canvas.pan",
+        "args": {
+          "dx": 1,
+          "dy": 0,
+          "stepSetting": "pan.stepCtrlShift"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "raw/app/tab.properties"
+      },
+      "properties": {
+        "scope": "app",
+        "mode": "raw",
+        "keys": [
+          "tab"
+        ],
+        "command": "focus.cycle",
+        "when": "facts.rawNormal && facts.showProperties"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "raw/app/shift+tab"
+      },
+      "properties": {
+        "scope": "app",
+        "mode": "raw",
+        "keys": [
+          "shift+tab"
+        ],
+        "command": "focus.cycle.prev",
+        "when": "facts.rawNormal && facts.showProperties"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "normal/properties/j"
+      },
+      "properties": {
+        "scope": "properties",
+        "mode": "normal",
+        "keys": [
+          "j"
+        ],
+        "command": "form.focus.next"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "normal/properties/k"
+      },
+      "properties": {
+        "scope": "properties",
+        "mode": "normal",
+        "keys": [
+          "k"
+        ],
+        "command": "form.focus.prev"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "normal/properties/enter"
+      },
+      "properties": {
+        "scope": "properties",
+        "mode": "normal",
+        "keys": [
+          "enter"
+        ],
+        "command": "properties.begin"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "normal/properties/esc"
+      },
+      "properties": {
+        "scope": "properties",
+        "mode": "normal",
+        "keys": [
+          "esc"
+        ],
+        "command": "focus.canvas"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "normal/properties/space.add"
+      },
+      "properties": {
+        "scope": "properties",
+        "mode": "normal",
+        "keys": [
+          "space"
+        ],
+        "command": "properties.begin",
+        "when": "facts.onAddRow"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "normal/properties/space"
+      },
+      "properties": {
+        "scope": "properties",
+        "mode": "normal",
+        "keys": [
+          "space"
+        ],
+        "command": "properties.toggle",
+        "when": "!facts.onAddRow"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "normal/properties/h"
+      },
+      "properties": {
+        "scope": "properties",
+        "mode": "normal",
+        "keys": [
+          "h"
+        ],
+        "command": "properties.cycle",
+        "args": {
+          "dir": -1
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "normal/properties/l"
+      },
+      "properties": {
+        "scope": "properties",
+        "mode": "normal",
+        "keys": [
+          "l"
+        ],
+        "command": "properties.cycle",
+        "args": {
+          "dir": 1
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "property-edit/properties/enter"
+      },
+      "properties": {
+        "scope": "properties",
+        "mode": "property-edit",
+        "keys": [
+          "enter"
+        ],
+        "command": "properties.apply"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "property-edit/properties/ctrl+s"
+      },
+      "properties": {
+        "scope": "properties",
+        "mode": "property-edit",
+        "keys": [
+          "ctrl+s"
+        ],
+        "command": "properties.apply"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "property-edit/properties/esc"
+      },
+      "properties": {
+        "scope": "properties",
+        "mode": "property-edit",
+        "keys": [
+          "esc"
+        ],
+        "command": "properties.cancel"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "property-edit/properties/tab"
+      },
+      "properties": {
+        "scope": "properties",
+        "mode": "property-edit",
+        "keys": [
+          "tab"
+        ],
+        "command": "form.focus.next",
+        "when": "facts.fieldKind == \"pair\""
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "property-edit/properties/shift+tab"
+      },
+      "properties": {
+        "scope": "properties",
+        "mode": "property-edit",
+        "keys": [
+          "shift+tab"
+        ],
+        "command": "form.focus.prev",
+        "when": "facts.fieldKind == \"pair\""
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "property-edit/properties/tab.pane"
+      },
+      "properties": {
+        "scope": "properties",
+        "mode": "property-edit",
+        "keys": [
+          "tab"
+        ],
+        "command": "properties.focus.next",
+        "when": "!(facts.fieldKind == \"pair\")"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "property-edit/properties/shift+tab.pane"
+      },
+      "properties": {
+        "scope": "properties",
+        "mode": "property-edit",
+        "keys": [
+          "shift+tab"
+        ],
+        "command": "properties.focus.prev",
+        "when": "!(facts.fieldKind == \"pair\")"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "property-edit/properties/ctrl+u"
+      },
+      "properties": {
+        "scope": "properties",
+        "mode": "property-edit",
+        "keys": [
+          "ctrl+u"
+        ],
+        "command": "properties.key",
+        "args": {
+          "widgetCommand": "input.kill.line.back"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "property-edit/properties/ctrl+w"
+      },
+      "properties": {
+        "scope": "properties",
+        "mode": "property-edit",
+        "keys": [
+          "ctrl+w"
+        ],
+        "command": "properties.key",
+        "args": {
+          "widgetCommand": "input.kill.word.back"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "property-edit/properties/ctrl+a"
+      },
+      "properties": {
+        "scope": "properties",
+        "mode": "property-edit",
+        "keys": [
+          "ctrl+a"
+        ],
+        "command": "properties.key",
+        "args": {
+          "widgetCommand": "input.line.start"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "property-edit/properties/home"
+      },
+      "properties": {
+        "scope": "properties",
+        "mode": "property-edit",
+        "keys": [
+          "home"
+        ],
+        "command": "properties.key",
+        "args": {
+          "widgetCommand": "input.line.start"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "property-edit/properties/ctrl+e"
+      },
+      "properties": {
+        "scope": "properties",
+        "mode": "property-edit",
+        "keys": [
+          "ctrl+e"
+        ],
+        "command": "properties.key",
+        "args": {
+          "widgetCommand": "input.line.end"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "property-edit/properties/end"
+      },
+      "properties": {
+        "scope": "properties",
+        "mode": "property-edit",
+        "keys": [
+          "end"
+        ],
+        "command": "properties.key",
+        "args": {
+          "widgetCommand": "input.line.end"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "property-edit/properties/left"
+      },
+      "properties": {
+        "scope": "properties",
+        "mode": "property-edit",
+        "keys": [
+          "left"
+        ],
+        "command": "properties.key",
+        "args": {
+          "widgetCommand": "input.char.left"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "property-edit/properties/right"
+      },
+      "properties": {
+        "scope": "properties",
+        "mode": "property-edit",
+        "keys": [
+          "right"
+        ],
+        "command": "properties.key",
+        "args": {
+          "widgetCommand": "input.char.right"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "property-edit/properties/backspace"
+      },
+      "properties": {
+        "scope": "properties",
+        "mode": "property-edit",
+        "keys": [
+          "backspace"
+        ],
+        "command": "properties.key",
+        "args": {
+          "widgetCommand": "form.backspace"
+        }
       }
     }
   ]

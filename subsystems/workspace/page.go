@@ -147,10 +147,11 @@ func (p overlayPage) withNoticeText(text string) overlayPage {
 
 // Page owns native widget interaction and the active catalog overlay draft.
 type Page struct {
-	outline  *outline
-	raw      *rawInput
-	overlays []overlayPage
-	status   values.Notice
+	outline    *outline
+	raw        *rawInput
+	overlays   []overlayPage
+	properties propertyPane
+	status     values.Notice
 }
 
 func newPage() Page {
@@ -216,10 +217,19 @@ func (p Page) withGeometry(g values.Geometry, reveal bool, pair LocationPair) {
 		p.outline.reveal(pair.Location(), pair.ActiveLevel())
 	}
 	p.current().measure(g)
+	if f := p.properties.form; f != nil {
+		if bounds, ok := g.Bounds(pane("properties")); ok {
+			f.resize(bounds.Size().Height)
+		}
+	}
 }
 
 func (p Page) widgets() []ui.ViewNode {
-	return append([]ui.ViewNode{p.raw.view(), p.outline.view()}, p.current().view()...)
+	widgets := []ui.ViewNode{p.raw.view(), p.outline.view()}
+	if f := p.properties.form; f != nil {
+		widgets = append(widgets, f.view("properties"))
+	}
+	return append(widgets, p.current().view()...)
 }
 
 func newOverlay(ref, target values.Ref, snapshot presentation.Snapshot) (overlayPage, error) {
@@ -231,7 +241,7 @@ func newOverlay(ref, target values.Ref, snapshot presentation.Snapshot) (overlay
 	layer := overlayPage{ref: ref, target: target, definition: declaration}
 	switch declaration.widgetKind() {
 	case "form":
-		form, err := newDraftForm(layer, snapshot)
+		form, err := newDraftForm(declaration, snapshot, target)
 		if err != nil {
 			return overlayPage{}, err
 		}
