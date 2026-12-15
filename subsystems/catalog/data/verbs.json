@@ -31,7 +31,7 @@
       },
       "properties": {
         "id": "help.toggle",
-        "description": "Toggle contextual help overlay",
+        "description": "Toggle the active keybindings overlay",
         "adapter": "help.toggle"
       }
     },

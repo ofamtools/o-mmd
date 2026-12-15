@@ -62,6 +62,10 @@ func TestReloadCatalogThroughTerminal(t *testing.T) {
 		if got := eng.session.Snapshot().Page().Overlay().ID(); got != "help" {
 			t.Fatalf("replacement key opened %q, want help", got)
 		}
+		shown := bindingsHelpNode(t, eng)
+		if !hasHelpBinding(shown, "~", "help.toggle") || hasHelpBinding(shown, "?", "help.toggle") {
+			t.Fatal("help did not reflect the reloaded keymap")
+		}
 		script.Keys("?")
 		if eng.session.hasOverlay() {
 			t.Fatal("modal Help binding did not close Help")
@@ -95,11 +99,13 @@ func TestHelpKeysInInteractiveModes(t *testing.T) {
 	for _, tt := range []struct {
 		mode string
 		keys []string
+		key  string
+		verb string
 	}{
-		{"normal", nil},
-		{"nudge", []string{"m"}},
-		{"pan", []string{"g", "p"}},
-		{"connect", []string{"c"}},
+		{"normal", nil, "v", "mode.raw"},
+		{"nudge", []string{"m"}, "0", "selection.nudge.reset"},
+		{"pan", []string{"g", "p"}, "0", "canvas.center"},
+		{"connect", []string{"c"}, "esc", "edge.connect.cancel"},
 	} {
 		t.Run(tt.mode, func(t *testing.T) {
 			eng, script := openScriptedSession(t)
@@ -110,6 +116,9 @@ func TestHelpKeysInInteractiveModes(t *testing.T) {
 			script.Keys("?")
 			if got := eng.session.Snapshot().Page().Overlay().ID(); got != "help" {
 				t.Fatalf("opened overlay = %q, want help", got)
+			}
+			if !hasHelpBinding(bindingsHelpNode(t, eng), tt.key, tt.verb) {
+				t.Fatalf("help for %s is missing %s on %q", tt.mode, tt.verb, tt.key)
 			}
 			script.Keys("?")
 			if got := eng.session.focusMode(); eng.session.hasOverlay() || got != tt.mode {

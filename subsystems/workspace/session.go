@@ -101,13 +101,17 @@ func (s *Session) initialNotice() {
 }
 
 func (s Session) Transition(event values.Event) (Session, error) {
+	return s.transition(event, newBindingContext(nil, s.focus.Active().ID(), core.KeyQuery{Mode: s.focus.Mode()}))
+}
+
+func (s Session) transition(event values.Event, keys bindingContext) (Session, error) {
 	if !s.initialized {
 		return s, fmt.Errorf("workspace session is not open")
 	}
 	before := s.pair.Location()
 	s.native = nil
 	s.reloadKeymap = nil
-	err := s.apply(event)
+	err := s.apply(event, keys)
 	if err != nil {
 		s.page = s.page.withError(err)
 	}

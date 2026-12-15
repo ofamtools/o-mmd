@@ -193,7 +193,8 @@ func TestGenericPropertyMutation(t *testing.T) {
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
-			if err := eng.session.openOverlay(newInvocation(values.NewEvent("modal.open", tc.ref, nil), map[string]any{"overlay": "props"})); err != nil {
+			open := newInvocation(values.NewEvent("modal.open", tc.ref, nil), map[string]any{"overlay": "props"}, bindingContext{})
+			if err := eng.session.openOverlay(open); err != nil {
 				t.Fatalf("open overlay for %s: %v", tc.name, err)
 			}
 			if !eng.session.hasOverlay() || eng.session.page.current().scope() != tc.ref {

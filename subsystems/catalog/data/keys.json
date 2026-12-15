@@ -13,7 +13,7 @@
           "?"
         ],
         "command": "help.toggle",
-        "hint": "help"
+        "hint": "bindings"
       }
     },
     {
@@ -27,7 +27,7 @@
           "?"
         ],
         "command": "help.toggle",
-        "hint": "help"
+        "hint": "bindings"
       }
     },
     {
@@ -41,7 +41,7 @@
           "?"
         ],
         "command": "help.toggle",
-        "hint": "help"
+        "hint": "bindings"
       }
     },
     {
@@ -145,7 +145,7 @@
           "?"
         ],
         "command": "help.toggle",
-        "hint": "help"
+        "hint": "bindings"
       }
     },
     {
@@ -3539,6 +3539,66 @@
         "args": {
           "widgetCommand": "form.backspace"
         }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "modal/bindings/h"
+      },
+      "properties": {
+        "scope": "bindings",
+        "mode": "modal",
+        "keys": [
+          "h"
+        ],
+        "command": "tree.fold.out",
+        "hint": "collapse or parent"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "modal/bindings/l"
+      },
+      "properties": {
+        "scope": "bindings",
+        "mode": "modal",
+        "keys": [
+          "l"
+        ],
+        "command": "tree.fold.in",
+        "hint": "expand or child"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "modal/bindings/tab"
+      },
+      "properties": {
+        "scope": "bindings",
+        "mode": "modal",
+        "keys": [
+          "tab"
+        ],
+        "command": "focus.cycle",
+        "hint": "next focus"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "modal/bindings/shift+tab"
+      },
+      "properties": {
+        "scope": "bindings",
+        "mode": "modal",
+        "keys": [
+          "shift+tab"
+        ],
+        "command": "focus.cycle.prev",
+        "hint": "previous focus"
       }
     }
   ]

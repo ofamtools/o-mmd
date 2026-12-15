@@ -90,7 +90,7 @@ func (e *engine) prepare(session Session) (*terminal.Transport, error) {
 		return nil, err
 	}
 	e.session, e.keymap = started, core.NewEngine(keymap)
-	e.bind()
+	e.bind(keymap)
 	state := core.NewState(core.Frame{ID: "editor", FocusID: "canvas", Mode: "normal"})
 	e.pageFocus = state.ActiveFrame().FocusID
 	e.transport = terminal.New(e.keymap, state, e.view, e.session.activeTheme(), e.settle)
@@ -111,11 +111,14 @@ func compile(session Session) (*core.Keymap, error) {
 	return keymap, nil
 }
 
-func (e *engine) bind() {
+func (e *engine) bind(keymap *core.Keymap) {
+	handle := func(state core.State, command core.Command) core.StepResult {
+		return e.transition(state, fromCommand(command), keymap)
+	}
 	for _, command := range e.session.configuration().Commands() {
 		steps, _ := verbSteps(e.session.configuration(), command.ID)
 		if len(steps) > 0 || !nativeBuiltin(command.ID) {
-			e.keymap.Handle(command.ID, e.handle)
+			e.keymap.Handle(command.ID, handle)
 		}
 	}
 }
@@ -129,18 +132,19 @@ func nativeBuiltin(command string) bool {
 	return false
 }
 
-func (e *engine) handle(state core.State, command core.Command) core.StepResult {
-	event := fromCommand(command)
-	return e.transition(state, event)
-}
-
-func (e *engine) transition(state core.State, event values.Event) core.StepResult {
-	next, err := e.session.Transition(event)
+func (e *engine) transition(state core.State, event values.Event, activeKeymap *core.Keymap) core.StepResult {
+	frame := state.ActiveFrame()
+	query := core.KeyQuery{Mode: e.keymap.Mode(state), Input: state.Input}
+	if len(state.Modals) > 0 {
+		query.Modal = frame.ID
+	}
+	keys := newBindingContext(activeKeymap, frame.FocusID, query)
+	next, err := e.session.transition(event, keys)
 	keymap := next.takeReloadKeymap()
 	e.session = next
 	if keymap != nil {
 		e.keymap = core.NewEngine(keymap)
-		e.bind()
+		e.bind(keymap)
 		terminal.ReplaceEngine(e.transport, e.keymap, e.theme(), e.trail())
 	}
 	result := core.Next(state)
