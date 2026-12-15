@@ -560,6 +560,7 @@ var frameworkDescriptors = map[typeID]string{
 	{ochazuke + "/core", "Layer"}:               "detached binding layer scope metadata",
 	{ochazuke + "/core", "Mode"}:                "loaded keymap mode data at the framework boundary",
 	{ochazuke + "/core", "Command"}:             "native action descriptor carrying name and arguments",
+	{ochazuke + "/core", "Pair"}:                "key/value pair value emitted by ParamPair form controls",
 	{ochazuke + "/core", "Frame"}:               "detached focus/mode frame in the native state stack",
 	{ochazuke + "/core", "State"}:               "detached native keymap state value",
 	{ochazuke + "/core", "StepResult"}:          "detached state and effect list returned by keymap steps",

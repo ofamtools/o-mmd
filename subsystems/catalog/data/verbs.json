@@ -1056,6 +1056,52 @@
     {
       "ref": {
         "kind": "verb",
+        "id": "form.focus.next"
+      },
+      "properties": {
+        "description": "Move focus to the next control in tab-index order",
+        "id": "form.focus.next",
+        "adapter": "form.focus.next"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "form.focus.next"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "form.focus.next"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "form.focus.prev"
+      },
+      "properties": {
+        "description": "Move focus to the previous control in tab-index order",
+        "id": "form.focus.prev",
+        "adapter": "form.focus.prev"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "form.focus.prev"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "form.focus.prev"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
         "id": "tree.fold.toggle"
       },
       "properties": {

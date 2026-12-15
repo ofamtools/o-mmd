@@ -896,6 +896,38 @@
     {
       "ref": {
         "kind": "verb",
+        "id": "form.focus.next"
+      },
+      "properties": {
+        "steps": [
+          {
+            "action": "widget.handle",
+            "args": {
+              "command": "form.focus.next"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "form.focus.prev"
+      },
+      "properties": {
+        "steps": [
+          {
+            "action": "widget.handle",
+            "args": {
+              "command": "form.focus.prev"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
         "id": "tree.fold.toggle"
       },
       "properties": {

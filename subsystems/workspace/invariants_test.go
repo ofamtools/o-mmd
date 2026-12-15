@@ -287,3 +287,46 @@ func TestAllOverlaysAndInlineLabelEdit(t *testing.T) {
 		}
 	}
 }
+
+func TestPropertyInspectorDynamicAddPropertyRows(t *testing.T) {
+	eng, script := openScriptedSession(t)
+	target, ok := eng.session.Snapshot().Selection().Entity()
+	if !ok {
+		t.Fatal("expected initial selection")
+	}
+
+	// Open Property Inspector (`E`), tab backwards past Apply onto [+ Add property].
+	script.Keys("E")
+	if !eng.session.hasOverlay() || eng.session.Snapshot().Page().Overlay().ID() != "props" {
+		t.Fatalf("expected props overlay, got %v", eng.session.Snapshot().Page().Overlay())
+	}
+	// Tab backwards twice: 0 -> Apply -> [+ Add property].
+	script.Keys("shift+tab", "shift+tab")
+	if !eng.session.page.current().form.model.OnAddRow() {
+		t.Fatalf("expected focus on [+ Add property] button, stops=%+v idx=%d",
+			eng.session.page.current().form.model.FocusStops(),
+			eng.session.page.current().form.model.FocusIndex())
+	}
+
+	// Press Space on [+ Add property] -> inserts 1st 2-input row (Key, Value) before Apply.
+	script.Keys("space", "owner", "tab", "platform")
+	// Tab lands on [+ Add property]; press Enter -> inserts 2nd 2-input row before Apply.
+	script.Keys("tab", "enter", "tier", "tab", "core")
+	// Tab to [+ Add property], Tab to Apply, Enter to save BOTH custom properties at once.
+	script.Keys("tab", "tab", "enter")
+
+	if eng.session.hasOverlay() || eng.session.focusMode() != "normal" {
+		t.Fatalf("expected props overlay submitted and closed, mode=%s overlay=%v notice=%q",
+			eng.session.focusMode(), eng.session.hasOverlay(), eng.session.page.current().noticeText())
+	}
+	entity, ok := diagrams.Inspect(eng.session.Snapshot().Graph(), target)
+	if !ok {
+		t.Fatal("target entity missing after property edits")
+	}
+	if prop, ok := entity.Property("owner"); !ok || prop.Value() != "platform" {
+		t.Fatalf("owner property = %+v (ok=%v), want platform", prop, ok)
+	}
+	if prop, ok := entity.Property("tier"); !ok || prop.Value() != "core" {
+		t.Fatalf("tier property = %+v (ok=%v), want core", prop, ok)
+	}
+}

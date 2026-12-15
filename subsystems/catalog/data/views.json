@@ -441,12 +441,14 @@
         "params": [
           {
             "name": "newProp",
-            "type": "string",
-            "description": "Add custom property (key=value)"
+            "type": "pair",
+            "repeatable": true,
+            "addLabel": "property",
+            "description": "Custom properties"
           }
         ],
         "initial": {
-          "newProp": ""
+          "newProp": []
         },
         "allProperties": true
       }

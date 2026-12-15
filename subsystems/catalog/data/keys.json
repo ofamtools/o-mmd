@@ -1203,6 +1203,34 @@
     {
       "ref": {
         "kind": "binding",
+        "id": "modal/app/tab.form"
+      },
+      "properties": {
+        "mode": "modal",
+        "keys": [
+          "tab"
+        ],
+        "when": "facts.overlayWidget == \"form\"",
+        "command": "form.focus.next"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "modal/app/shift+tab.form"
+      },
+      "properties": {
+        "mode": "modal",
+        "keys": [
+          "shift+tab"
+        ],
+        "when": "facts.overlayWidget == \"form\"",
+        "command": "form.focus.prev"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
         "id": "modal/app/tab"
       },
       "properties": {
@@ -1210,6 +1238,7 @@
         "keys": [
           "tab"
         ],
+        "when": "facts.overlayWidget != \"form\"",
         "command": "motion.down"
       }
     },
@@ -1223,6 +1252,7 @@
         "keys": [
           "shift+tab"
         ],
+        "when": "facts.overlayWidget != \"form\"",
         "command": "motion.up"
       }
     },

@@ -74,7 +74,13 @@ func buildDraft(config overlayDefinition, fields []core.ParamSpec, initial map[s
 			}
 			extra += "."
 		}
-		fields = append(fields, core.ParamSpec{Name: extra, Type: core.ParamString, Description: "Add custom property (key=value)"})
+		fields = append(fields, core.ParamSpec{
+			Name:        extra,
+			Type:        core.ParamPair,
+			Repeatable:  true,
+			AddLabel:    "property",
+			Description: "Custom properties",
+		})
 	}
 	model := form.New("", fields, initial)
 	model.SubmitLabel, model.SubmitRow = config.submitText(), config.hasSubmitRow()
@@ -122,6 +128,14 @@ func (f *draftForm) change(target values.Ref) (values.Change, error) {
 		if reflect.DeepEqual(f.initial[field.Name], after) {
 			continue
 		}
+		if field.Name == f.extra {
+			pairs, err := extraPropertyEdits(after)
+			if err != nil {
+				return values.Change{}, err
+			}
+			changes = append(changes, pairs...)
+			continue
+		}
 		edit, err := f.edit(field, after, target.Path())
 		if err != nil {
 			return values.Change{}, err
@@ -131,14 +145,27 @@ func (f *draftForm) change(target values.Ref) (values.Change, error) {
 	return values.NewChange("edit", target, changes), nil
 }
 
-func (f *draftForm) edit(field core.ParamSpec, value any, path values.Path) (values.Property, error) {
-	if field.Name == f.extra {
-		key, val, ok := strings.Cut(text(value), "=")
-		if !ok || strings.TrimSpace(key) == "" {
-			return values.Property{}, fmt.Errorf("%s must be key=value", field.Name)
-		}
-		return values.NewProperty(strings.TrimSpace(key), strings.TrimSpace(val), "text"), nil
+func extraPropertyEdits(value any) ([]values.Property, error) {
+	pairs, ok := value.([]core.Pair)
+	if !ok {
+		return nil, nil
 	}
+	out := make([]values.Property, 0, len(pairs))
+	for _, pair := range pairs {
+		key := strings.TrimSpace(pair.Key)
+		val := strings.TrimSpace(pair.Value)
+		if key == "" && val == "" {
+			continue
+		}
+		if key == "" {
+			return nil, fmt.Errorf("custom property name is required")
+		}
+		out = append(out, values.NewProperty(key, val, "text"))
+	}
+	return out, nil
+}
+
+func (f *draftForm) edit(field core.ParamSpec, value any, path values.Path) (values.Property, error) {
 	original := f.props[field.Name]
 	return values.NewProperty(field.Name, scopedValue(value, original.Value(), path), original.Editor()), nil
 }
