@@ -5,6 +5,28 @@
     {
       "ref": {
         "kind": "verb",
+        "id": "catalog.reload"
+      },
+      "properties": {
+        "id": "catalog.reload",
+        "description": "Reload configuration files",
+        "steps": [
+          {
+            "action": "catalog.reload"
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "catalog.reload"
+      },
+      "properties": {}
+    },
+    {
+      "ref": {
+        "kind": "verb",
         "id": "help.toggle"
       },
       "properties": {

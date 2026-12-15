@@ -27,6 +27,7 @@ type engine struct {
 	transport *terminal.Transport
 	session   Session
 	keymap    *core.Engine
+	pageFocus string
 }
 
 func newEngine(origin values.Location) *engine { return &engine{origin: origin} }
@@ -88,9 +89,10 @@ func (e *engine) prepare(session Session) (*terminal.Transport, error) {
 	if err != nil {
 		return nil, err
 	}
-	e.session, e.keymap = started, keymap
+	e.session, e.keymap = started, core.NewEngine(keymap)
 	e.bind()
 	state := core.NewState(core.Frame{ID: "editor", FocusID: "canvas", Mode: "normal"})
+	e.pageFocus = state.ActiveFrame().FocusID
 	e.transport = terminal.New(e.keymap, state, e.view, e.session.activeTheme(), e.settle)
 	e.transport.Configure(e.facts, e.pass, e.theme, e.trail)
 	e.transport.ConfigureModifierTaps(func() time.Duration {
@@ -99,14 +101,14 @@ func (e *engine) prepare(session Session) (*terminal.Transport, error) {
 	return e.transport, nil
 }
 
-func compile(session Session) (*core.Engine, error) {
+func compile(session Session) (*core.Keymap, error) {
 	defs := session.configuration()
 	bindings := slices.Concat(defs.Bindings(), defs.DefaultAliases())
 	keymap, err := core.NewKeymap(defs.Modes(), bindings, defs.Commands()...)
 	if err != nil {
 		return nil, fmt.Errorf("compile keymap: %w", err)
 	}
-	return core.NewEngine(keymap), nil
+	return keymap, nil
 }
 
 func (e *engine) bind() {
@@ -134,7 +136,13 @@ func (e *engine) handle(state core.State, command core.Command) core.StepResult 
 
 func (e *engine) transition(state core.State, event values.Event) core.StepResult {
 	next, err := e.session.Transition(event)
+	keymap := next.takeReloadKeymap()
 	e.session = next
+	if keymap != nil {
+		e.keymap = core.NewEngine(keymap)
+		e.bind()
+		terminal.ReplaceEngine(e.transport, e.keymap, e.theme(), e.trail())
+	}
 	result := core.Next(state)
 	for _, command := range next.pendingNative() {
 		step := e.step(result.State, command)
@@ -158,7 +166,11 @@ func (e *engine) settle(state core.State) (core.State, bool) {
 	mode, _ := definitions.Lookup(rootRef("mode", frame.Mode))
 	followsFocus, _ := property(mode.Properties(), "followsFocus")
 	resetOnBlur, _ := property(mode.Properties(), "resetOnBlur")
-	paneChanged := frame.FocusID != e.session.focusedPane().ID()
+	paneChanged := frame.FocusID != e.pageFocus
+	// Overlay focus belongs to its own frame and does not blur the page pane.
+	if len(state.Modals) == 0 {
+		e.pageFocus = frame.FocusID
+	}
 	if len(state.Modals) == 0 && (followsFocus == true || resetOnBlur == true && paneChanged) {
 		ref := rootRef("page", frame.FocusID)
 		focusMode := definitionText(definitions, ref, "focusMode")

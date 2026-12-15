@@ -11,6 +11,7 @@ import (
 	"strings"
 
 	"ofam.dev/o-mmd/subsystems/values"
+	"ofam.dev/ochazuke/config"
 )
 
 // These descriptors are the single JSON/JSONC representation for all sources.
@@ -164,12 +165,12 @@ type layers struct {
 	edits   []values.Definition
 }
 
-func decodeLayers(sources, edits [][]byte) (layers, error) {
+func decodeLayers(sources, edits []values.Source) (layers, error) {
 	parsedSources := make([]layerData, 0, len(sources))
-	for index, content := range sources {
-		layer, err := parseLayer(content)
+	for _, source := range sources {
+		layer, err := parseSource(source)
 		if err != nil {
-			return layers{}, fmt.Errorf("catalog source %d: %w", index+1, err)
+			return layers{}, err
 		}
 		parsedSources = append(parsedSources, layer)
 	}
@@ -177,13 +178,21 @@ func decodeLayers(sources, edits [][]byte) (layers, error) {
 	return layers{sources: parsedSources, edits: entries}, err
 }
 
-func decodeEdits(documents [][]byte) ([]values.Definition, error) {
+func parseSource(source values.Source) (layerData, error) {
+	layer, err := parseLayer(config.StripJSONC(source.Bytes()))
+	if err != nil {
+		return layerData{}, fmt.Errorf("%s: %w", source.Location().Key(), err)
+	}
+	return layer, nil
+}
+
+func decodeEdits(documents []values.Source) ([]values.Definition, error) {
 	var edits []values.Definition
 	seen := make(map[values.Ref]bool)
-	for _, content := range documents {
-		layer, err := parseLayer(content)
+	for _, source := range documents {
+		layer, err := parseSource(source)
 		if err != nil {
-			return nil, fmt.Errorf("catalog edit: %w", err)
+			return nil, err
 		}
 		for _, row := range layer.Entries {
 			entry, err := row.definition()

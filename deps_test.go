@@ -425,7 +425,7 @@ func effectAllowed(file, importPath, name string) bool {
 		return name == "Now" // Timestamp native key events within the terminal adapter.
 	}
 	return file == hostPath+"/main.go" && importPath == "os" &&
-		slices.Contains([]string{"Args", "Exit", "Stderr", "Stdin", "Stdout"}, name)
+		slices.Contains([]string{"Args", "Exit", "Getenv", "Stderr", "Stdin", "Stdout", "UserHomeDir"}, name)
 }
 
 // The native catalog compiles already loaded data into upstream descriptors.

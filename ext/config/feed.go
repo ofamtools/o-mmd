@@ -26,27 +26,27 @@ func New(root values.Location, builtin fs.FS) Feed {
 }
 
 // Read returns embedded and directory source documents in stable file order.
-func (f Feed) Read() ([][]byte, error) {
-	content, err := readDirectory(f.builtin, "data")
+func (f Feed) Read() ([]values.Source, error) {
+	content, err := readDirectory(f.builtin, "data", "embedded")
 	if err != nil {
 		return nil, err
 	}
 	if f.root.Key() == "" {
 		return content, nil
 	}
-	user, err := readDirectory(os.DirFS(f.root.Key()), ".")
+	user, err := readDirectory(os.DirFS(f.root.Key()), ".", f.root.Key())
 	return append(content, user...), err
 }
 
 // ReadEdits returns the edit overlay, which takes precedence over source layers.
-func (f Feed) ReadEdits() ([][]byte, error) {
+func (f Feed) ReadEdits() ([]values.Source, error) {
 	if f.root.Key() == "" {
 		return nil, nil
 	}
-	return readDirectory(os.DirFS(f.root.Key()), editsDirectory)
+	return readDirectory(os.DirFS(f.root.Key()), editsDirectory, f.root.Key())
 }
 
-func readDirectory(source fs.FS, directory string) ([][]byte, error) {
+func readDirectory(source fs.FS, directory, base string) ([]values.Source, error) {
 	entries, err := fs.ReadDir(source, directory)
 	if errors.Is(err, fs.ErrNotExist) {
 		return nil, nil
@@ -54,17 +54,20 @@ func readDirectory(source fs.FS, directory string) ([][]byte, error) {
 	if err != nil {
 		return nil, err
 	}
-	var documents [][]byte
+	var documents []values.Source
 	for _, entry := range entries {
 		ext := filepath.Ext(entry.Name())
 		if entry.IsDir() || (ext != ".json" && ext != ".jsonc") {
 			continue
 		}
-		data, err := fs.ReadFile(source, filepath.ToSlash(filepath.Join(directory, entry.Name())))
+		relative := filepath.Join(directory, entry.Name())
+		path := filepath.Join(base, relative)
+		data, err := fs.ReadFile(source, filepath.ToSlash(relative))
 		if err != nil {
-			return nil, err
+			return nil, fmt.Errorf("read %s: %w", path, err)
 		}
-		documents = append(documents, data)
+		location := values.NewLocation("file", path, "")
+		documents = append(documents, values.NewSource(location, values.Format{}, data))
 	}
 	return documents, nil
 }

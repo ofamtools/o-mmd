@@ -802,7 +802,7 @@ func adapterField(file string, id typeID, field string) bool {
 		// The native Shell exposes these callbacks and frame values through
 		// fields. The terminal adapter alone connects that driver protocol.
 		if id == (typeID{ochazuke + "/tea", "Shell"}) {
-			return slices.Contains([]string{"AppFacts", "OnPassThrough", "OnCustom", "Theme", "State", "LastEffects", "Renderer"}, field)
+			return slices.Contains([]string{"AppFacts", "Engine", "OnPassThrough", "OnCustom", "Theme", "State", "LastEffects", "Renderer"}, field)
 		}
 		if id == (typeID{ochazuke + "/ui", "Renderer"}) {
 			return field == "Trail"
