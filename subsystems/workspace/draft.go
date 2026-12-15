@@ -46,13 +46,20 @@ func parameterForm(config overlayDefinition, snapshot presentation.Snapshot, tar
 	if err != nil {
 		return nil, err
 	}
+	if initial == nil {
+		initial = make(map[string]any, len(fields))
+	}
 	rows := presentation.PropertiesFor(snapshot, target).Rows()
+	props := make(map[string]values.Property, len(rows))
+	for _, prop := range rows {
+		props[prop.Key()] = prop
+	}
 	for _, field := range fields {
 		if value, exists := property(rows, field.Name); exists {
 			initial[field.Name] = value
 		}
 	}
-	return buildDraft(config, fields, initial, nil, make(map[string]values.Property)), nil
+	return buildDraft(config, fields, initial, nil, props), nil
 }
 
 func buildDraft(config overlayDefinition, fields []core.ParamSpec, initial map[string]any, labels map[string][]string, props map[string]values.Property) *draftForm {

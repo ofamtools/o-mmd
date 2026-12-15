@@ -1236,7 +1236,7 @@
         "keys": [
           "space"
         ],
-        "when": "!facts.editing",
+        "when": "!facts.editing && facts.overlayWidget == \"form\"",
         "command": "form.toggle",
         "hint": "toggle"
       }
@@ -1251,7 +1251,7 @@
         "keys": [
           "h"
         ],
-        "when": "!facts.editing",
+        "when": "!facts.editing && facts.overlayWidget == \"form\"",
         "command": "form.cycle",
         "args": {
           "dir": -1
@@ -1268,7 +1268,7 @@
         "keys": [
           "l"
         ],
-        "when": "!facts.editing",
+        "when": "!facts.editing && facts.overlayWidget == \"form\"",
         "command": "form.cycle",
         "args": {
           "dir": 1

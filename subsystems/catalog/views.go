@@ -143,10 +143,13 @@ func (d Definitions) Form(ref values.Ref) ([]core.ParamSpec, map[string]any, err
 			return nil, nil, err
 		}
 	}
-	var initial map[string]any
+	initial := make(map[string]any)
 	if raw, ok := findProperty(entry, "initial"); ok {
 		if err := decodeValue(entry.Ref(), raw.Value(), &initial); err != nil {
 			return nil, nil, err
+		}
+		if initial == nil {
+			initial = make(map[string]any)
 		}
 	}
 	return params, initial, nil

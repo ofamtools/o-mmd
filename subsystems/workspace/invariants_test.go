@@ -223,3 +223,67 @@ func TestGenericPropertyMutation(t *testing.T) {
 		t.Fatal(err)
 	}
 }
+
+func TestAllOverlaysAndInlineLabelEdit(t *testing.T) {
+	eng, script := openScriptedSession(t)
+	target, ok := eng.session.Snapshot().Selection().Entity()
+	if !ok {
+		t.Fatal("expected initial selection")
+	}
+
+	// Quick inline label edit (`i`) must open without panic, allow typing
+	// letters including modal nav keys (h/j/k/l/i/q/space), and save on Enter.
+	script.Keys("i")
+	if eng.session.focusMode() != "modal" || eng.session.Snapshot().Page().Overlay().ID() != "label" {
+		t.Fatalf("i did not open label overlay: mode=%s overlay=%s", eng.session.focusMode(), eng.session.Snapshot().Page().Overlay().ID())
+	}
+	script.Keys("ctrl+u", "Quick", "space", "Hijqkl", "enter")
+	if eng.session.hasOverlay() || eng.session.focusMode() != "normal" {
+		t.Fatalf("enter did not submit and close label overlay: mode=%s overlay=%v", eng.session.focusMode(), eng.session.hasOverlay())
+	}
+	entity, ok := diagrams.Inspect(eng.session.Snapshot().Graph(), target)
+	if !ok || entity.Label() != "Quick Hijqkl" {
+		t.Fatalf("label after i edit = %q (ok=%v), want %q", entity.Label(), ok, "Quick Hijqkl")
+	}
+
+	// Cancel inline label edit with Esc leaves label unchanged.
+	script.Keys("i", "ctrl+u", "Discarded", "esc")
+	if eng.session.hasOverlay() || eng.session.focusMode() != "normal" {
+		t.Fatalf("esc did not close label overlay: mode=%s overlay=%v", eng.session.focusMode(), eng.session.hasOverlay())
+	}
+	entity, _ = diagrams.Inspect(eng.session.Snapshot().Graph(), target)
+	if entity.Label() != "Quick Hijqkl" {
+		t.Fatalf("label mutated after esc cancel: got %q, want %q", entity.Label(), "Quick Hijqkl")
+	}
+
+	// Command Palette (`:`) lets the user type filter text immediately, including `h`/`l`.
+	script.Keys(":", "h", "e", "l", "p")
+	if eng.session.focusMode() != "modal" || eng.session.Snapshot().Page().Overlay().ID() != "palette" {
+		t.Fatalf(": did not stay in palette overlay while filtering: mode=%s overlay=%s", eng.session.focusMode(), eng.session.Snapshot().Page().Overlay().ID())
+	}
+	if got := eng.session.page.current().picker.model.Query; got != "help" {
+		t.Fatalf("palette query = %q, want %q", got, "help")
+	}
+	script.Keys("esc", "esc")
+	if eng.session.hasOverlay() || eng.session.focusMode() != "normal" {
+		t.Fatalf("esc did not clear and close palette overlay: mode=%s overlay=%v", eng.session.focusMode(), eng.session.hasOverlay())
+	}
+
+	// Export overlay (`X`) and Help (`?`) open and close cleanly.
+	for _, tc := range []struct {
+		key     string
+		overlay string
+	}{
+		{"X", "export"},
+		{"?", "help"},
+	} {
+		script.Keys(tc.key)
+		if eng.session.focusMode() != "modal" || eng.session.Snapshot().Page().Overlay().ID() != tc.overlay {
+			t.Fatalf("%q did not open %s overlay: mode=%s overlay=%s", tc.key, tc.overlay, eng.session.focusMode(), eng.session.Snapshot().Page().Overlay().ID())
+		}
+		script.Keys("esc")
+		if eng.session.hasOverlay() || eng.session.focusMode() != "normal" {
+			t.Fatalf("esc did not close %s overlay: mode=%s overlay=%v", tc.overlay, eng.session.focusMode(), eng.session.hasOverlay())
+		}
+	}
+}
