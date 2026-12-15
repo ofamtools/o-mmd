@@ -337,6 +337,157 @@
     {
       "ref": {
         "kind": "property",
+        "id": "lineStyle",
+        "path": [
+          {
+            "kind": "edge",
+            "id": "edge"
+          }
+        ]
+      },
+      "properties": {
+        "label": "Line Style",
+        "editor": "enum",
+        "type": "string",
+        "default": "solid",
+        "choices": [
+          "solid",
+          "dotted",
+          "thick"
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "property",
+        "id": "arrows",
+        "path": [
+          {
+            "kind": "edge",
+            "id": "edge"
+          }
+        ]
+      },
+      "properties": {
+        "label": "Arrows",
+        "editor": "enum",
+        "type": "string",
+        "default": "end",
+        "choices": [
+          "end",
+          "both",
+          "start",
+          "none"
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "property",
+        "id": "fromSide",
+        "path": [
+          {
+            "kind": "edge",
+            "id": "edge"
+          }
+        ]
+      },
+      "properties": {
+        "label": "From Side",
+        "editor": "enum",
+        "type": "string",
+        "default": "auto",
+        "choices": [
+          "auto",
+          "top",
+          "right",
+          "bottom",
+          "left"
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "property",
+        "id": "toSide",
+        "path": [
+          {
+            "kind": "edge",
+            "id": "edge"
+          }
+        ]
+      },
+      "properties": {
+        "label": "To Side",
+        "editor": "enum",
+        "type": "string",
+        "default": "auto",
+        "choices": [
+          "auto",
+          "top",
+          "right",
+          "bottom",
+          "left"
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "property",
+        "id": "fromOffset",
+        "path": [
+          {
+            "kind": "edge",
+            "id": "edge"
+          }
+        ]
+      },
+      "properties": {
+        "label": "From Offset",
+        "editor": "int",
+        "type": "int",
+        "default": 0
+      }
+    },
+    {
+      "ref": {
+        "kind": "property",
+        "id": "toOffset",
+        "path": [
+          {
+            "kind": "edge",
+            "id": "edge"
+          }
+        ]
+      },
+      "properties": {
+        "label": "To Offset",
+        "editor": "int",
+        "type": "int",
+        "default": 0
+      }
+    },
+    {
+      "ref": {
+        "kind": "property",
+        "id": "bendOffset",
+        "path": [
+          {
+            "kind": "edge",
+            "id": "edge"
+          }
+        ]
+      },
+      "properties": {
+        "label": "Bend Offset",
+        "editor": "int",
+        "type": "int",
+        "default": 0
+      }
+    },
+    {
+      "ref": {
+        "kind": "property",
         "id": "id",
         "path": [
           {

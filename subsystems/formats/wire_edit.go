@@ -1,8 +1,8 @@
 package formats
 
 import (
-	"fmt"
 	"maps"
+	"slices"
 
 	"ofam.dev/o-mmd/subsystems/values"
 )
@@ -44,7 +44,13 @@ func (w *levelWire) upsertNode(parsed parsedNode) (exists bool) {
 func (w *levelWire) addEdge(edge edgeWire) { w.edges = append(w.edges, edge) }
 
 func (w *levelWire) addParsedEdge(edge edgeWire) {
-	w.addEdge(edge.withID(fmt.Sprintf("e%d", len(w.edges)+1)))
+	for i := len(w.edges); ; i++ {
+		id := parsedEdgeID(i)
+		if !slices.ContainsFunc(w.edges, func(existing edgeWire) bool { return existing.idValue() == id }) {
+			w.addEdge(edge.withID(id))
+			return
+		}
+	}
 }
 
 func (e edgeWire) withID(id string) edgeWire { e.id = id; return e }

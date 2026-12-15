@@ -42,12 +42,12 @@ func (w Window) metrics(fallback values.TextMetrics) values.TextMetrics {
 
 func (w Window) visible(scene values.Rect) values.Rect {
 	o, s := w.bounds.Origin(), w.bounds.Size()
-	extent := scene.Size()
+	extent, origin := scene.Size(), scene.Origin()
 	if s.Width <= 0 {
-		s.Width = max(0, extent.Width-o.X)
+		s.Width = max(0, origin.X+extent.Width-o.X)
 	}
 	if s.Height <= 0 {
-		s.Height = max(0, extent.Height-o.Y)
+		s.Height = max(0, origin.Y+extent.Height-o.Y)
 	}
 	return values.NewRect(o, s)
 }

@@ -21,7 +21,7 @@ func parseNodeOrEdgeStatement(stmt string, shapes []shapeSyntax, edges []edgeSyn
 		if pos >= len(stmt) {
 			break
 		}
-		kind, label, nextPos, ok, eerr := parseEdgeOp(stmt, pos, edges)
+		spec, label, nextPos, ok, eerr := parseEdgeOp(stmt, pos, edges)
 		if eerr != nil {
 			return allNodes, allEdges, eerr
 		}
@@ -35,7 +35,7 @@ func parseNodeOrEdgeStatement(stmt string, shapes []shapeSyntax, edges []edgeSyn
 		allNodes = append(allNodes, rhs...)
 		for _, src := range lhs {
 			for _, dst := range rhs {
-				allEdges = append(allEdges, newEdgeWire("", src.identity(), dst.identity(), label, kind, nil, nil))
+				allEdges = append(allEdges, spec.wire(src.identity(), dst.identity(), label))
 			}
 		}
 		lhs = rhs
@@ -100,10 +100,10 @@ func scanShape(s string, pos int, shapes []shapeSyntax) (id, label string, end i
 	return "", "", pos, nil
 }
 
-func parseEdgeOp(s string, pos int, edges []edgeSyntax) (kind, label string, nextPos int, ok bool, err error) {
+func parseEdgeOp(s string, pos int, edges []edgeSyntax) (spec edgeSyntax, label string, nextPos int, ok bool, err error) {
 	pos = skipSpaces(s, pos)
 	if pos >= len(s) {
-		return "", "", pos, false, nil
+		return edgeSyntax{}, "", pos, false, nil
 	}
 
 	for _, spec := range edges {
@@ -114,22 +114,22 @@ func parseEdgeOp(s string, pos int, edges []edgeSyntax) (kind, label string, nex
 	return scanInlineEdge(s, pos, edges)
 }
 
-func scanEdgeToken(s string, pos int, spec edgeSyntax) (string, string, int, bool, error) {
+func scanEdgeToken(s string, pos int, spec edgeSyntax) (edgeSyntax, string, int, bool, error) {
 	after := pos + len(spec.operator())
 	labelStart := skipSpaces(s, after)
 	prefix, close := spec.pipe()
 	open := strings.TrimPrefix(prefix, spec.operator())
 	if !strings.HasPrefix(s[labelStart:], open) {
-		return spec.key(), "", after, true, nil
+		return spec, "", after, true, nil
 	}
 	label, end, err := scanDelimitedContent(s, labelStart, open, close)
 	if err != nil {
-		return "", "", pos, false, fmt.Errorf("edge label: %w", err)
+		return edgeSyntax{}, "", pos, false, fmt.Errorf("edge label: %w", err)
 	}
-	return spec.key(), label, end, true, nil
+	return spec, label, end, true, nil
 }
 
-func scanInlineEdge(s string, pos int, edges []edgeSyntax) (string, string, int, bool, error) {
+func scanInlineEdge(s string, pos int, edges []edgeSyntax) (edgeSyntax, string, int, bool, error) {
 	best := -1
 	var matched edgeSyntax
 	var matchedLeft, matchedRight string
@@ -144,13 +144,13 @@ func scanInlineEdge(s string, pos int, edges []edgeSyntax) (string, string, int,
 		}
 	}
 	if best < 0 {
-		return "", "", pos, false, nil
+		return edgeSyntax{}, "", pos, false, nil
 	}
 	label, err := unquoteIfWrapped(strings.TrimSpace(s[pos+len(matchedLeft) : best]))
 	if err != nil {
-		return "", "", pos, false, fmt.Errorf("inline edge label: %w", err)
+		return edgeSyntax{}, "", pos, false, fmt.Errorf("inline edge label: %w", err)
 	}
-	return matched.key(), label, best + len(matchedRight), true, nil
+	return matched, label, best + len(matchedRight), true, nil
 }
 
 func scanNodeID(s string, pos int) (string, int) {

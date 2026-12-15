@@ -94,6 +94,7 @@ func (i Item) Style() string { return i.style }
 type Link struct {
 	endpoints [2]Ref
 	style     string
+	routing   LinkRouting
 }
 
 func NewLink(from, to Ref, style string) Link {
@@ -102,6 +103,31 @@ func NewLink(from, to Ref, style string) Link {
 
 func (l Link) Endpoints() (Ref, Ref) { return l.endpoints[0], l.endpoints[1] }
 func (l Link) Style() string         { return l.style }
+
+// LinkRouting describes optional attachment, path, and arrow choices.
+type LinkRouting struct {
+	fromSide, toSide                 string
+	fromOffset, toOffset, bendOffset int
+	arrows                           string
+}
+
+func NewLinkRouting(fromSide, toSide string, fromOffset, toOffset, bendOffset int, arrows string) LinkRouting {
+	return LinkRouting{fromSide: fromSide, toSide: toSide, fromOffset: fromOffset, toOffset: toOffset, bendOffset: bendOffset, arrows: arrows}
+}
+
+func (r LinkRouting) FromSide() string { return r.fromSide }
+func (r LinkRouting) ToSide() string   { return r.toSide }
+func (r LinkRouting) FromOffset() int  { return r.fromOffset }
+func (r LinkRouting) ToOffset() int    { return r.toOffset }
+func (r LinkRouting) BendOffset() int  { return r.bendOffset }
+func (r LinkRouting) Arrows() string   { return r.arrows }
+
+func (l Link) Routing() LinkRouting { return l.routing }
+
+func (l Link) WithRouting(routing LinkRouting) Link {
+	l.routing = routing
+	return l
+}
 
 // Cluster is a collection of identities with a shared frame style.
 type Cluster struct {

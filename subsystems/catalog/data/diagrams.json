@@ -114,6 +114,9 @@
       "properties": {
         "id": "arrow",
         "label": "Arrow",
+        "lineStyle": "solid",
+        "arrows": "end",
+        "classifyBy": "lineStyle",
         "token": "-->",
         "labeledPrefix": "-->|",
         "labeledSuffix": "|",
@@ -130,6 +133,9 @@
       "properties": {
         "id": "dotted",
         "label": "Dotted Arrow",
+        "lineStyle": "dotted",
+        "arrows": "end",
+        "classifyBy": "lineStyle",
         "token": "-.->",
         "labeledPrefix": "-.->|",
         "labeledSuffix": "|",
@@ -146,6 +152,9 @@
       "properties": {
         "id": "thick",
         "label": "Thick Arrow",
+        "lineStyle": "thick",
+        "arrows": "end",
+        "classifyBy": "lineStyle",
         "token": "==>",
         "labeledPrefix": "==>|",
         "labeledSuffix": "|",
@@ -162,6 +171,9 @@
       "properties": {
         "id": "open",
         "label": "Open Link",
+        "lineStyle": "solid",
+        "arrows": "none",
+        "classifyBy": "arrows",
         "token": "---",
         "labeledPrefix": "---|",
         "labeledSuffix": "|",
@@ -178,6 +190,9 @@
       "properties": {
         "id": "bidirectional",
         "label": "Bidirectional",
+        "lineStyle": "solid",
+        "arrows": "both",
+        "classifyBy": "arrows",
         "token": "<-->",
         "labeledPrefix": "<-->|",
         "labeledSuffix": "|",
@@ -428,6 +443,54 @@
         "dialect": "flowchart",
         "direction": "TD",
         "root": {}
+      }
+    },
+    {
+      "ref": {
+        "kind": "mermaid-operator",
+        "id": "dotted.both"
+      },
+      "properties": {
+        "kind": "bidirectional",
+        "lineStyle": "dotted",
+        "arrows": "both",
+        "token": "<-.->"
+      }
+    },
+    {
+      "ref": {
+        "kind": "mermaid-operator",
+        "id": "dotted.none"
+      },
+      "properties": {
+        "kind": "open",
+        "lineStyle": "dotted",
+        "arrows": "none",
+        "token": "-.-"
+      }
+    },
+    {
+      "ref": {
+        "kind": "mermaid-operator",
+        "id": "thick.both"
+      },
+      "properties": {
+        "kind": "bidirectional",
+        "lineStyle": "thick",
+        "arrows": "both",
+        "token": "<==>"
+      }
+    },
+    {
+      "ref": {
+        "kind": "mermaid-operator",
+        "id": "thick.none"
+      },
+      "properties": {
+        "kind": "open",
+        "lineStyle": "thick",
+        "arrows": "none",
+        "token": "==="
       }
     },
     {

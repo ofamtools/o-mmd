@@ -9,7 +9,7 @@ func (wire diagramWire) mermaid(grammar mermaidGrammar, zoom bool) string {
 	dir := resolvedDirection(wire.direction, wire.root.directionValue())
 	var out strings.Builder
 	fmt.Fprintf(&out, "%s %s\n", dialectHeader(wire.dialect, grammar), dir)
-	wire.root.writeMermaid(&out, grammar)
+	wire.root.writeMermaid(&out, grammar, zoom)
 	writeClassDefs(&out, wire.classes)
 	if zoom {
 		wire.root.writeZoomDirectives(&out, wire.dialect, dir, grammar)
@@ -27,12 +27,24 @@ func resolvedDirection(primary, fallback string) string {
 	return "TD"
 }
 
-func (level levelWire) writeMermaid(out *strings.Builder, grammar mermaidGrammar) {
+func (level levelWire) writeMermaid(out *strings.Builder, grammar mermaidGrammar, preserve bool) {
 	level.writeMembers(out, "  ", func(indent string, node nodeWire) {
 		fmt.Fprintln(out, node.formatLine(indent, grammar))
 	}, func(id string) string { return id })
-	for _, edge := range level.edges {
+	if preserve {
+		for _, id := range level.nodeIDs() {
+			if node := level.nodes[id]; len(node.propsValue()) > 0 {
+				fmt.Fprintln(out, formatPropLine(id, node.propsValue()))
+			}
+		}
+	}
+	for i, edge := range level.edges {
 		fmt.Fprintln(out, edge.formatLine("  ", grammar))
+		if preserve {
+			if props := edge.mermaidProperties(i); len(props) > 0 {
+				fmt.Fprintln(out, formatPropLine(edge.idValue(), props, "arrows", "from", "to"))
+			}
+		}
 	}
 }
 
@@ -94,13 +106,7 @@ func writeSubgraph(out *strings.Builder, indent, id, label, direction string) {
 }
 
 func (level levelWire) writeZoomDirectives(out *strings.Builder, dialect, direction string, grammar mermaidGrammar) {
-	ids := level.nodeIDs()
-	for _, id := range ids {
-		if node := level.nodes[id]; len(node.propsValue()) > 0 {
-			fmt.Fprintln(out, formatPropLine(id, node.propsValue()))
-		}
-	}
-	for _, id := range ids {
+	for _, id := range level.nodeIDs() {
 		node := level.nodes[id]
 		switch {
 		case node.childLinkValue() != "":
