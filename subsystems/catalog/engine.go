@@ -1,7 +1,6 @@
 package catalog
 
 import (
-	"bytes"
 	"embed"
 	"errors"
 	"fmt"
@@ -11,7 +10,6 @@ import (
 
 	"ofam.dev/o-mmd/ext/config"
 	"ofam.dev/o-mmd/subsystems/values"
-	upstream "ofam.dev/ochazuke/config"
 )
 
 //go:embed data/*.json
@@ -22,7 +20,7 @@ var errUnconfigured = errors.New("catalog is not configured")
 type engine struct {
 	feed     config.Feed
 	adapters Adapters
-	sources  [][]byte
+	sources  []values.Source
 	mu       sync.Mutex
 	current  syncatomic.Pointer[Definitions]
 	memory   []values.Definition
@@ -30,9 +28,10 @@ type engine struct {
 }
 
 func newEngine(root values.Location, adapters Adapters, sources [][]byte) *engine {
-	input := make([][]byte, len(sources))
+	input := make([]values.Source, len(sources))
 	for i, source := range sources {
-		input[i] = bytes.Clone(source)
+		location := values.NewLocation("catalog", fmt.Sprintf("supplied source %d", i+1), "")
+		input[i] = values.NewSource(location, values.Format{}, source)
 	}
 	return &engine{
 		feed: config.New(root, builtin), adapters: adapters, sources: input,
@@ -75,19 +74,11 @@ func (e *engine) read() (layers, error) {
 	if err != nil {
 		return layers{}, err
 	}
-	parsed, err := decodeLayers(normalizeSources(append(sources, e.sources...)), normalizeSources(edits))
+	parsed, err := decodeLayers(append(sources, e.sources...), edits)
 	if e.inMemory {
 		return parsed.withEdits(e.memory), err
 	}
 	return parsed, err
-}
-
-func normalizeSources(sources [][]byte) [][]byte {
-	normalized := make([][]byte, len(sources))
-	for i, source := range sources {
-		normalized[i] = upstream.StripJSONC(source)
-	}
-	return normalized
 }
 
 func (l layers) withEdits(edits []values.Definition) layers {

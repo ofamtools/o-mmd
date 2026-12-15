@@ -20,6 +20,26 @@ func theme(definitions catalog.Definitions) ui.Theme {
 	return ui.DefaultDarkTheme()
 }
 
+func (s *Session) reloadCatalog(invocation) error {
+	definitions, err := s.catalog.Load()
+	if err != nil {
+		return fmt.Errorf("reload config: %w", err)
+	}
+	candidate := *s
+	candidate.definitions = definitions
+	if err := candidate.applyLaunchSettings(); err != nil {
+		return fmt.Errorf("reload launch settings: %w", err)
+	}
+	keymap, err := compile(candidate)
+	if err != nil {
+		return err
+	}
+	s.definitions = candidate.definitions
+	s.reloadKeymap = keymap
+	s.page = s.page.withStatus("Reloaded config", "accent")
+	return nil
+}
+
 func (s *Session) toggleSetting(a invocation) error {
 	key := a.text("key")
 	on := !s.definitions.Settings().Bool(key, false)

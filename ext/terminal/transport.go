@@ -38,11 +38,31 @@ func newModel(shell *otea.Shell, settle func(core.State) (core.State, bool)) *mo
 }
 
 func New(engine *core.Engine, initial core.State, view func() ui.ViewNode, theme ui.Theme, settle func(core.State) (core.State, bool)) *Transport {
+	bindRefresh(engine)
+	shell := otea.New(engine, initial, func(core.State) ui.ViewNode { return view() }, theme)
+	return &Transport{model: newModel(shell, settle)}
+}
+
+func bindRefresh(engine *core.Engine) {
 	engine.Handle(refresh, func(s core.State, _ core.Command) core.StepResult {
 		return core.Next(s, core.CustomEffect{Kind: refresh})
 	})
-	shell := otea.New(engine, initial, func(core.State) ui.ViewNode { return view() }, theme)
-	return &Transport{model: newModel(shell, settle)}
+}
+
+// ReplaceEngine runs inside a terminal event and keeps the active shell state.
+func ReplaceEngine(t *Transport, engine *core.Engine, theme ui.Theme, trail ui.TrailOptions) {
+	t.replaceEngine(engine, theme, trail)
+}
+
+func (t *Transport) replaceEngine(engine *core.Engine, theme ui.Theme, trail ui.TrailOptions) {
+	t.model.replaceEngine(engine, theme, trail)
+}
+
+func (m *model) replaceEngine(engine *core.Engine, theme ui.Theme, trail ui.TrailOptions) {
+	bindRefresh(engine)
+	m.shell.Engine = engine
+	m.shell.Theme = theme
+	m.shell.Renderer.Trail = trail
 }
 
 func (t *Transport) Configure(facts func() map[string]any, passthrough func(core.PassToWidgetEffect) core.Command, theme func() ui.Theme, trail func() ui.TrailOptions) {

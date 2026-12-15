@@ -38,7 +38,7 @@ func (h cliHost) runWorkspace(i invocation, launch workspace.Launch, interactive
 	if err != nil {
 		return err
 	}
-	session := workspace.NewSession(buffer, h.definitions).WithLaunch(launch)
+	session := workspace.NewSession(buffer, h.definitions).WithLaunch(launch).WithCatalog(h.catalog)
 	return workspace.New(h.origin).Open(i.context(), session)
 }
 

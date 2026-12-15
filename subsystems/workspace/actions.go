@@ -112,6 +112,7 @@ func (a invocation) native(id string) core.Command {
 }
 
 var atoms = map[string]func(*Session, invocation) error{
+	"catalog.reload":           (*Session).reloadCatalog,
 	"native.run":               (*Session).runNative,
 	"location.neighbor":        (*Session).selectNeighbor,
 	"location.select":          (*Session).selectLocation,

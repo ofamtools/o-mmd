@@ -17,7 +17,7 @@ import (
 func runCLI(t *testing.T, args ...string) (string, string, error) {
 	t.Helper()
 	var stdout, stderr bytes.Buffer
-	cli, err := newCLI(args, oden.WithPath(""), oden.WithStdio(strings.NewReader(""), &stdout, &stderr))
+	cli, err := newCLI("", args, oden.WithPath(""), oden.WithStdio(strings.NewReader(""), &stdout, &stderr))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -175,7 +175,7 @@ func TestCLIExportStreamsAndByteCount(t *testing.T) {
 	if err != nil || stderr != "" || out != string(data) {
 		t.Fatalf("stdout export: err=%v stderr=%q\n%s", err, stderr, out)
 	}
-	cli, err := newCLI([]string{"export"}, oden.WithPath(""), oden.WithStdio(strings.NewReader(""), closedOutput{}, io.Discard))
+	cli, err := newCLI("", []string{"export"}, oden.WithPath(""), oden.WithStdio(strings.NewReader(""), closedOutput{}, io.Discard))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -223,7 +223,7 @@ func TestCLIExternalCommandStreamsAndExit(t *testing.T) {
 		t.Fatal(err)
 	}
 	var stdout, stderr bytes.Buffer
-	cli, err := newCLI([]string{"example", "argv"}, oden.WithPath(dir), oden.WithEnv([]string{}), oden.WithStdio(strings.NewReader("stdin\n"), &stdout, &stderr))
+	cli, err := newCLI("", []string{"example", "argv"}, oden.WithPath(dir), oden.WithEnv([]string{}), oden.WithStdio(strings.NewReader("stdin\n"), &stdout, &stderr))
 	if err != nil {
 		t.Fatal(err)
 	}

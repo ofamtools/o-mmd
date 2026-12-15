@@ -4,6 +4,63 @@
   "entries": [
     {
       "ref": {
+        "kind": "binding",
+        "id": "nudge/app/?"
+      },
+      "properties": {
+        "mode": "nudge",
+        "keys": [
+          "?"
+        ],
+        "command": "help.toggle",
+        "hint": "help"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "pan/app/?"
+      },
+      "properties": {
+        "mode": "pan",
+        "keys": [
+          "?"
+        ],
+        "command": "help.toggle",
+        "hint": "help"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "connect/app/?"
+      },
+      "properties": {
+        "mode": "connect",
+        "keys": [
+          "?"
+        ],
+        "command": "help.toggle",
+        "hint": "help"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "normal/app/g B"
+      },
+      "properties": {
+        "mode": "normal",
+        "keys": [
+          "g",
+          "B"
+        ],
+        "command": "catalog.reload",
+        "hint": "reload config"
+      }
+    },
+    {
+      "ref": {
         "kind": "mode",
         "id": "normal"
       },

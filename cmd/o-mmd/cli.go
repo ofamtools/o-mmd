@@ -5,6 +5,7 @@ import (
 	_ "embed"
 	"fmt"
 	"io"
+	"path/filepath"
 	"strings"
 
 	"ofam.dev/o-mmd/subsystems/catalog"
@@ -36,17 +37,29 @@ func (r commandRoute) object(key string) commandRoute {
 }
 
 type cliHost struct {
+	catalog     *catalog.Catalog
 	definitions catalog.Definitions
 	grammar     values.Definitions
 	origin      values.Location
 }
 
-func newCLI(args []string, opts ...oden.Option) (*oden.App, error) {
-	definitions, err := catalog.NewConfigured(values.Location{}, catalog.Adapters{}, commandRoutes).Load()
+func configDirectory(override, xdg, home string) string {
+	if override != "" {
+		return override
+	}
+	if xdg != "" {
+		return filepath.Join(xdg, binaryName)
+	}
+	return filepath.Join(home, ".config", binaryName)
+}
+
+func newCLI(configDir string, args []string, opts ...oden.Option) (*oden.App, error) {
+	source := catalog.NewConfigured(values.NewLocation("dir", configDir, ""), catalog.Adapters{}, commandRoutes)
+	definitions, err := source.Load()
 	if err != nil {
 		return nil, err
 	}
-	host := newCLIHost(definitions)
+	host := newCLIHost(source, definitions)
 	root := values.NewRef("cli-default", "default", values.Path{})
 	var rootRoute commandRoute
 	if err := definitions.Decode(root, &rootRoute); err != nil {
@@ -81,8 +94,8 @@ func newCLI(args []string, opts ...oden.Option) (*oden.App, error) {
 	return cli, nil
 }
 
-func newCLIHost(definitions catalog.Definitions) cliHost {
-	return cliHost{definitions: definitions, grammar: values.NewDefinitions(definitions.Entries())}
+func newCLIHost(source *catalog.Catalog, definitions catalog.Definitions) cliHost {
+	return cliHost{catalog: source, definitions: definitions, grammar: definitions.Values()}
 }
 
 func (h cliHost) handlers() (map[string]oden.Handler, error) {

@@ -17,7 +17,12 @@ import (
 
 func openScriptedSession(t *testing.T) (*engine, *terminal.Script) {
 	t.Helper()
-	defs, err := catalog.New(values.Location{}).Load()
+	return openConfiguredScript(t, catalog.New(values.Location{}))
+}
+
+func openConfiguredScript(t *testing.T, source *catalog.Catalog) (*engine, *terminal.Script) {
+	t.Helper()
+	defs, err := source.Load()
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -27,7 +32,7 @@ func openScriptedSession(t *testing.T) (*engine, *terminal.Script) {
 		t.Fatal(err)
 	}
 	eng := newEngine(values.Location{})
-	transport, err := eng.prepare(NewSession(buf, defs))
+	transport, err := eng.prepare(NewSession(buf, defs).WithCatalog(source))
 	if err != nil {
 		t.Fatal(err)
 	}

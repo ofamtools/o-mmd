@@ -15,22 +15,24 @@ import (
 
 // Session owns one editable document and one published interaction snapshot.
 type Session struct {
-	buffer      *documents.Buffer
-	documents   *documents.Documents
-	revision    documents.Revision
-	definitions catalog.Definitions
-	launch      Launch
-	pair        LocationPair
-	focus       Focus
-	viewport    Viewport
-	connection  Connection
-	activeEdge  values.Ref
-	edgeOrigin  values.Ref
-	page        Page
-	scene       canvas.Scene
-	snapshot    presentation.Snapshot
-	native      []core.Command
-	initialized bool
+	buffer       *documents.Buffer
+	documents    *documents.Documents
+	revision     documents.Revision
+	definitions  catalog.Definitions
+	catalog      *catalog.Catalog
+	reloadKeymap *core.Keymap
+	launch       Launch
+	pair         LocationPair
+	focus        Focus
+	viewport     Viewport
+	connection   Connection
+	activeEdge   values.Ref
+	edgeOrigin   values.Ref
+	page         Page
+	scene        canvas.Scene
+	snapshot     presentation.Snapshot
+	native       []core.Command
+	initialized  bool
 }
 
 func NewSession(buffer *documents.Buffer, definitions catalog.Definitions) Session {
@@ -39,6 +41,11 @@ func NewSession(buffer *documents.Buffer, definitions catalog.Definitions) Sessi
 
 func (s Session) WithLaunch(launch Launch) Session {
 	s.launch = launch
+	return s
+}
+
+func (s Session) WithCatalog(source *catalog.Catalog) Session {
+	s.catalog = source
 	return s
 }
 
@@ -54,17 +61,7 @@ func (s Session) start(origin values.Location) (Session, error) {
 	if s.buffer == nil {
 		return s, fmt.Errorf("workspace needs a document buffer")
 	}
-	settings := make(map[string]any)
-	if theme := s.launch.Theme(); theme != "" {
-		settings["theme"] = theme
-	}
-	if s.launch.Split() {
-		settings["splitView"] = true
-	}
-	if s.launch.Outline() {
-		settings["showOutline"] = true
-	}
-	if err := s.configure(settings); err != nil {
+	if err := s.applyLaunchSettings(); err != nil {
 		return s, err
 	}
 	s.documents = documents.NewWithStreams(origin, s.launch.Input(), s.launch.Output())
@@ -77,6 +74,20 @@ func (s Session) start(origin values.Location) (Session, error) {
 	s.initialized = true
 	s.initialNotice()
 	return s.Reconcile().publish(), nil
+}
+
+func (s *Session) applyLaunchSettings() error {
+	settings := make(map[string]any)
+	if theme := s.launch.Theme(); theme != "" {
+		settings["theme"] = theme
+	}
+	if s.launch.Split() {
+		settings["splitView"] = true
+	}
+	if s.launch.Outline() {
+		settings["showOutline"] = true
+	}
+	return s.configure(settings)
 }
 
 func (s *Session) initialNotice() {
@@ -95,11 +106,18 @@ func (s Session) Transition(event values.Event) (Session, error) {
 	}
 	before := s.pair.Location()
 	s.native = nil
+	s.reloadKeymap = nil
 	err := s.apply(event)
 	if err != nil {
 		s.page = s.page.withError(err)
 	}
 	return s.reconcile(before, false).publish(), err
+}
+
+func (s *Session) takeReloadKeymap() *core.Keymap {
+	keymap := s.reloadKeymap
+	s.reloadKeymap = nil
+	return keymap
 }
 
 // Reconcile settles the path and graph before projecting any widget.
@@ -203,7 +221,6 @@ func (s Session) passCommand(effect core.PassToWidgetEffect) core.Command {
 	return s.page.passCommand(s.definitions, effect)
 }
 
-func (s Session) focusedPane() values.Ref { return s.focus.Active() }
 func (s Session) propertiesEditing() bool { return s.page.propertiesEditing() }
 func (s Session) focusMode() string       { return s.focus.Mode() }
 func (s Session) hasOverlay() bool        { return s.page.HasOverlay() }

@@ -26,7 +26,8 @@ func (l layers) stage(incoming values.Definition) (layers, []byte, error) {
 	if err != nil {
 		return layers{}, nil, err
 	}
-	normalized, err := decodeEdits([][]byte{encoded})
+	source := values.NewSource(values.NewLocation("catalog", "pending edit", ""), values.Format{}, encoded)
+	normalized, err := decodeEdits([]values.Source{source})
 	if err != nil {
 		return layers{}, nil, err
 	}
