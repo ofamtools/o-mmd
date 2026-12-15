@@ -421,6 +421,9 @@ func effectAllowed(file, importPath, name string) bool {
 	if dir == "ext/fs" && importPath == "path/filepath" {
 		return name == "Abs" || name == "EvalSymlinks"
 	}
+	if file == "ext/terminal/transport.go" && importPath == "time" {
+		return name == "Now" // Timestamp native key events within the terminal adapter.
+	}
 	return file == hostPath+"/main.go" && importPath == "os" &&
 		slices.Contains([]string{"Args", "Exit", "Stderr", "Stdin", "Stdout"}, name)
 }

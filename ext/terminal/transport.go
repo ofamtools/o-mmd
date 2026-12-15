@@ -6,6 +6,7 @@ import (
 	"errors"
 	"io"
 	"sync"
+	"time"
 
 	tea "charm.land/bubbletea/v2"
 	"ofam.dev/ochazuke/core"
@@ -25,9 +26,11 @@ type Transport struct {
 }
 
 type model struct {
-	shell       *otea.Shell
-	settle      func(core.State) (core.State, bool)
-	lastEffects []core.Effect
+	shell           *otea.Shell
+	settle          func(core.State) (core.State, bool)
+	lastEffects     []core.Effect
+	modifierTaps    modifierTaps
+	doubleTapWindow func() time.Duration
 }
 
 func newModel(shell *otea.Shell, settle func(core.State) (core.State, bool)) *model {
@@ -44,6 +47,15 @@ func New(engine *core.Engine, initial core.State, view func() ui.ViewNode, theme
 
 func (t *Transport) Configure(facts func() map[string]any, passthrough func(core.PassToWidgetEffect) core.Command, theme func() ui.Theme, trail func() ui.TrailOptions) {
 	t.model.configure(facts, passthrough, theme, trail)
+}
+
+// ConfigureModifierTaps supplies the current double-tap interval before Run.
+func (t *Transport) ConfigureModifierTaps(window func() time.Duration) {
+	t.model.configureModifierTaps(window)
+}
+
+func (m *model) configureModifierTaps(window func() time.Duration) {
+	m.doubleTapWindow = window
 }
 
 func (m *model) configure(facts func() map[string]any, pass func(core.PassToWidgetEffect) core.Command, theme func() ui.Theme, trail func() ui.TrailOptions) {
@@ -122,10 +134,23 @@ func (t *Transport) Dispatch(command core.Command) error {
 	}
 }
 
-func (m *model) Init() tea.Cmd  { return m.shell.Init() }
-func (m *model) View() tea.View { return m.shell.View() }
+func (m *model) Init() tea.Cmd { return m.shell.Init() }
+
+func (m *model) View() tea.View {
+	view := m.shell.View()
+	view.KeyboardEnhancements.ReportAllKeysAsEscapeCodes = true
+	view.KeyboardEnhancements.ReportEventTypes = true
+	return view
+}
 
 func (m *model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
+	if m.doubleTapWindow != nil {
+		var deliver bool
+		msg, deliver = m.modifierTaps.translate(msg, time.Now(), m.doubleTapWindow())
+		if !deliver {
+			return m, nil
+		}
+	}
 	event, isPosted := msg.(posted)
 	if isPosted {
 		msg = core.CommandEvent{Command: event.payload()}
