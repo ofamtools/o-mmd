@@ -587,6 +587,9 @@ var frameworkDescriptors = map[typeID]string{
 	{bubbletea, "View"}:                         "detached terminal content and presentation metadata",
 	{oden, "ExitError"}:                         "error result with a process exit status and underlying error",
 	{oden, "Parameter"}:                         "CLI positional argument or option descriptor",
+
+	{ochazuke + "/core", "KeyQuery"}:               "detached mode, scope, and input context for native binding lookup",
+	{ochazuke + "/widgets/bindings", "HelpSource"}: "detached context descriptor for the native bindings outline",
 }
 
 // The catalog alone owns these private wire types. The enumerated shapes are
@@ -812,6 +815,9 @@ func adapterField(file string, id typeID, field string) bool {
 			slices.Contains([]string{"SubmitLabel", "SubmitRow", "Editing", "Specs"}, field)
 	case "subsystems/workspace/outline.go":
 		return id == (typeID{ochazuke + "/widgets/tree", "Model"}) && field == "Offset"
+	case "subsystems/workspace/bindings.go":
+		// The native bindings outline exposes its shared navigator as Tree.
+		return id == (typeID{ochazuke + "/widgets/bindings", "Help"}) && field == "Tree"
 	case "subsystems/workspace/picker.go":
 		return id == (typeID{ochazuke + "/widgets/picker", "Model"}) &&
 			slices.Contains([]string{"Filtering", "Query"}, field)

@@ -63,11 +63,14 @@ func definitionText(defs catalog.Definitions, ref values.Ref, key string) string
 type invocation struct {
 	event values.Event
 	args  map[string]any
+	keys  bindingContext
 }
 
-func newInvocation(event values.Event, args map[string]any) invocation {
-	return invocation{event: event, args: args}
+func newInvocation(event values.Event, args map[string]any, keys bindingContext) invocation {
+	return invocation{event: event, args: args, keys: keys}
 }
+
+func (a invocation) bindingContext() bindingContext { return a.keys }
 
 func (a invocation) rawEvent() values.Event  { return a.event }
 func (a invocation) scope() values.Ref       { return a.event.Scope() }
@@ -147,7 +150,7 @@ var atoms = map[string]func(*Session, invocation) error{
 	"widget.text":              (*Session).handleWidgetText,
 }
 
-func (s *Session) apply(event values.Event) error {
+func (s *Session) apply(event values.Event, keys bindingContext) error {
 	steps, err := verbSteps(s.definitions, event.Verb())
 	if err != nil {
 		return err
@@ -161,14 +164,14 @@ func (s *Session) apply(event values.Event) error {
 	}
 	env := map[string]any{"facts": s.facts()}
 	for _, step := range steps {
-		if err := s.runStep(event, env, step); err != nil {
+		if err := s.runStep(event, env, step, keys); err != nil {
 			return err
 		}
 	}
 	return nil
 }
 
-func (s *Session) runStep(event values.Event, env map[string]any, step actionStep) error {
+func (s *Session) runStep(event values.Event, env map[string]any, step actionStep, keys bindingContext) error {
 	condition, err := expr.Parse(step.guard())
 	if err != nil || !condition.Eval(env) {
 		return err
@@ -183,7 +186,7 @@ func (s *Session) runStep(event values.Event, env map[string]any, step actionSte
 	for _, arg := range event.Arguments() {
 		args[arg.Key()] = arg.Value()
 	}
-	return action(s, newInvocation(event, args))
+	return action(s, newInvocation(event, args, keys))
 }
 
 func (s *Session) runNative(a invocation) error {

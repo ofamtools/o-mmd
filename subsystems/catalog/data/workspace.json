@@ -1225,7 +1225,7 @@
         "id": "help"
       },
       "properties": {
-        "widget": "markdown",
+        "widget": "tree",
         "focus": "modal.help",
         "form": "",
         "submit": "",

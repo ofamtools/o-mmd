@@ -6,7 +6,6 @@ import (
 
 	"ofam.dev/o-mmd/subsystems/catalog"
 	"ofam.dev/o-mmd/subsystems/diagrams"
-	"ofam.dev/o-mmd/subsystems/presentation"
 	"ofam.dev/o-mmd/subsystems/values"
 	"ofam.dev/ochazuke/core"
 	"ofam.dev/ochazuke/ui"
@@ -14,6 +13,7 @@ import (
 
 type overlayDefinition struct {
 	widget      string
+	source      string
 	focus       string
 	mode        string
 	form        string
@@ -40,13 +40,14 @@ func loadOverlayDefinition(defs catalog.Definitions, ref values.Ref) (overlayDef
 		return text(val)
 	}
 	return overlayDefinition{
-		widget: strProp("widget"), focus: strProp("focus"), mode: strProp("mode"),
+		widget: strProp("widget"), source: strProp("source"), focus: strProp("focus"), mode: strProp("mode"),
 		form: strProp("form"), submit: strProp("submit"), submitLabel: strProp("submitLabel"),
 		submitRow: boolProp("submitRow"), editing: boolProp("editing"), extra: strProp("extra"),
 	}, nil
 }
 
 func (d overlayDefinition) widgetKind() string  { return d.widget }
+func (d overlayDefinition) sourceName() string  { return d.source }
 func (d overlayDefinition) focusTarget() string { return d.focus }
 func (d overlayDefinition) modeName() string    { return d.mode }
 func (d overlayDefinition) formName() string    { return d.form }
@@ -62,6 +63,7 @@ type overlayPage struct {
 	definition overlayDefinition
 	form       *draftForm
 	picker     *commandPicker
+	widget     overlayWidget
 	notice     values.Notice
 }
 
@@ -117,6 +119,9 @@ func (p overlayPage) view() []ui.ViewNode {
 	if p.picker != nil {
 		return p.withNotice(p.picker.view(p.focusID()))
 	}
+	if p.widget != nil {
+		return p.withNotice(p.widget.View(p.focusID()))
+	}
 	return nil
 }
 
@@ -137,6 +142,9 @@ func (p overlayPage) measure(geometry values.Geometry) {
 	}
 	if p.picker != nil {
 		p.picker.resize(rect.Size().Height)
+	}
+	if p.widget != nil {
+		p.widget.SetViewportHeight(rect.Size().Height)
 	}
 }
 
@@ -228,16 +236,20 @@ func (p Page) widgets() []ui.ViewNode {
 	return append(widgets, p.current().view()...)
 }
 
-func newOverlay(ref, target values.Ref, snapshot presentation.Snapshot) (overlayPage, error) {
-	defs := snapshot.Definitions()
+func newOverlay(ref, target values.Ref, s Session, keys bindingContext) (overlayPage, error) {
+	defs := s.configuration()
 	declaration, err := loadOverlayDefinition(defs, ref)
 	if err != nil {
 		return overlayPage{}, err
 	}
 	layer := overlayPage{ref: ref, target: target, definition: declaration}
+	if declaration.sourceName() == "bindings" {
+		widget, err := keys.widget(s)
+		return layer.withWidget(widget), err
+	}
 	switch declaration.widgetKind() {
 	case "form":
-		form, err := newDraftForm(declaration, snapshot, target)
+		form, err := newDraftForm(declaration, s.Snapshot(), target)
 		if err != nil {
 			return overlayPage{}, err
 		}
@@ -246,6 +258,11 @@ func newOverlay(ref, target values.Ref, snapshot presentation.Snapshot) (overlay
 		layer = layer.withPicker(newCommandPicker(defs.Commands()))
 	}
 	return layer, nil
+}
+
+func (p overlayPage) withWidget(widget overlayWidget) overlayPage {
+	p.widget = widget
+	return p
 }
 
 func (p Page) passCommand(defs catalog.Definitions, event core.PassToWidgetEffect) core.Command {

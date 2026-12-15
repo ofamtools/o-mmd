@@ -12,7 +12,7 @@ import (
 
 func (s *Session) openOverlay(a invocation) error {
 	ref := rootRef("overlay", a.text("overlay"))
-	layer, err := newOverlay(ref, s.target(a), s.snapshot)
+	layer, err := newOverlay(ref, s.target(a), *s, a.bindingContext())
 	if err != nil {
 		return err
 	}
@@ -144,7 +144,14 @@ func (s *Session) handleOverlayWidget(command core.Command) error {
 		return s.submitOverlay(invocation{})
 	}
 	current.handlePicker(command)
+	current.handleWidget(command)
 	return nil
+}
+
+func (p overlayPage) handleWidget(command core.Command) {
+	if p.widget != nil {
+		p.widget.HandleCommand(command)
+	}
 }
 
 func (p overlayPage) handleForm(command core.Command) bool {
