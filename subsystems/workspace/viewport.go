@@ -139,6 +139,11 @@ func (v Viewport) clamp() Viewport {
 	return v.at(traits.ScrollClamp(v.scroll(), traits.ScrollConfig{}))
 }
 
+func (v Viewport) WithInfinitePan(enabled bool) Viewport {
+	v.infinite = enabled
+	return v
+}
+
 func (v Viewport) WithOutline(offset int) Viewport {
 	v.outline = offset
 	return v

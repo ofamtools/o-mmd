@@ -94,6 +94,12 @@ func (f *draftForm) editable() bool    { return f.model.Editable() }
 func (f *draftForm) onSubmitRow() bool { return f.model.OnSubmitRow() }
 func (f *draftForm) resize(height int) { f.model.SetViewportHeight(height) }
 
+func (f *draftForm) keepFocus(previous *draftForm) {
+	if field, ok := previous.model.ActiveField(); ok {
+		f.model.FocusField(field.Name)
+	}
+}
+
 func (f *draftForm) view(id string) ui.ViewNode {
 	node := f.model.View(id)
 	if len(f.labels) > 0 {

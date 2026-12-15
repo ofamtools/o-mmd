@@ -217,17 +217,13 @@ func (p Page) withGeometry(g values.Geometry, reveal bool, pair LocationPair) {
 		p.outline.reveal(pair.Location(), pair.ActiveLevel())
 	}
 	p.current().measure(g)
-	if f := p.properties.form; f != nil {
-		if bounds, ok := g.Bounds(pane("properties")); ok {
-			f.resize(bounds.Size().Height)
-		}
-	}
+	p.properties.measure(g)
 }
 
 func (p Page) widgets() []ui.ViewNode {
 	widgets := []ui.ViewNode{p.raw.view(), p.outline.view()}
-	if f := p.properties.form; f != nil {
-		widgets = append(widgets, f.view("properties"))
+	if node := p.properties.view(); node.Kind != "" {
+		widgets = append(widgets, node)
 	}
 	return append(widgets, p.current().view()...)
 }

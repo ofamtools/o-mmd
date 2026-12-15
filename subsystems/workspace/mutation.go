@@ -48,11 +48,8 @@ func (s *Session) adjustProperties(a invocation) error {
 	}
 	var edit []values.Property
 	delta := s.motionDelta(a)
-	for _, item := range []struct {
-		axis  string
-		shift int
-	}{{"x", delta.X}, {"y", delta.Y}} {
-		axis, shift := item.axis, item.shift
+	for i, shift := range [...]int{delta.X, delta.Y} {
+		axis := [...]string{"x", "y"}[i]
 		if shift == 0 {
 			continue
 		}

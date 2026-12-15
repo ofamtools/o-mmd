@@ -128,11 +128,11 @@ func (s Session) reconcile(before values.Selection, reveal bool) Session {
 			s.edgeOrigin = prior
 		}
 	}
-	s.viewport.infinite = s.definitions.Settings().Bool("canvas.infinitePan", true)
+	s.viewport = s.viewport.WithInfinitePan(s.definitions.Settings().Bool("canvas.infinitePan", true))
 	s.scene = canvas.Layout(presentation.CanvasGraph(s.pair.ActiveLevel(), s.definitions))
 	reveal = reveal || keepVisible || before != s.pair.Location()
 	s.viewport = s.viewport.Reconcile(s.pair.Location(), s.scene, reveal)
-	s.syncProperties(rebuild)
+	s.page.syncProperties(s.project(), rebuild)
 	s.page.withGeometry(s.viewport.Bounds(), reveal || rebuild, s.pair)
 	s.viewport = s.viewport.WithOutline(s.page.outlineOffset())
 	return s
@@ -203,6 +203,8 @@ func (s Session) passCommand(effect core.PassToWidgetEffect) core.Command {
 	return s.page.passCommand(s.definitions, effect)
 }
 
-func (s Session) focusMode() string { return s.focus.Mode() }
-func (s Session) hasOverlay() bool  { return s.page.HasOverlay() }
-func (s Session) rawNormal() bool   { return s.page.rawNormal() }
+func (s Session) focusedPane() values.Ref { return s.focus.Active() }
+func (s Session) propertiesEditing() bool { return s.page.propertiesEditing() }
+func (s Session) focusMode() string       { return s.focus.Mode() }
+func (s Session) hasOverlay() bool        { return s.page.HasOverlay() }
+func (s Session) rawNormal() bool         { return s.page.rawNormal() }

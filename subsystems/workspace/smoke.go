@@ -60,9 +60,16 @@ func (d *smokeWalk) navigation() {
 		d.harness.Command(toCommand(values.NewEvent("location.select", orders, nil)))
 	}
 	d.harness.Keys("enter")
-	d.check("enter zooms into composite node with breadcrumb & ports",
-		d.path() == diagrams.Path("orders") && d.contains("Root", "Order Fulfillment", "Order Intake") &&
-			(d.contains("Storefront") || d.contains("Warehouse")))
+	d.check("enter zooms into composite node with breadcrumb",
+		d.path() == diagrams.Path("orders") && d.contains("Root", "Order Fulfillment", "Order Intake"))
+	// The centered child scene exceeds the default smoke width. Use a larger
+	// viewport to exercise the actual rendering of ports at both edges.
+	size := d.read().Launch().Size()
+	d.harness.Resize(max(size.Width, 180), size.Height)
+	d.harness.Keys("0")
+	d.check("zoomed canvas renders incoming and outgoing boundary ports",
+		d.contains("Storefront", "Warehouse"))
+	d.harness.Resize(size.Width, size.Height)
 	d.harness.Keys("backspace")
 	d.check("backspace zooms back out and re-selects parent node", d.path().IsRoot() && d.selected().ID() == "orders")
 }

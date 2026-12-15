@@ -158,11 +158,11 @@ func (e *engine) settle(state core.State) (core.State, bool) {
 	mode, _ := definitions.Lookup(rootRef("mode", frame.Mode))
 	followsFocus, _ := property(mode.Properties(), "followsFocus")
 	resetOnBlur, _ := property(mode.Properties(), "resetOnBlur")
-	paneChanged := frame.FocusID != e.session.focus.Active().ID()
+	paneChanged := frame.FocusID != e.session.focusedPane().ID()
 	if len(state.Modals) == 0 && (followsFocus == true || resetOnBlur == true && paneChanged) {
 		ref := rootRef("page", frame.FocusID)
 		focusMode := definitionText(definitions, ref, "focusMode")
-		if editMode := definitionText(definitions, ref, "editMode"); editMode != "" && e.session.page.propertiesEditing() {
+		if editMode := definitionText(definitions, ref, "editMode"); editMode != "" && e.session.propertiesEditing() {
 			focusMode = editMode
 		}
 		if focusMode != "" && focusMode != frame.Mode {
