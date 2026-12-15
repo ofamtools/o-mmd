@@ -10,7 +10,10 @@ import (
 
 // These are local grammar descriptors projected from catalog rows.
 type shapeSyntax struct{ id, open, close string }
-type edgeSyntax struct{ id, token, labeledPrefix, labeledSuffix, inlinePrefix, inlineSuffix string }
+type edgeSyntax struct {
+	id, kind, token, labeledPrefix, labeledSuffix, inlinePrefix, inlineSuffix string
+	lineStyle, arrows                                                         string
+}
 type dialectSyntax struct {
 	id, header, defaultDirection string
 	aliases, directions          []string
@@ -49,7 +52,7 @@ func (g *mermaidGrammar) add(entry values.Definition) {
 	switch ref.Kind() {
 	case "shape":
 		g.addShape(id, props)
-	case "edge-kind":
+	case "edge-kind", "mermaid-operator":
 		g.addEdge(id, props)
 	case "dialect":
 		g.dialects = append(g.dialects, newDialect(id, props))
@@ -86,6 +89,15 @@ func (g mermaidGrammar) Shape(id string) (shapeSyntax, bool) {
 func (g mermaidGrammar) EdgeKind(id string) (edgeSyntax, bool) {
 	for _, edge := range g.edges {
 		if edge.key() == id {
+			return edge, true
+		}
+	}
+	return edgeSyntax{}, false
+}
+
+func (g mermaidGrammar) EdgeAppearance(line, arrows string) (edgeSyntax, bool) {
+	for _, edge := range g.edges {
+		if edge.style() == line && edge.arrowPlacement() == arrows {
 			return edge, true
 		}
 	}
@@ -172,11 +184,18 @@ func (s shapeSyntax) opening() string { return s.open }
 func (s shapeSyntax) closing() string { return s.close }
 
 func newEdge(id, token string, props map[string]any) edgeSyntax {
+	kind := textValue(props, "kind")
+	if kind == "" {
+		kind = id
+	}
 	return edgeSyntax{
-		id: id, token: token, labeledPrefix: textValue(props, "labeledPrefix"), labeledSuffix: textValue(props, "labeledSuffix"),
+		id: id, kind: kind, token: token, lineStyle: textValue(props, "lineStyle"), arrows: textValue(props, "arrows"), labeledPrefix: textValue(props, "labeledPrefix"), labeledSuffix: textValue(props, "labeledSuffix"),
 		inlinePrefix: textValue(props, "inlinePrefix"), inlineSuffix: textValue(props, "inlineSuffix"),
 	}
 }
+
+func (e edgeSyntax) style() string          { return e.lineStyle }
+func (e edgeSyntax) arrowPlacement() string { return e.arrows }
 
 func (e edgeSyntax) key() string              { return e.id }
 func (e edgeSyntax) operator() string         { return e.token }

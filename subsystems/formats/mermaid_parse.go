@@ -48,6 +48,7 @@ type mermaidLevel struct {
 	warnedNoHeader bool
 	root           bool
 	zoom           *zoomBlock
+	previousEdge   bool
 }
 
 func newMermaidLevel(direction string, root bool) mermaidLevel {
@@ -56,6 +57,8 @@ func newMermaidLevel(direction string, root bool) mermaidLevel {
 		nodeInGroup: make(map[string]bool), root: root,
 	}
 }
+
+func (f *mermaidLevel) clearPreviousEdge() { f.previousEdge = false }
 
 func (f mermaidLevel) output() (levelWire, string) { return f.graph, f.dialect }
 
@@ -72,6 +75,7 @@ func (r *mermaidReduction) line(frame *mermaidLevel, token values.Token) {
 	text := strings.TrimSpace(token.Text())
 	switch {
 	case frame.zooming():
+		frame.clearPreviousEdge()
 		frame.collectZoom(r, token, text)
 	case text == "":
 	case strings.HasPrefix(text, "%%"):
@@ -81,7 +85,9 @@ func (r *mermaidReduction) line(frame *mermaidLevel, token values.Token) {
 	case r.styleStatement(frame, token.Span(), text):
 	default:
 		frame.statements(r, token.Span(), text)
+		return
 	}
+	frame.clearPreviousEdge()
 }
 
 func (r *mermaidReduction) add(severity string, span values.Span, message string) {
@@ -119,6 +125,7 @@ func (f *mermaidLevel) finish(r *mermaidReduction, last values.Span) {
 }
 
 func (f *mermaidLevel) statements(r *mermaidReduction, span values.Span, text string) {
+	f.previousEdge = false
 	for _, stmt := range splitSemicolonStatements(text) {
 		nodes, edges, err := parseNodeOrEdgeStatement(stmt, r.syntax().nodeShapes(), r.syntax().edgeOperators())
 		if err != nil {
@@ -132,6 +139,7 @@ func (f *mermaidLevel) statements(r *mermaidReduction, span values.Span, text st
 		for _, pn := range nodes {
 			f.upsert(pn, pn.shaped())
 		}
+		f.previousEdge = len(edges) == 1
 		for _, edge := range edges {
 			f.graph.addParsedEdge(edge)
 		}

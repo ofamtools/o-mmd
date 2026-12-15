@@ -44,6 +44,14 @@ func (s Snapshot) Source() values.Source            { return s.source }
 func (s Snapshot) Diagnostics() []values.Diagnostic { return slices.Clone(s.diagnostics) }
 func (s Snapshot) Native() NativeFrame              { return s.native }
 
+// PropertyTarget is the current entity, or the active level when empty.
+func (s Snapshot) PropertyTarget() values.Ref {
+	if ref, ok := s.Selection().Entity(); ok {
+		return ref
+	}
+	return s.level.Ref()
+}
+
 // NativeFrame freezes native widget projections, a theme and contextual facts
 // without retaining live widget models or an Ochazuke runtime.
 type NativeFrame struct {

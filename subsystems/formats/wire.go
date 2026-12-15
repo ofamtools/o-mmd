@@ -115,6 +115,7 @@ func newEdgeWire(id string, from string, to string, label string, kind string, p
 	return edgeWire{id: id, from: from, to: to, label: label, kind: kind, props: props, extra: extra}
 }
 
+func (w edgeWire) idValue() string    { return w.id }
 func (w edgeWire) fromValue() string  { return w.from }
 func (w edgeWire) toValue() string    { return w.to }
 func (w edgeWire) labelValue() string { return w.label }

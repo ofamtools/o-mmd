@@ -16,7 +16,7 @@ func (p Painter) Frame(window Window, focused bool) Frame {
 	s := newSurface(visible, window.metrics(p.scene.textMetrics()), window.SGR("canvas.background"), window.SGR("canvas"))
 	glyphs := newGlyphCatalog(p.scene.glyphDefinitions())
 	p.paintClusters(s, glyphs, window, focused)
-	p.paintRoutes(s, glyphs, window)
+	p.paintRoutes(s, glyphs, window, focused)
 	p.paintPorts(s, glyphs, window, focused)
 	p.paintItems(s, glyphs, window, focused)
 	return newFrame(s.lines(), visible.Size())
@@ -41,9 +41,24 @@ func (p Painter) paintClusters(s *surface, glyphs glyphCatalog, window Window, f
 	}
 }
 
-func (p Painter) paintRoutes(s *surface, glyphs glyphCatalog, window Window) {
+func (p Painter) paintRoutes(s *surface, glyphs glyphCatalog, window Window, focused bool) {
 	routes := p.scene.Routes()
-	style := window.style("canvas.edge", "muted")
+	unselected := routes[:0]
+	var selected Route
+	for _, route := range routes {
+		if role, _ := p.selectionRole(route.Ref(), window, focused); role != "" {
+			selected = route
+		} else {
+			unselected = append(unselected, route)
+		}
+	}
+	p.paintRouteGroup(s, glyphs, unselected, window.style("canvas.edge", "muted"))
+	if role, _ := p.selectionRole(selected.Ref(), window, focused); role != "" {
+		p.paintRouteGroup(s, glyphs, []Route{selected}, window.SGR(role))
+	}
+}
+
+func (p Painter) paintRouteGroup(s *surface, glyphs glyphCatalog, routes []Route, style string) {
 	s.links(routes, glyphs, style, p.scene.Direction())
 	for _, route := range routes {
 		if route.hasLabel() {

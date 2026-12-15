@@ -69,7 +69,11 @@ func (l Level) editedEntity(entity Entity, changes []values.Property) (Entity, e
 	if _, exists := l.entityIndex(entity.Kind(), id); id != entity.ID() && exists {
 		return Entity{}, fmt.Errorf("%s %q already exists", entity.Kind(), id)
 	}
-	next := entity.reidentify(id).withProperties(entity.raw().merge(changes))
+	props := entity.raw().merge(changes)
+	if entity.Kind() == KindEdge {
+		props = l.schema().editEdgeAppearance(props, changes)
+	}
+	next := entity.reidentify(id).withProperties(props)
 	return next, l.validateEdit(next)
 }
 
@@ -93,6 +97,9 @@ func (l Level) add(change values.Change, transfer *Transfer) (Level, error) {
 	if _, exists := l.entityIndex(kind, id); exists {
 		return l, fmt.Errorf("%s %q already exists", kind, id)
 	}
+	if kind == KindEdge {
+		props = l.schema().editEdgeAppearance(props, props)
+	}
 	entity := NewEntity(values.NewRef(kind, id, l.Path()), props, nil, values.Lineage{})
 	if err := l.validateEdit(entity); err != nil {
 		return l, err
@@ -114,7 +121,7 @@ func (l Level) validateEdit(entity Entity) error {
 		if err := l.checkEndpoint(props.value("to"), PortOut); err != nil {
 			return err
 		}
-		return textCells(props, "id", "label", "kind")
+		return textCells(props, "id", "label", "kind", "lineStyle", "arrows", "fromSide", "toSide")
 	case KindGroup:
 		if err := l.checkMembers(props.value("nodeIDs")); err != nil {
 			return err

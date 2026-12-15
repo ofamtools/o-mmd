@@ -2,6 +2,8 @@ package workspace
 
 import (
 	"fmt"
+	"maps"
+	"slices"
 	"strconv"
 
 	"ofam.dev/o-mmd/subsystems/diagrams"
@@ -30,6 +32,14 @@ func (s *Session) mutate(a invocation) error {
 	return s.commit(values.NewChange(a.text("verb"), target, properties))
 }
 
+func (s Session) motionDelta(a invocation) values.Point {
+	scale := 1
+	if key := a.text("stepSetting"); key != "" {
+		scale = s.definitions.Settings().Int(key, scale)
+	}
+	return values.Point{X: a.int("dx") * scale, Y: a.int("dy") * scale}
+}
+
 func (s *Session) adjustProperties(a invocation) error {
 	ref := s.target(a)
 	entity, ok := diagrams.Inspect(s.revision.Diagram(), ref)
@@ -37,11 +47,20 @@ func (s *Session) adjustProperties(a invocation) error {
 		return nil
 	}
 	var edit []values.Property
-	for _, axis := range []string{"x", "y"} {
-		key, delta := a.text(axis), a.int("d"+axis)
-		if key != "" && delta != 0 {
-			before, _ := entity.Property(key)
-			edit = append(edit, values.NewProperty(key, number(before.Value())+delta, before.Editor()))
+	delta := s.motionDelta(a)
+	for i, shift := range [...]int{delta.X, delta.Y} {
+		axis := [...]string{"x", "y"}[i]
+		if shift == 0 {
+			continue
+		}
+		keys := a.strings(axis)
+		if key, ok := a.argument(axis).(string); ok {
+			keys = []string{key}
+		}
+		for _, key := range keys {
+			if before, present := entity.Property(key); present {
+				edit = append(edit, values.NewProperty(key, number(before.Value())+shift, before.Editor()))
+			}
 		}
 	}
 	if len(edit) == 0 {
@@ -50,19 +69,33 @@ func (s *Session) adjustProperties(a invocation) error {
 	return s.commit(values.NewChange("edit", ref, edit))
 }
 
+func (s *Session) resetProperties(a invocation) error {
+	entity, ok := diagrams.Inspect(s.revision.Diagram(), s.target(a))
+	if !ok {
+		return nil
+	}
+	var edits []values.Property
+	defaults, _ := a.argument("values").(map[string]any)
+	for _, key := range slices.Sorted(maps.Keys(defaults)) {
+		before, present := entity.Property(key)
+		after := defaults[key]
+		if present && text(before.Value()) != text(after) {
+			edits = append(edits, values.NewProperty(key, after, before.Editor()))
+		}
+	}
+	if len(edits) == 0 {
+		return nil
+	}
+	return s.commit(values.NewChange("edit", entity.Ref(), edits))
+}
+
 func (s Session) cycleTarget(a invocation) values.Ref {
-	level := s.pair.ActiveLevel()
 	target := s.target(a)
 	switch a.text("scope") {
 	case "level":
-		return level.Ref()
-	case "outgoing":
-		for _, edge := range level.Edges() {
-			if edge.FromID() == target.ID() {
-				return edge.Ref()
-			}
-		}
-		return values.Ref{}
+		return s.pair.ActiveLevel().Ref()
+	case "active-edge":
+		return s.workingEdge(target)
 	default:
 		return target
 	}
@@ -75,6 +108,9 @@ func (s *Session) cycleProperty(a invocation) error {
 		return nil
 	}
 	key := a.text("key")
+	if incoming := a.text("incomingKey"); incoming != "" && entity.FromID() != s.target(a).ID() {
+		key = incoming
+	}
 	before, _ := entity.Property(key)
 	next := nextChoice(text(before.Value()), s.choices(a))
 	if next == "" {

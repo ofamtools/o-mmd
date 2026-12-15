@@ -103,18 +103,24 @@ func (s *surface) links(routes []Route, defs glyphCatalog, style string, dir val
 	}
 	grid.paint(s, defs, style)
 	for _, route := range routes {
-		s.arrows(route.Points(), defs.link(route.Glyph()), style, dir)
+		s.arrows(route.Points(), defs.link(route.Glyph()), route.Arrows(), style, dir)
 	}
 }
 
-func (s *surface) arrows(points []values.Point, glyph linkGlyphs, style string, dir values.Direction) {
-	if len(points) == 0 || glyph.openEnded() {
+func (s *surface) arrows(points []values.Point, glyph linkGlyphs, placement, style string, dir values.Direction) {
+	if len(points) == 0 {
 		return
 	}
+	drawStart, drawEnd := placement == "start" || placement == "both", placement == "end" || placement == "both"
+	if placement == "" {
+		drawStart, drawEnd = glyph.bidirectional(), !glyph.openEnded()
+	}
 	last := len(points) - 1
-	end, previous := points[last], points[max(0, last-1)]
-	s.text(end, glyph.arrow(pointDirection(previous, end, dir)), style)
-	if glyph.bidirectional() {
+	if drawEnd {
+		end, previous := points[last], points[max(0, last-1)]
+		s.text(end, glyph.arrow(pointDirection(previous, end, dir)), style)
+	}
+	if drawStart {
 		start, next := points[0], points[min(1, last)]
 		s.text(start, glyph.arrow(pointDirection(next, start, reverse(dir))), style)
 	}

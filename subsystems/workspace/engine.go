@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"slices"
 	"sync"
+	"time"
 
 	"ofam.dev/o-mmd/ext/terminal"
 	"ofam.dev/o-mmd/subsystems/presentation"
@@ -92,6 +93,9 @@ func (e *engine) prepare(session Session) (*terminal.Transport, error) {
 	state := core.NewState(core.Frame{ID: "editor", FocusID: "canvas", Mode: "normal"})
 	e.transport = terminal.New(e.keymap, state, e.view, e.session.activeTheme(), e.settle)
 	e.transport.Configure(e.facts, e.pass, e.theme, e.trail)
+	e.transport.ConfigureModifierTaps(func() time.Duration {
+		return time.Duration(e.session.configuration().Settings().Int("input.doubleTapMs", 350)) * time.Millisecond
+	})
 	return e.transport, nil
 }
 
@@ -150,9 +154,17 @@ func (e *engine) step(state core.State, command core.Command) core.StepResult {
 
 func (e *engine) settle(state core.State) (core.State, bool) {
 	frame := state.ActiveFrame()
-	baseMode := frame.Mode == "normal" || frame.Mode == "raw"
-	if len(state.Modals) == 0 && baseMode {
-		focusMode := definitionText(e.session.configuration(), rootRef("page", frame.FocusID), "focusMode")
+	definitions := e.session.configuration()
+	mode, _ := definitions.Lookup(rootRef("mode", frame.Mode))
+	followsFocus, _ := property(mode.Properties(), "followsFocus")
+	resetOnBlur, _ := property(mode.Properties(), "resetOnBlur")
+	paneChanged := frame.FocusID != e.session.focusedPane().ID()
+	if len(state.Modals) == 0 && (followsFocus == true || resetOnBlur == true && paneChanged) {
+		ref := rootRef("page", frame.FocusID)
+		focusMode := definitionText(definitions, ref, "focusMode")
+		if editMode := definitionText(definitions, ref, "editMode"); editMode != "" && e.session.propertiesEditing() {
+			focusMode = editMode
+		}
 		if focusMode != "" && focusMode != frame.Mode {
 			state = e.step(state, core.Command{ID: core.CmdModeSet, Args: map[string]any{"mode": focusMode}}).State
 			frame = state.ActiveFrame()

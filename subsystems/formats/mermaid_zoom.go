@@ -105,6 +105,9 @@ func (f *mermaidLevel) properties(r *mermaidReduction, span values.Span, text st
 		r.invalid(span, err)
 		return
 	}
+	if f.graph.applyEdgeProperties(id, props, f.previousEdge) {
+		return
+	}
 	f.mention(id)
 	f.graph.addProperties(id, props)
 }

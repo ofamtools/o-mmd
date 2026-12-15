@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>o-mmd canvas, edges and Properties design</title>
+<style>
+:root {color-scheme: dark; --bg:#090e1a; --panel:#111827; --soft:#172033; --border:#2a3852; --text:#eef3ff; --muted:#a1b2cf; --accent:#a5b4fc; --blue:#7dd3fc; --teal:#5eead4; --gold:#fcd34d; --rose:#fda4af; --mint:#86efac; --shadow:0 8px 22px #0004}
+[data-theme=light] {color-scheme:light; --bg:#f4f7fc; --panel:#fff; --soft:#edf2fa; --border:#cbd7e8; --text:#172138; --muted:#475975; --accent:#4f46c8; --blue:#155da0; --teal:#0b7164; --gold:#845300; --rose:#a52843; --mint:#276349; --shadow:0 8px 20px #182d5010}
+* {box-sizing:border-box}
+body {margin:0;background:var(--bg);color:var(--text);font:15px/1.55 -apple-system,BlinkMacSystemFont,Segoe UI,sans-serif}
+main {max-width:1260px;margin:auto;padding:28px clamp(15px,4.5vw,54px) 80px}
+a {color:var(--accent);text-decoration-thickness:.08em;text-underline-offset:3px}
+h1,h2,h3,h4,p {margin:0}
+h1 {font-size:clamp(29px,4vw,49px);letter-spacing:-.045em;line-height:1.1}
+h2 {font-size:24px;letter-spacing:-.02em}
+h3 {font-size:16px}
+h4 {font-size:15px}
+h4 small {margin-left:8px;color:var(--muted);font-weight:500}
+p+p {margin-top:8px}
+.hero,.panel,.file-card,.symbol-card {border:1px solid var(--border);background:var(--panel);border-radius:12px}
+.hero {box-shadow:var(--shadow);padding:clamp(15px,4vw,32px);margin-bottom:20px}
+.hero p {max-width:75ch;margin-top:12px}
+.eyebrow {letter-spacing:.13em;text-transform:uppercase;color:var(--teal);font:700 12px ui-monospace,monospace;display:block;margin-bottom:10px}
+.top {display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.metrics {display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:20px 0 13px}
+.metrics div {padding:9px 12px;background:var(--soft);border:1px solid var(--border);border-radius:8px}
+.metrics strong {display:block;font-size:22px;font-variant-numeric:tabular-nums}
+.metrics span,.muted,.leaf {color:var(--muted)}
+nav {display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;font-weight:650}
+section {margin-top:26px}
+section>h2 {margin-bottom:10px}
+.panel {padding:clamp(12px,2vw,22px);margin:10px 0}
+.panel h3 {margin-bottom:8px}
+.panel ul,.panel ol {margin:9px 0;padding-left:22px}
+.panel li+li {margin-top:6px}
+.toolbar {position:sticky;top:0;z-index:3;background:var(--bg);padding:9px 0;border-bottom:1px solid var(--border);margin-bottom:12px}
+.controls {display:grid;grid-template-columns:repeat(2,minmax(120px,1fr)) auto;gap:8px;align-items:end}
+label {font-weight:650;font-size:13px}
+input,button {border:1px solid var(--border);border-radius:7px;background:var(--panel);color:var(--text);padding:8px 10px;font:inherit}
+input {width:100%;margin-top:3px}
+button {font-size:13px;cursor:pointer;font-weight:650}
+button[aria-pressed=true] {color:var(--accent);border-color:var(--accent);background:var(--soft)}
+:focus-visible {outline:2px solid var(--accent);outline-offset:3px}
+.index {columns:2 380px;column-gap:24px}
+.index-group {break-inside:avoid;margin:0 0 13px;background:var(--soft);padding:11px;border:1px solid var(--border);border-radius:8px}
+.index-group h3 {margin:0 0 5px;color:var(--teal)}
+.index ul {list-style:none;margin:4px 0;padding:0}
+.index li {margin:4px 0;padding:0}
+.index li ul {margin-left:7px;padding-left:10px;border-left:1px solid var(--border)}
+.index summary {cursor:pointer}
+.index .symbol {overflow-wrap:anywhere;font-size:12px}
+.keyword,.badge {display:inline-block;border:1px solid var(--border);border-radius:4px;padding:0 5px;margin-right:6px;font:700 10px/1.75 ui-monospace,monospace;white-space:nowrap;vertical-align:middle}
+.keyword {background:var(--soft)}
+.keyword.file {color:var(--blue)} .keyword.struct,.keyword.type {color:var(--teal)} .keyword.field,.keyword.var {color:var(--gold)}
+.keyword.func {color:var(--mint)} .keyword.method {color:var(--rose)}
+.badge {margin-left:5px;margin-right:0;color:var(--muted);background:var(--soft)}
+.badge.cross-subsystem {color:var(--rose)} .badge.cross-type {color:var(--gold)} .badge.internal,.badge.pure,.badge.argless {color:var(--mint)}
+.symbol,code {font:650 .91em ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--blue);overflow-wrap:anywhere}
+code {background:var(--soft);padding:1px 3px;border-radius:3px}
+.file-group {margin:0 0 13px}
+.file-card,.symbol-card {padding:9px 12px;margin-top:6px;scroll-margin-top:110px}
+.file-card {background:var(--soft);border-left:3px solid var(--accent);padding:12px}
+.file-card p,.symbol-card p {font-size:13px;margin-top:5px}
+.symbol-card {border-left:2px solid var(--border)}
+.symbol-card:target,.file-card:target {border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.symbol-card .signature {margin-top:4px}
+.calls {list-style:none;display:flex;flex-wrap:wrap;gap:3px 8px;margin:5px 0 0;padding:0}
+.calls li {font-size:12px}
+.table-wrap {max-width:100%;overflow:auto;border-radius:8px;border:1px solid var(--border);margin-top:8px}
+table {width:100%;border-collapse:collapse;font-size:13px}
+th,td {text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--border)}
+th {font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);background:var(--soft)}
+td:first-child {min-width:7ch}
+tbody tr:nth-child(even) {background:var(--soft)}
+tbody tr:last-child td {border-bottom:0}
+mark {background:var(--gold);color:var(--bg);border-radius:3px}
+pre {overflow:auto;background:var(--soft);border:1px solid var(--border);border-radius:8px;padding:12px}
+pre code {padding:0;background:transparent;color:inherit}
+.diagram {margin:0;text-align:center}
+.diagram svg {max-width:100%;height:auto}
+[hidden] {display:none!important}
+aside {border-left:3px solid var(--teal);padding:7px 12px;background:var(--soft);margin-top:12px}
+@media(max-width:620px) {.controls{grid-template-columns:1fr 1fr}.controls button{grid-column:span 2}.index{columns:1}.badge{white-space:normal}.file-card,.symbol-card{scroll-margin-top:155px}}
+@media print {:root{color-scheme:light;--bg:white;--panel:white;--soft:#eef1f6;--text:#182231;--muted:#354254;--blue:#15447a;--border:#a5b3c4;--accent:#444e90}.toolbar,button{display:none}.panel,.symbol-card{break-inside:avoid}main{padding:0}}
+</style>
+</head>
+<body>
+<main>
+<header class="hero">
+<h1>Canvas, editable edges and docked Properties</h1>
+<p>Pan a signed camera, focus spatial routes, and edit diagram properties through the shared form and transaction path.</p>
+<nav aria-label="Sections"><a href="#index">Symbol Index</a><a href="#flow">Interaction flow</a><a href="#matrix">Crossings</a><a href="#checks">Verification</a></nav>
+</header>
+<section id="index">
+<h2>Symbol Index</h2>
+<div class="index">
+<div class="index-group"><h3><span class="keyword file">file</span>workspace/viewport.go</h3><ul><li><span class="keyword struct">struct</span>Viewport<ul>
+<li><a href="#center"><span class="keyword field">field</span>needsCenter</a></li>
+<li><a href="#center"><span class="keyword method">method</span>Center / CenterSelection</a></li>
+<li><a href="#viewport"><span class="keyword method">method</span>PanBy / Pan / Reveal / Reconcile</a></li>
+</ul></li></ul></div>
+<div class="index-group"><h3><span class="keyword file">file</span>presentation/page.go</h3><ul><li><span class="keyword struct">struct</span>Page<ul>
+<li><a href="#page"><span class="keyword method">method</span>Facts / body / fill</a></li>
+</ul></li><li><a href="#properties"><span class="keyword func">func</span>NewProperties</a></li></ul></div>
+<div class="index-group"><h3><span class="keyword file">file</span>canvas/scene.go</h3><ul><li><span class="keyword struct">struct</span>Scene<ul>
+<li><a href="#scene"><span class="keyword method">method</span>Route / RouteBounds</a></li>
+</ul></li><li><a href="#routing"><span class="keyword func">func</span>borderPort</a> <a href="#routing"><span class="keyword file">file</span>routing.go</a></li><li><a href="#paint"><span class="keyword method">method</span>Painter.paintRoutes</a></li></ul></div>
+<div class="index-group"><h3><span class="keyword file">file</span>terminal/transport.go</h3><ul><li><span class="keyword struct">struct</span>Transport<ul>
+<li><a href="#transport"><span class="keyword method">method</span>ConfigureModifierTaps</a></li>
+</ul></li><li><span class="keyword struct">struct</span>model<ul><li><a href="#transport"><span class="keyword method">method</span>View / Update</a></li></ul></li></ul></div>
+<div class="index-group"><h3><span class="keyword file">file</span>catalog/data/</h3><ul>
+<li><a href="#catalog">settings.json · keys.json · verbs.json · workspace.json</a></li>
+<li><a href="#properties">views.json · properties.json</a></li>
+<li><a href="#codec">formats · Mermaid and JSONC codecs</a></li>
+</ul></div>
+</div>
+</section>
+<section id="flow"><h2>Interaction flow</h2>
+<figure class="diagram">
+<svg aria-label="Native input flows through the keymap, workspace, transactions, snapshot, presenters and codecs" id="my-svg" width="100%" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" class="flowchart" style="max-width: 1512px; background-color: transparent;" viewBox="4 4 1512 256" role="graphics-document document" aria-roledescription="flowchart-v2"><style>#my-svg{font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:16px;fill:#ccc;}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#my-svg .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#my-svg .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#my-svg .error-icon{fill:#a44141;}#my-svg .error-text{fill:#ddd;stroke:#ddd;}#my-svg .edge-thickness-normal{stroke-width:1px;}#my-svg .edge-thickness-thick{stroke-width:3.5px;}#my-svg .edge-pattern-solid{stroke-dasharray:0;}#my-svg .edge-thickness-invisible{stroke-width:0;fill:none;}#my-svg .edge-pattern-dashed{stroke-dasharray:3;}#my-svg .edge-pattern-dotted{stroke-dasharray:2;}#my-svg .marker{fill:lightgrey;stroke:lightgrey;}#my-svg .marker.cross{stroke:lightgrey;}#my-svg svg{font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:16px;}#my-svg p{margin:0;}#my-svg .label{font-family:"trebuchet ms",verdana,arial,sans-serif;color:#ccc;}#my-svg .cluster-label text{fill:#F9FFFE;}#my-svg .cluster-label span{color:#F9FFFE;}#my-svg .cluster-label span p{background-color:transparent;}#my-svg .label text,#my-svg span{fill:#ccc;color:#ccc;}#my-svg .node rect,#my-svg .node circle,#my-svg .node ellipse,#my-svg .node polygon,#my-svg .node path{fill:#1f2020;stroke:#ccc;stroke-width:1px;}#my-svg .rough-node .label text,#my-svg .node .label text,#my-svg .image-shape .label,#my-svg .icon-shape .label{text-anchor:middle;}#my-svg .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#my-svg .rough-node .label,#my-svg .node .label,#my-svg .image-shape .label,#my-svg .icon-shape .label{text-align:center;}#my-svg .node.clickable{cursor:pointer;}#my-svg .root .anchor path{fill:lightgrey!important;stroke-width:0;stroke:lightgrey;}#my-svg .arrowheadPath{fill:lightgrey;}#my-svg .edgePaths .path{stroke:lightgrey;stroke-width:1px;}#my-svg .flowchart-link{stroke:lightgrey;fill:none;}#my-svg .edgeLabel{background-color:hsl(0, 0%, 34.4117647059%);text-align:center;}#my-svg .edgeLabel p{background-color:hsl(0, 0%, 34.4117647059%);}#my-svg .edgeLabel rect{opacity:0.5;background-color:hsl(0, 0%, 34.4117647059%);fill:hsl(0, 0%, 34.4117647059%);}#my-svg .labelBkg{background-color:rgba(87.75, 87.75, 87.75, 0.5);}#my-svg .cluster rect{fill:hsl(180, 1.5873015873%, 28.3529411765%);stroke:rgba(255, 255, 255, 0.25);stroke-width:1px;}#my-svg .cluster text{fill:#F9FFFE;}#my-svg .cluster span{color:#F9FFFE;}#my-svg .node .collapsed-indicator{fill:rgba(255, 255, 255, 0.25);stroke:none;opacity:0.6;}#my-svg .node .collapsed-separator{stroke:rgba(255, 255, 255, 0.25);stroke-width:0.75px;}#my-svg div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:12px;background:hsl(20, 1.5873015873%, 12.3529411765%);border:1px solid rgba(255, 255, 255, 0.25);border-radius:2px;pointer-events:none;z-index:100;}#my-svg .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#ccc;}#my-svg rect.text{fill:none;stroke-width:0;}#my-svg .icon-shape,#my-svg .image-shape{background-color:hsl(0, 0%, 34.4117647059%);text-align:center;}#my-svg .icon-shape p,#my-svg .image-shape p{background-color:hsl(0, 0%, 34.4117647059%);padding:2px;}#my-svg .icon-shape .label rect,#my-svg .image-shape .label rect{opacity:0.5;background-color:hsl(0, 0%, 34.4117647059%);fill:hsl(0, 0%, 34.4117647059%);}#my-svg .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#my-svg .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#my-svg .node .neo-node{stroke:#ccc;}#my-svg [data-look="neo"].node rect,#my-svg [data-look="neo"].cluster rect,#my-svg [data-look="neo"].node polygon{stroke:url(#my-svg-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#my-svg [data-look="neo"].swimlane.cluster rect{filter:none;}#my-svg [data-look="neo"].node path{stroke:url(#my-svg-gradient);stroke-width:1px;}#my-svg [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#my-svg [data-look="neo"].node .neo-line path{stroke:#ccc;filter:none;}#my-svg [data-look="neo"].node circle{stroke:url(#my-svg-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#my-svg [data-look="neo"].node circle .state-start{fill:#000000;}#my-svg [data-look="neo"].icon-shape .icon{fill:url(#my-svg-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#my-svg [data-look="neo"].icon-shape .icon-neo path{stroke:url(#my-svg-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#my-svg :root{--mermaid-font-family:"trebuchet ms",verdana,arial,sans-serif;}</style><g><marker id="my-svg_flowchart-v2-pointEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker id="my-svg_flowchart-v2-pointStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 5 L 10 10 L 10 0 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker id="my-svg_flowchart-v2-pointEnd-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="11.5" refY="7" markerUnits="userSpaceOnUse" markerWidth="10.5" markerHeight="14" orient="auto"><path d="M 0 0 L 11.5 7 L 0 14 z" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker id="my-svg_flowchart-v2-pointStart-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="1" refY="7" markerUnits="userSpaceOnUse" markerWidth="11.5" markerHeight="14" orient="auto"><polygon points="0,7 11.5,14 11.5,0" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker id="my-svg_flowchart-v2-circleEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="11" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker id="my-svg_flowchart-v2-circleStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker id="my-svg_flowchart-v2-circleEnd-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refY="5" refX="12.25" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker id="my-svg_flowchart-v2-circleStart-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-2" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker id="my-svg_flowchart-v2-crossEnd" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="12" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"/></marker><marker id="my-svg_flowchart-v2-crossStart" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="-1" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"/></marker><marker id="my-svg_flowchart-v2-crossEnd-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="17.7" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5;"/></marker><marker id="my-svg_flowchart-v2-crossStart-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="-3.5" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5; stroke-dasharray: 1, 0;"/></marker><g class="root"><g class="clusters"/><g class="edges edgePaths"><path d="M164,110L200,110" id="my-svg-L_Input_Terminal_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style="stroke-dasharray: 0 0 32 4; stroke-dashoffset: 0;;" data-edge="true" data-et="edge" data-id="L_Input_Terminal_0" data-points="W3sieCI6MTY0LCJ5IjoxMTB9LHsieCI6MjA0LCJ5IjoxMTB9XQ==" data-look="neo" marker-end="url(#my-svg_flowchart-v2-pointEnd-margin)"/><path d="M356,110L368.9289321881345,110Q376,110 376,117.07106781186548L376,144.26226552146787Q376,151.33333333333334 383.0710678118655,151.33333333333334L392,151.33333333333334" id="my-svg-L_Terminal_Shell_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style="stroke-dasharray: 0 0 68.00505828857422 4; stroke-dashoffset: 0;;" data-edge="true" data-et="edge" data-id="L_Terminal_Shell_0" data-points="W3sieCI6MzU2LCJ5IjoxMTB9LHsieCI6Mzc2LCJ5IjoxMTB9LHsieCI6Mzc2LCJ5IjoxNTEuMzMzMzMzMzMzMzMzMzR9LHsieCI6Mzk2LCJ5IjoxNTEuMzMzMzMzMzMzMzMzMzR9XQ==" data-look="neo" marker-end="url(#my-svg_flowchart-v2-pointEnd-margin)"/><path d="M356,210L368.9289321881345,210Q376,210 376,202.92893218813452L376,175.73773447853216Q376,168.66666666666669 383.0710678118655,168.66666666666669L392,168.66666666666669" id="my-svg-L_Catalog_Shell_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style="stroke-dasharray: 0 0 68.00505065917969 4; stroke-dashoffset: 0;;" data-edge="true" data-et="edge" data-id="L_Catalog_Shell_0" data-points="W3sieCI6MzU2LCJ5IjoyMTB9LHsieCI6Mzc2LCJ5IjoyMTB9LHsieCI6Mzc2LCJ5IjoxNjguNjY2NjY2NjY2NjY2Njl9LHsieCI6Mzk2LCJ5IjoxNjguNjY2NjY2NjY2NjY2Njl9XQ==" data-look="neo" marker-end="url(#my-svg_flowchart-v2-pointEnd-margin)"/><path d="M548,160L584,160" id="my-svg-L_Shell_Session_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style="stroke-dasharray: 0 0 32 4; stroke-dashoffset: 0;;" data-edge="true" data-et="edge" data-id="L_Shell_Session_0" data-points="W3sieCI6NTQ4LCJ5IjoxNjB9LHsieCI6NTg4LCJ5IjoxNjB9XQ==" data-look="neo" marker-end="url(#my-svg_flowchart-v2-pointEnd-margin)"/><path d="M740,160L776,160" id="my-svg-L_Session_Transaction_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style="stroke-dasharray: 0 0 32 4; stroke-dashoffset: 0;;" data-edge="true" data-et="edge" data-id="L_Session_Transaction_0" data-points="W3sieCI6NzQwLCJ5IjoxNjB9LHsieCI6NzgwLCJ5IjoxNjB9XQ==" data-look="neo" marker-end="url(#my-svg_flowchart-v2-pointEnd-margin)"/><path d="M932,160L968,160" id="my-svg-L_Transaction_Buffer_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style="stroke-dasharray: 0 0 32 4; stroke-dashoffset: 0;;" data-edge="true" data-et="edge" data-id="L_Transaction_Buffer_0" data-points="W3sieCI6OTMyLCJ5IjoxNjB9LHsieCI6OTcyLCJ5IjoxNjB9XQ==" data-look="neo" marker-end="url(#my-svg_flowchart-v2-pointEnd-margin)"/><path d="M1124,151.33333333333334L1136.9289321881345,151.33333333333334Q1144,151.33333333333334 1144,144.26226552146787L1144,111.07106781186548Q1144,104 1151.0710678118655,104L1160,104" id="my-svg-L_Buffer_Snapshot_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style="stroke-dasharray: 0 0 74.0050277709961 4; stroke-dashoffset: 0;;" data-edge="true" data-et="edge" data-id="L_Buffer_Snapshot_0" data-points="W3sieCI6MTEyNCwieSI6MTUxLjMzMzMzMzMzMzMzMzM0fSx7IngiOjExNDQsInkiOjE1MS4zMzMzMzMzMzMzMzMzNH0seyJ4IjoxMTQ0LCJ5IjoxMDR9LHsieCI6MTE2NCwieSI6MTA0fV0=" data-look="neo" marker-end="url(#my-svg_flowchart-v2-pointEnd-margin)"/><path d="M1316,95.33333333333334L1328.9289321881345,95.33333333333334Q1336,95.33333333333334 1336,88.26226552146787L1336,55.071067811865476Q1336,48 1343.0710678118655,48L1352,48" id="my-svg-L_Snapshot_Form_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style="stroke-dasharray: 0 0 74.00505065917969 4; stroke-dashoffset: 0;;" data-edge="true" data-et="edge" data-id="L_Snapshot_Form_0" data-points="W3sieCI6MTMxNiwieSI6OTUuMzMzMzMzMzMzMzMzMzR9LHsieCI6MTMzNiwieSI6OTUuMzMzMzMzMzMzMzMzMzR9LHsieCI6MTMzNiwieSI6NDh9LHsieCI6MTM1NiwieSI6NDh9XQ==" data-look="neo" marker-end="url(#my-svg_flowchart-v2-pointEnd-margin)"/><path d="M1316,112.66666666666667L1328.9289321881345,112.66666666666667Q1336,112.66666666666667 1336,119.73773447853215L1336,152.92893218813452Q1336,160 1343.0710678118655,160L1352,160" id="my-svg-L_Snapshot_Canvas_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style="stroke-dasharray: 0 0 74.00504302978516 4; stroke-dashoffset: 0;;" data-edge="true" data-et="edge" data-id="L_Snapshot_Canvas_0" data-points="W3sieCI6MTMxNiwieSI6MTEyLjY2NjY2NjY2NjY2NjY3fSx7IngiOjEzMzYsInkiOjExMi42NjY2NjY2NjY2NjY2N30seyJ4IjoxMzM2LCJ5IjoxNjB9LHsieCI6MTM1NiwieSI6MTYwfV0=" data-look="neo" marker-end="url(#my-svg_flowchart-v2-pointEnd-margin)"/><path d="M1124,168.66666666666669L1136.9289321881345,168.66666666666669Q1144,168.66666666666669 1144,175.73773447853216L1144,208.92893218813452Q1144,216 1151.0710678118655,216L1160,216" id="my-svg-L_Buffer_Formats_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style="stroke-dasharray: 0 0 74.0050277709961 4; stroke-dashoffset: 0;;" data-edge="true" data-et="edge" data-id="L_Buffer_Formats_0" data-points="W3sieCI6MTEyNCwieSI6MTY4LjY2NjY2NjY2NjY2NjY5fSx7IngiOjExNDQsInkiOjE2OC42NjY2NjY2NjY2NjY2OX0seyJ4IjoxMTQ0LCJ5IjoyMTZ9LHsieCI6MTE2NCwieSI6MjE2fV0=" data-look="neo" marker-end="url(#my-svg_flowchart-v2-pointEnd-margin)"/></g><g class="edgeLabels"/><g class="nodes"><g class="node default" id="my-svg-flowchart-Input-0" data-look="neo" transform="translate(88, 110)"><rect class="basic label-container" style="" x="-76" y="-36" width="152" height="72"/><g class="label" style="" transform="translate(-60, -24)"><rect/><foreignObject width="120" height="48"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 120px; text-align: center; width: 120px;"><span class="nodeLabel"><p>Keyboard or pane</p></span></div></foreignObject></g></g><g class="node default" id="my-svg-flowchart-Terminal-1" data-look="neo" transform="translate(280, 110)"><rect class="basic label-container" style="" x="-76" y="-36" width="152" height="72"/><g class="label" style="" transform="translate(-60, -24)"><rect/><foreignObject width="120" height="48"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 120px; text-align: center; width: 120px;"><span class="nodeLabel"><p>Terminal adapter</p></span></div></foreignObject></g></g><g class="node default" id="my-svg-flowchart-Shell-3" data-look="neo" transform="translate(472, 160)"><rect class="basic label-container" style="" x="-76" y="-36" width="152" height="72"/><g class="label" style="" transform="translate(-60, -24)"><rect/><foreignObject width="120" height="48"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 120px; text-align: center; width: 120px;"><span class="nodeLabel"><p>Ochazuke shell and keymap</p></span></div></foreignObject></g></g><g class="node default" id="my-svg-flowchart-Catalog-4" data-look="neo" transform="translate(280, 210)"><rect class="basic label-container" style="" x="-76" y="-24" width="152" height="48"/><g class="label" style="" transform="translate(-60, -12)"><rect/><foreignObject width="120" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: nowrap; line-height: 1.5; max-width: 120px; text-align: center; width: 120px;"><span class="nodeLabel"><p>Catalog JSON</p></span></div></foreignObject></g></g><g class="node default" id="my-svg-flowchart-Session-7" data-look="neo" transform="translate(664, 160)"><rect class="basic label-container" style="" x="-76" y="-36" width="152" height="72"/><g class="label" style="" transform="translate(-60, -24)"><rect/><foreignObject width="120" height="48"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 120px; text-align: center; width: 120px;"><span class="nodeLabel"><p>Workspace session</p></span></div></foreignObject></g></g><g class="node default" id="my-svg-flowchart-Transaction-9" data-look="neo" transform="translate(856, 160)"><rect class="basic label-container" style="" x="-76" y="-36" width="152" height="72"/><g class="label" style="" transform="translate(-60, -24)"><rect/><foreignObject width="120" height="48"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 120px; text-align: center; width: 120px;"><span class="nodeLabel"><p>Diagram transaction</p></span></div></foreignObject></g></g><g class="node default" id="my-svg-flowchart-Buffer-11" data-look="neo" transform="translate(1048, 160)"><rect class="basic label-container" style="" x="-76" y="-36" width="152" height="72"/><g class="label" style="" transform="translate(-60, -24)"><rect/><foreignObject width="120" height="48"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 120px; text-align: center; width: 120px;"><span class="nodeLabel"><p>Buffer and history</p></span></div></foreignObject></g></g><g class="node default" id="my-svg-flowchart-Snapshot-13" data-look="neo" transform="translate(1240, 104)"><rect class="basic label-container" style="" x="-76" y="-36" width="152" height="72"/><g class="label" style="" transform="translate(-60, -24)"><rect/><foreignObject width="120" height="48"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 120px; text-align: center; width: 120px;"><span class="nodeLabel"><p>Published snapshot</p></span></div></foreignObject></g></g><g class="node default" id="my-svg-flowchart-Form-15" data-look="neo" transform="translate(1432, 48)"><rect class="basic label-container" style="" x="-76" y="-36" width="152" height="72"/><g class="label" style="" transform="translate(-60, -24)"><rect/><foreignObject width="120" height="48"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 120px; text-align: center; width: 120px;"><span class="nodeLabel"><p>Properties presenter</p></span></div></foreignObject></g></g><g class="node default" id="my-svg-flowchart-Canvas-17" data-look="neo" transform="translate(1432, 160)"><rect class="basic label-container" style="" x="-76" y="-36" width="152" height="72"/><g class="label" style="" transform="translate(-60, -24)"><rect/><foreignObject width="120" height="48"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 120px; text-align: center; width: 120px;"><span class="nodeLabel"><p>Canvas scene and painter</p></span></div></foreignObject></g></g><g class="node default" id="my-svg-flowchart-Formats-19" data-look="neo" transform="translate(1240, 216)"><rect class="basic label-container" style="" x="-76" y="-36" width="152" height="72"/><g class="label" style="" transform="translate(-60, -24)"><rect/><foreignObject width="120" height="48"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 120px; text-align: center; width: 120px;"><span class="nodeLabel"><p>Mermaid and JSONC codecs</p></span></div></foreignObject></g></g></g></g></g><defs><filter id="my-svg-drop-shadow" height="130%" width="130%"><feDropShadow dx="4" dy="4" stdDeviation="0" flood-opacity="0.06" flood-color="#FFFFFF"/></filter></defs><defs><filter id="my-svg-drop-shadow-small" height="150%" width="150%"><feDropShadow dx="2" dy="2" stdDeviation="0" flood-opacity="0.06" flood-color="#FFFFFF"/></filter></defs><linearGradient id="my-svg-gradient" gradientUnits="objectBoundingBox" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#cccccc" stop-opacity="1"/><stop offset="100%" stop-color="hsl(180, 0%, 18.3529411765%)" stop-opacity="1"/></linearGradient></svg>
+</figure>
+<div class="toolbar"><div class="controls"><label>Filter cards <input type="search" id="filter"></label><label>Highlight text <input type="search" id="highlight"></label><button id="cross" aria-pressed="false" type="button">Cross-boundary only</button></div></div>
+<article id="center" class="symbol-card" data-cross><h3>Viewport.Center / CenterSelection <span class="badge cross-subsystem">CROSS-SUBSYSTEM</span></h3>
+<p>Subtract half the measured canvas inner size from the target bounds' integer center. The diagram target is the full scene. The selection target is the selected box or route. The deferred flag consumes the request once positive measurements arrive. Startup and level switches request diagram centering.</p>
+<p><span class="badge cross-subsystem">CROSS-SUBSYSTEM</span> Scene.Bounds / RouteBounds, Geometry.Bounds. <span class="badge internal">INTERNAL</span> Viewport centering calculation.</p></article>
+<article id="viewport" class="symbol-card" data-cross><h3>Viewport.PanBy / Pan / Reveal / Reconcile <span class="badge cross-subsystem">CROSS-SUBSYSTEM</span></h3>
+<p><code>canvas.infinitePan</code> enables signed camera origins by default. Reveal moves the fewest cells needed on each axis. Reconcile preserves manual pan. Turning the setting off restores bounded scrolling.</p>
+<p><span class="badge internal">INTERNAL</span> Viewport position and measurement queries. <span class="badge cross-subsystem">CROSS-SUBSYSTEM</span> Scene and Geometry bounds, ScrollClamp for bounded scrolling.</p></article>
+<article id="page" class="symbol-card"><h3>Page.Facts / body / fill <span class="badge pure">PURE</span></h3>
+<p>Project <code>showProperties</code> and <code>selectedKind</code>. Compose the configured right-hand split around the canvas/raw center with Outline on the left. Fill and title Properties from the current selection.</p>
+<p><span class="badge internal">INTERNAL</span> Page split and template methods, NewProperties. <span class="badge cross-type">CROSS-TYPE</span> Snapshot selection and property queries.</p></article>
+<article id="properties" class="symbol-card" data-cross><h3>NewProperties <span class="badge pure">PURE</span></h3>
+<p>Draw the same fields, enum choices and Add property rows in the dock and overlay. Dock editing publishes atomic transactions immediately for the diagram and raw source. Canvas selection is retained with the inactive theme role while focus is on the form.</p>
+<p><span class="badge cross-subsystem">CROSS-SUBSYSTEM</span> Catalog schemas, Diagram property inspection, native ViewNode. Workspace applies existing diagram edits through Buffer history.</p></article>
+<article id="scene" class="symbol-card"><h3>Scene.Route / RouteBounds <span class="badge pure">PURE</span></h3>
+<p>Bounds queries resolve a route by its stable ref. Include route cells in the rectangle using inclusive points and an exclusive outer edge.</p>
+<p><span class="badge internal">INTERNAL</span> Scene route lookup. <span class="badge cross-type">CROSS-TYPE</span> Route points and bounds.</p></article>
+<article id="routing" class="symbol-card" data-cross><h3>borderPort and orthogonal routing <span class="badge pure">PURE</span></h3>
+<p>Honor requested sides before searching obstacle-free alternatives. Clamp port offsets to the box perimeter. Shift the intermediate path using the bend offset. Carry arrow placement on the route.</p>
+<p><span class="badge internal">INTERNAL</span> Route and obstacle calculations. <span class="badge cross-subsystem">CROSS-SUBSYSTEM</span> Generic values Link, Rect and Point inputs.</p></article>
+<article id="paint" class="symbol-card"><h3>Painter.paintRoutes <span class="badge pure">PURE</span></h3>
+<p>Paint ordinary routes before the selected route. Give the selected strokes, heads and label the focus or inactive role. Apply clipping for any signed camera origin.</p>
+<p><span class="badge internal">INTERNAL</span> Painter.selectionRole and stroke drawing. <span class="badge cross-type">CROSS-TYPE</span> Scene route and Window visible queries.</p></article>
+<article id="codec" class="symbol-card" data-cross><h3>Mermaid and JSONC codecs <span class="badge pure">PURE</span></h3>
+<p>Use standard Mermaid link tokens for end, both and no markers. Source-only edges reverse the emitted endpoints and include a property directive recording the logical <code>from</code>, <code>to</code> and <code>arrows=start</code>. Keep explicit layout properties in directives and JSONC.</p>
+<p><span class="badge internal">INTERNAL</span> Format token and directive parsing. <span class="badge cross-subsystem">CROSS-SUBSYSTEM</span> Diagram and entity properties.</p>
+<p><a href="https://github.com/mermaid-js/mermaid/issues/6402">Mermaid flowchart reverse-arrow issue</a></p></article>
+<article id="transport" class="symbol-card" data-cross><h3>Transport and model <span class="badge cross-subsystem">CROSS-SUBSYSTEM</span></h3>
+<p>Request Kitty key and event reporting. A clean press and release sequence yields an Alt or Ctrl double-tap semantic key within the configured interval. Chords and repeats retain their normal key handling.</p>
+<p><span class="badge cross-type">CROSS-TYPE</span> Transport.ConfigureModifierTaps calls model.configureModifierTaps. model.Update calls modifierTaps.translate, which calls its press and release methods. <span class="badge cross-subsystem">CROSS-SUBSYSTEM</span> model.View calls Shell.View and sets Bubble Tea keyboard enhancements. model.Update timestamps incoming events and calls Shell.Update with the translated event.</p></article>
+<article id="catalog" class="symbol-card"><h3>Modes, settings and bindings</h3>
+<p>Keep the keyboard fallbacks <kbd>m</kbd> and <kbd>g p</kbd> alongside semantic modifier events. All mode, magnitude, focus and kind guards resolve through Catalog and Ochazuke. Keep page navigation on square brackets.</p></article>
+</section>
+<section id="matrix"><h2>Boundary Crossings Matrix</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>From</th><th>To</th><th>Contract</th></tr></thead>
+<tbody>
+<tr><td>Workspace engine</td><td>Terminal adapter</td><td>Input interval callback</td></tr>
+<tr><td>Terminal adapter</td><td>Ochazuke shell</td><td>Canonical key events</td></tr>
+<tr><td>Workspace</td><td>Canvas</td><td>Scene and route bounds</td></tr>
+<tr><td>Workspace</td><td>Documents</td><td>Transactions and history</td></tr>
+<tr><td>Presentation</td><td>Catalog</td><td>Schema and view definitions</td></tr>
+<tr><td>Presentation</td><td>Canvas</td><td>Scene and painter</td></tr>
+<tr><td>Formats</td><td>Diagrams</td><td>Immutable entities</td></tr>
+</tbody>
+</table></div>
+</section>
+<section id="checks"><h2>Verification</h2><ul>
+<li>Check signed panning, bounded opt-out, deferred centering and selected-route centering.</li>
+<li>Check live edits and undo from dock and canvas, focus, labels and overlapping routes.</li>
+<li>Round-trip arrow combinations and layout adjustments through both codecs.</li>
+<li>Check clean double taps, interrupted chords, repeats, mode exits and magnitude keys.</li>
+</ul></section>
+</main>
+<script>
+const cards = [...document.querySelectorAll(".symbol-card")];
+const filter = document.querySelector("#filter");
+const highlight = document.querySelector("#highlight");
+const cross = document.querySelector("#cross");
+function filterCards() {
+  const query = filter.value.toLowerCase().trim();
+  for (const card of cards) {
+    card.hidden = (cross.getAttribute("aria-pressed") === "true" && !card.hasAttribute("data-cross")) ||
+      !card.textContent.toLowerCase().includes(query);
+  }
+}
+function highlightCards() {
+  for (const mark of document.querySelectorAll(".symbol-card mark")) {
+    const parent = mark.parentNode;
+    mark.replaceWith(document.createTextNode(mark.textContent));
+    parent.normalize();
+  }
+  const query = highlight.value.toLowerCase().trim();
+  if (!query) return;
+  for (const card of cards) {
+    const walker = document.createTreeWalker(card, NodeFilter.SHOW_TEXT);
+    const matches = [];
+    while (walker.nextNode()) {
+      if (walker.currentNode.textContent.toLowerCase().includes(query)) matches.push(walker.currentNode);
+    }
+    for (const node of matches) {
+      const start = node.textContent.toLowerCase().indexOf(query);
+      const end = node.splitText(start);
+      end.splitText(query.length);
+      const mark = document.createElement("mark");
+      end.replaceWith(mark);
+      mark.append(end);
+    }
+  }
+}
+filter.addEventListener("input", filterCards);
+highlight.addEventListener("input", highlightCards);
+cross.addEventListener("click", () => {
+  cross.setAttribute("aria-pressed", cross.getAttribute("aria-pressed") !== "true");
+  filterCards();
+});
+</script>
+</body>
+</html>

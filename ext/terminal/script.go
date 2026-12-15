@@ -35,13 +35,9 @@ func (s *Script) key(key string) {
 		s.send(native)
 		return
 	}
-	prefix, tail, found := strings.Cut(key, "+")
-	if found && utf8.RuneCountInString(tail) == 1 {
-		if mod, ok := modifiers[prefix]; ok {
-			r, _ := utf8.DecodeRuneInString(tail)
-			s.send(tea.KeyPressMsg{Code: r, Mod: mod})
-			return
-		}
+	if r, mod, ok := modifiedRune(key); ok {
+		s.send(tea.KeyPressMsg{Code: r, Mod: mod})
+		return
 	}
 	for _, r := range key {
 		s.send(tea.KeyPressMsg{Code: r, Text: string(r)})
@@ -56,7 +52,23 @@ var namedKeys = map[string]tea.KeyPressMsg{
 	"up": {Code: tea.KeyUp}, "down": {Code: tea.KeyDown},
 }
 
-var modifiers = map[string]tea.KeyMod{"ctrl": tea.ModCtrl, "alt": tea.ModAlt}
+var modifiers = map[string]tea.KeyMod{"ctrl": tea.ModCtrl, "alt": tea.ModAlt, "shift": tea.ModShift}
+
+func modifiedRune(key string) (rune, tea.KeyMod, bool) {
+	var mods tea.KeyMod
+	for prefix, rest, ok := strings.Cut(key, "+"); ok; prefix, rest, ok = strings.Cut(key, "+") {
+		mod, known := modifiers[prefix]
+		if !known {
+			return 0, 0, false
+		}
+		mods |= mod
+		if r, size := utf8.DecodeRuneInString(rest); size > 0 && size == len(rest) {
+			return r, mods, true
+		}
+		key = rest
+	}
+	return 0, 0, false
+}
 
 func (s *Script) send(msg tea.Msg) {
 	_, cmd := s.model.Update(msg)

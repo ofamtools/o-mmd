@@ -68,6 +68,14 @@ func (s Scene) Route(ref values.Ref) (Route, bool) {
 	return Route{}, false
 }
 
+// RouteBounds includes the cells occupied by both the polyline and its label.
+func (s Scene) RouteBounds(ref values.Ref) (values.Rect, bool) {
+	if route, ok := s.Route(ref); ok && route.hasPoints() {
+		return route.bounds(s.textMetrics()), true
+	}
+	return values.Rect{}, false
+}
+
 func (s Scene) FirstID() (values.Ref, bool) {
 	if s.itemCount == 0 {
 		return values.Ref{}, false
@@ -76,13 +84,16 @@ func (s Scene) FirstID() (values.Ref, bool) {
 }
 
 func (s Scene) Neighbor(from values.Ref, dir values.Direction) (values.Ref, bool) {
-	box, ok := s.Box(from)
+	bounds, ok := s.RouteBounds(from)
+	if box, boxed := s.Box(from); boxed {
+		bounds, ok = box.Rect(), true
+	}
 	if !ok {
 		return values.Ref{}, false
 	}
 	var best values.Ref
 	score := math.Inf(1)
-	center := box.Rect().Center()
+	center := bounds.Center()
 	for _, candidate := range s.itemShapes() {
 		distance := neighborScore(center, candidate.bounds().Center(), dir)
 		if distance < score {

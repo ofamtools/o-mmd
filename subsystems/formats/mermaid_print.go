@@ -51,11 +51,26 @@ func (e edgeWire) formatLine(indent string, reg mermaidGrammar) string {
 			spec = newEdge("arrow", "-->", nil)
 		}
 	}
+	line, arrows := textValue(e.props, "lineStyle"), textValue(e.props, "arrows")
+	if line == "" {
+		line = spec.style()
+	}
+	if arrows == "" {
+		arrows = spec.arrowPlacement()
+	}
+	from, to := e.from, e.to
+	if arrows == "start" {
+		from, to = to, from
+		arrows = "end"
+	}
+	if appearance, found := reg.EdgeAppearance(line, arrows); found && (line != spec.style() || arrows != spec.arrowPlacement()) {
+		spec = appearance
+	}
 	if e.label == "" {
-		return fmt.Sprintf("%s%s %s %s", indent, e.from, spec.operator(), e.to)
+		return fmt.Sprintf("%s%s %s %s", indent, from, spec.operator(), to)
 	}
 	prefix, suffix := spec.pipe()
-	return fmt.Sprintf("%s%s %s%s%s %s", indent, e.from, prefix, formatEdgeLabel(e.label), suffix, e.to)
+	return fmt.Sprintf("%s%s %s%s%s %s", indent, from, prefix, formatEdgeLabel(e.label), suffix, to)
 }
 
 func writeClassDefs(b *strings.Builder, classes map[string]classWire) {
@@ -95,14 +110,24 @@ func (c classWire) stylePairs() []string {
 	return attrs
 }
 
-func formatPropLine(nodeID string, props map[string]any) string {
+func formatPropLine(id string, props map[string]any, leading ...string) string {
 	keys := make([]string, 0, len(props))
 	for k := range props {
-		keys = append(keys, k)
+		if !slices.Contains(leading, k) {
+			keys = append(keys, k)
+		}
 	}
 	slices.Sort(keys)
+	for i := len(leading) - 1; i >= 0; i-- {
+		if _, exists := props[leading[i]]; exists {
+			keys = append([]string{leading[i]}, keys...)
+		}
+	}
 	var b strings.Builder
-	fmt.Fprintf(&b, "%%%% @prop %s", nodeID)
+	if parsed, rest := scanIdentifier(id, 0); parsed == "" || rest != len(id) {
+		id = quoteMermaidString(id)
+	}
+	fmt.Fprintf(&b, "%%%% @prop %s", id)
 	for _, k := range keys {
 		b.WriteByte(' ')
 		b.WriteString(k)

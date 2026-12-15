@@ -90,3 +90,54 @@ func TestRouterUsesObstacleBoundariesForLargeOffsets(t *testing.T) {
 		t.Fatal("viewport height")
 	}
 }
+
+func TestRouteAttachmentsOffsetsAndSelectionGeometry(t *testing.T) {
+	a, b := itemRef("a"), itemRef("b")
+	edge := ref("link", "first")
+	chain := fixtureChain(right)
+	items := chain.Items()[:2]
+	link := values.NewLink(a, b, "dotted").WithRouting(values.NewLinkRouting("right", "left", -100, 100, 5, "both"))
+	scene := Layout(fixtureGraph(items, []values.Link{link}, nil, right).WithAnnotations(
+		NewAnnotations(values.Definitions{}, []values.Definition{row(edge, prop("label", "Relationship"))}, nil, nil)))
+	route, ok := scene.Route(edge)
+	if !ok || route.Arrows() != "both" {
+		t.Fatalf("route = %v, %t", route, ok)
+	}
+	assertRoute(t, scene, route, a, b)
+	points := route.Points()
+	from, to := points[0], points[len(points)-1]
+	first, last := fixtureBounds(scene, a), fixtureBounds(scene, b)
+	if from.X != first.Origin().X+first.Size().Width || from.Y != first.Origin().Y ||
+		to.X != last.Origin().X-1 || to.Y != last.Origin().Y+last.Size().Height-1 {
+		t.Fatalf("ports %v and %v miss requested box sides %v and %v", from, to, first, last)
+	}
+	bounds, ok := scene.RouteBounds(edge)
+	labelBounds := values.NewRect(route.Label(), textSize(fixtureMetrics{}, route.Text()))
+	if !ok || !inside(from, bounds) || !inside(to, bounds) || union(bounds, labelBounds) != bounds {
+		t.Fatalf("route bounds %v exclude endpoint or label %v", bounds, labelBounds)
+	}
+	if got, ok := scene.Neighbor(edge, "right"); !ok || got != b {
+		t.Fatalf("right of route = %v (%t), want %v", got, ok, b)
+	}
+}
+
+func TestBendOffsetSeparatesParallelLinks(t *testing.T) {
+	a, b := itemRef("a"), itemRef("b")
+	items := fixtureChain(right).Items()[:2]
+	link := values.NewLink(a, b, "solid")
+	routed := link.WithRouting(values.NewLinkRouting("auto", "auto", 0, 0, 3, "end"))
+	scene := Layout(fixtureGraph(items, []values.Link{link, routed}, nil, right))
+	routes := scene.Routes()
+	plain, nudged := routes[0].Points(), routes[1].Points()
+	assertRoute(t, scene, routes[1], a, b)
+	if plain[0] != nudged[0] || plain[len(plain)-1] != nudged[len(nudged)-1] {
+		t.Fatalf("bend changed endpoints: plain %v, nudged %v", plain, nudged)
+	}
+	for i := 1; i < len(nudged); i++ {
+		p, q := nudged[i-1], nudged[i]
+		if p.Y == plain[0].Y+3 && q.Y == p.Y && p.X != q.X {
+			return
+		}
+	}
+	t.Fatalf("route lacks shifted midsegment: %v, base %v", nudged, plain)
+}

@@ -14,7 +14,7 @@ import (
 func Outline(graph diagrams.Diagram) []ui.TreeNode {
 	children := make(map[values.Path][]diagrams.Entity)
 	for _, entity := range graph.Outline() {
-		if entity.Kind() == diagrams.KindNode {
+		if entity.Kind() == diagrams.KindNode || entity.Kind() == diagrams.KindEdge {
 			path := entity.Ref().Path()
 			children[path] = append(children[path], entity)
 		}
@@ -33,6 +33,14 @@ func outlineChildren(graph diagrams.Diagram, path values.Path, children map[valu
 	nodes := children[path]
 	rows := make([]ui.TreeNode, 0, len(nodes))
 	for _, node := range nodes {
+		if node.Kind() == diagrams.KindEdge {
+			ref := node.Ref()
+			fields := outlineFields(ref, ref.Path(), false)
+			fields["id"] = "edge:" + pathLabel(ref.Path()) + "/" + escapePathSegment(ref.ID())
+			fields["nodeId"] = ""
+			rows = append(rows, ui.TreeNode{Label: entityLabel(node), Icon: "↔", Fields: fields})
+			continue
+		}
 		child := node.ChildPath()
 		rows = append(rows, outlineRow(graph, node, outlineChildren(graph, child, children)))
 	}
@@ -109,11 +117,11 @@ func (p Page) outlineNode(focused bool) ui.ViewNode {
 func (p Page) initialOutline() ui.ViewNode {
 	rows := Outline(p.snapshot.Graph())
 	selection := p.snapshot.Selection()
-	target := selection.Path()
-	if ref, ok := selection.Entity(); ok && ref.Kind() == diagrams.KindNode {
-		target = target.Child(values.NewSegment(ref))
+	ref, _ := selection.Entity()
+	index, _, fields := outlineIndex(rows, ref, selection.Path())
+	if index < 0 {
+		index, _, fields = outlineIndex(rows, values.Ref{}, selection.Path())
 	}
-	index, _, fields := outlineIndex(rows, target)
 	offset, _ := p.snapshot.Geometry().Offset(localRef("pane", "outline"))
 	return ui.ViewNode{
 		Kind: ui.KindTree, Focusable: true, Facts: fields,
@@ -121,12 +129,14 @@ func (p Page) initialOutline() ui.ViewNode {
 	}
 }
 
-func outlineIndex(rows []ui.TreeNode, target values.Path) (index, count int, facts map[string]any) {
+func outlineIndex(rows []ui.TreeNode, selected values.Ref, target values.Path) (index, count int, facts map[string]any) {
 	for _, row := range rows {
-		if row.Fields["childPath"] == target {
+		ref, _ := row.Fields["ref"].(values.Ref)
+		atLevel := row.Fields["childPath"] == target && ref.Kind() != diagrams.KindEdge
+		if ref == selected || selected == (values.Ref{}) && atLevel {
 			return count, count + 1, row.Fields
 		}
-		if child, n, fields := outlineIndex(row.Children, target); child >= 0 {
+		if child, n, fields := outlineIndex(row.Children, selected, target); child >= 0 {
 			return count + child + 1, count + n + 1, fields
 		} else {
 			count += n + 1

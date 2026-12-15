@@ -124,8 +124,15 @@ func parseZoomFileDirective(rest string) (nodeID, linkPath string, err error) {
 func parsePropDirective(rest string) (string, map[string]any, error) {
 	s := strings.TrimSpace(rest)
 	id, pos := scanIdentifier(s, 0)
+	if strings.HasPrefix(s, `"`) {
+		var err error
+		id, pos, err = scanQuotedString(s, 0)
+		if err != nil {
+			return "", nil, err
+		}
+	}
 	if id == "" {
-		return "", nil, fmt.Errorf("@prop requires a node ID and key=value pairs")
+		return "", nil, fmt.Errorf("@prop requires an entity ID and key=value pairs")
 	}
 	props := make(map[string]any)
 	pos = skipSpaces(s, pos)

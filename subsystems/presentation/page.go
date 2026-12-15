@@ -46,11 +46,12 @@ func (p Page) Facts() map[string]any {
 	ref, hasSelection := selection.Entity()
 	selected, _ := p.snapshot.ActiveLevel().Entity(ref)
 	facts["hasSelection"] = hasSelection
+	facts["selectedKind"] = ref.Kind()
 	facts["canZoomIn"] = selected.CanZoomIn()
 	facts["canZoomOut"] = !selection.Path().IsRoot()
 	facts["zoomDepth"] = len(selection.Path().Segments())
 	facts["parseError"] = len(p.snapshot.Diagnostics()) > 0
-	for _, key := range [...]string{"splitView", "showOutline"} {
+	for _, key := range [...]string{"splitView", "showOutline", "showProperties"} {
 		facts[key] = preference(facts, p.snapshot.Definitions(), key)
 	}
 	if _, captured := facts["canUndo"]; !captured {
@@ -78,7 +79,7 @@ func (p Page) fill(root *ui.ViewNode, facts map[string]any) {
 		body.Children = []ui.ViewNode{p.body(facts)}
 	}
 	focus := p.snapshot.Page().Focused().ID()
-	for _, id := range [...]string{"canvas", "raw", "outline"} {
+	for _, id := range [...]string{"canvas", "raw", "outline", "properties"} {
 		if node := root.ByID(id); node != nil {
 			*node = composeWidget(*node, p.pane(id, focus, facts))
 		}
@@ -93,8 +94,11 @@ func (p Page) body(facts map[string]any) ui.ViewNode {
 	} else if facts["mode"] == "raw" {
 		center = p.template("raw")
 	}
+	if preference(facts, definitions, "showProperties") {
+		center = p.split("properties.split", "propertiesRatio", center, p.template("properties"))
+	}
 	if preference(facts, definitions, "showOutline") {
-		return p.split("main.split", "outlineRatio", p.template("outline"), center)
+		center = p.split("main.split", "outlineRatio", p.template("outline"), center)
 	}
 	return center
 }
@@ -105,6 +109,8 @@ func (p Page) pane(id, focus string, facts map[string]any) ui.ViewNode {
 		return p.canvasNode(id == focus)
 	case "outline":
 		return p.outlineNode(id == focus)
+	case "properties":
+		return p.dockedProperties()
 	default:
 		return p.rawNode(facts)
 	}
@@ -119,6 +125,9 @@ func (p Page) split(id, ratioKey string, children ...ui.ViewNode) ui.ViewNode {
 	node := p.template(id)
 	ratio := p.snapshot.Definitions().Settings().Float(ratioKey, node.Ratio)
 	if ratio > 0 && ratio < 1 {
+		if trailing, _ := node.Props["trailingRatio"].(bool); trailing {
+			ratio = 1 - ratio
+		}
 		node.Ratio = ratio
 	}
 	node.Children = children

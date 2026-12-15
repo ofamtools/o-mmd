@@ -169,3 +169,33 @@ func TestConnectorJunctionsCornersAndArrowStyles(t *testing.T) {
 		}
 	}
 }
+
+func TestSelectedLinkPaintsAboveOrdinaryStrokesArrowsAndLabels(t *testing.T) {
+	const focus, inactive, normal = "\x1b[33m", "\x1b[44m", "\x1b[37m"
+	selectedID := ref("link", "selected")
+	scene := newScene(right, nil, nil, nil, fixtureDefinitions(), fixtureMetrics{})
+	scene.bounds = rect(0, 0, 14, 7)
+	scene.routes = []Route{
+		{ref: selectedID, glyph: "thick", arrows: "both", text: "selected", label: values.Point{X: 3, Y: 2}, points: []values.Point{{X: 1, Y: 3}, {X: 9, Y: 3}}},
+		{glyph: "dotted", arrows: "none", text: "ordinary", label: values.Point{X: 3, Y: 2}, points: []values.Point{{X: 1, Y: 3}, {X: 9, Y: 3}, {X: 9, Y: 6}}},
+	}
+	window := NewWindow(scene.Bounds(), selectedID, map[string]string{"focus.border": focus, "selected.inactive": inactive, "canvas.edge": normal}, nil)
+	for _, test := range []struct {
+		focused bool
+		role    string
+	}{{true, focus}, {false, inactive}} {
+		view := strings.Join(Paint(scene, window, test.focused).Lines(), "\n")
+		for _, expected := range []string{test.role + "selected", test.role + "◀━━━━━━━▶", normal + "┆"} {
+			if !strings.Contains(view, expected) {
+				t.Fatalf("render missing %q: %q", expected, view)
+			}
+		}
+	}
+	for arrow, want := range map[string]string{"none": "━━━━━━━━━", "start": "◀━━━━━━━━", "end": "━━━━━━━━▶", "both": "◀━━━━━━━▶"} {
+		scene.routes[0].arrows = arrow
+		frame := Paint(scene, window, true)
+		if !strings.Contains(frame.Lines()[3], focus+want) {
+			t.Errorf("%s arrow placement: %q, want %q", arrow, frame.Lines()[3], want)
+		}
+	}
+}

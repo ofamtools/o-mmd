@@ -413,7 +413,7 @@
             "flex": 1
           },
           "props": {
-            "markdown": "# o-mmd — Modal Mermaid & C4-Zoom Editor\n\n## Spatial Navigation (Visual Canvas)\n- **h / j / k / l** — Move selection geometrically to neighbor node\n- **H / J / K / L** — Pan viewport; **0** re-centers diagram\n- **Alt+h/j/k/l** — Nudge selected node manual layout offset\n\n## C4 Hierarchical Zoom\n- **Enter** or **z i** — Zoom into selected node (creates inner graph if leaf)\n- **Backspace**, **z o**, or **-** — Zoom out to parent level\n- **g g** or **z 0** — Jump to Root level\n- **z p u** — Promote selected node up to parent level\n- **z t** — Toggle C4 Outline tree (**Enter** jumps, **h/l** fold/unfold)\n- **z p** / **z b** — Toggle boundary ports / child-count badges\n\n## Editing & Universal Property Inspector\n- **a** — Add node; **o** — Add node connected from selection\n- **c** — Connect selected node to target (**Enter** link, **Esc** cancel)\n- **C** — Cycle outgoing edge style (arrow, dotted, thick, open, bidirectional)\n- **i** — Quick inline label edit\n- **e / E** — Universal Property Inspector (every property editable, plus new custom props)\n- **s** — Cycle shape; **t** — Cycle C4 class (app, biz, dat); **D** — Cycle flow direction\n- **d d / x** — Delete node; **u / Ctrl+r** — Undo / Redo\n\n## Dual Modes, Split View & Export\n- **v** — Switch to Raw Source Vim editor (**Tab** / **g v** / **q** in Normal returns to Visual)\n- **V** — Toggle side-by-side Split View (live bidirectional sync!)\n- **T** — Cycle themes (c4-midnight, c4-paper, Ochazuke presets)\n- **Ctrl+s / W** — Save file; **X** — Export overlay; **:** — Command Palette"
+            "markdown": "# o-mmd — Modal Mermaid & C4-Zoom Editor\n\n## Spatial Navigation (Visual Canvas)\n- **h / j / k / l** — Move to a nearby node, including from a focused edge\n- **H / J / K / L** — Pan the viewport\n- **0** — Center the diagram; **z z** — Center the selection\n- **Ctrl+h/j/k/l** — Pan; add **Shift** for a larger step\n- **Alt+h/j/k/l** — Nudge the selected node or edge; add **Shift** for a larger step\n- **Alt+0** — Reset the selected node or edge offsets\n\n## Sticky Modes\n- **Double-tap Alt** or **m** — Toggle NUDGE; **Esc** exits\n- **Double-tap Ctrl** or **g p** — Toggle PAN; **Esc** exits\n- **h/j/k/l** moves; **Shift** increases the step in either mode\n- In NUDGE, **Alt** increases the nudge step, **Ctrl** pans, **0** resets offsets, and **n/N** cycles edges\n- In PAN, **Ctrl** increases the pan step, **0** centers the diagram, and **z z** centers the selection\n\n## C4 Hierarchical Zoom\n- **Enter** or **z i** — Zoom into selected node (creates inner graph if leaf)\n- **Backspace**, **z o**, or **-** — Zoom out to parent level\n- **g g** or **z 0** — Jump to Root level\n- **z p u** — Promote selected node up to parent level\n- **z t** — Toggle C4 Outline tree (**Enter** jumps, **h/l** fold/unfold)\n- **z p** / **z b** — Toggle boundary ports / child-count badges\n\n## Editing & Universal Property Inspector\n- **a** — Add node; **o** — Add node connected from selection\n- **c** — Connect selected node to target (**Enter** link, **Esc** cancel)\n- **n / N** — Focus an attached edge from a node, or cycle edges\n- **Enter** on an edge — Focus an endpoint\n- **s / S** on an edge — Cycle the source or target attachment side\n- **S** on a node — Cycle this node’s side for the active attached edge\n- **r / C** — Cycle arrows or style on the selected or active attached edge\n- **i** — Quick inline label edit\n- **e / E** — Universal Property Inspector (every property editable, plus new custom props)\n- **s** — Cycle shape; **t** — Cycle C4 class (app, biz, dat); **D** — Cycle flow direction\n- **d d / x** — Delete the selection; **u / Ctrl+r** — Undo / Redo\n\n## Docked Properties\n- **P** — Toggle Properties; **Tab / Shift+Tab** — Cycle panes\n- **j/k** — Navigate fields; **Space** — Toggle; **h/l** — Cycle choices\n- **Enter** — Edit or apply; **Esc** — Cancel editing or return to Canvas\n- **+ Add property** — Enter a name and value, using **Tab** between them\n- **u / Ctrl+r** — Undo or redo applied property edits\n\n## Dual Modes, Split View & Export\n- **v** — Switch to Raw Source Vim editor (**Tab** / **g v** / **q** in Normal returns to Visual)\n- **V** — Toggle side-by-side Split View (live bidirectional sync!)\n- **T** — Cycle themes (c4-midnight, c4-paper, Ochazuke presets)\n- **Ctrl+s / W** — Save file; **X** — Export overlay; **:** — Command Palette"
           }
         }
       }
@@ -468,7 +468,7 @@
             "name": "label",
             "type": "string",
             "required": true,
-            "description": "Node display label"
+            "description": "Entity display label"
           }
         ]
       }
@@ -520,6 +520,44 @@
           "output": "diagram-export.mmd",
           "depth": 0,
           "theme": ""
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "page",
+        "id": "properties"
+      },
+      "properties": {
+        "view": {
+          "id": "properties",
+          "kind": "form",
+          "scope": "properties",
+          "border": true,
+          "focusable": true,
+          "box": {
+            "flex": 1
+          },
+          "title": "Properties"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "page",
+        "id": "properties.split"
+      },
+      "properties": {
+        "view": {
+          "id": "properties.split",
+          "kind": "split",
+          "gap": 1,
+          "box": {
+            "flex": 1
+          },
+          "props": {
+            "trailingRatio": true
+          }
         }
       }
     }

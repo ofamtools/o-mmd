@@ -68,3 +68,18 @@ func (p Page) rawNode(facts map[string]any) ui.ViewNode {
 	}
 	return node
 }
+
+func (p Page) dockedProperties() ui.ViewNode {
+	target := p.snapshot.PropertyTarget()
+	node := NewProperties(p.snapshot, target).Compose(ui.ViewNode{Kind: ui.KindForm})
+	if widget, ok := p.snapshot.Native().Widget("properties"); ok {
+		widget.Ref = node.Ref
+		node = composeWidget(node, widget)
+	}
+	title := p.template("properties").Title
+	if kind := target.Kind(); kind != "" {
+		title += " · " + strings.ToUpper(kind[:1]) + kind[1:] + " " + target.ID()
+	}
+	node.Title = title
+	return node
+}

@@ -1,6 +1,7 @@
 package diagrams
 
 import (
+	"encoding/json"
 	"slices"
 	"strconv"
 
@@ -94,17 +95,6 @@ func (e Entity) Shape() string {
 	return e.level.shape(e.Class())
 }
 
-func (e Entity) EdgeKind() string {
-	if kind := e.properties.text("kind"); kind != "" || e.level == nil {
-		return kind
-	}
-	schema := e.level.schema()
-	if kind := schema.defaultText(KindEdge, "kind"); kind != "" {
-		return kind
-	}
-	return schema.first("edge-kind").Ref().ID()
-}
-
 func (e Entity) Offset() (int, int) {
 	return propertyInt(e.properties.value("offsetX")), propertyInt(e.properties.value("offsetY"))
 }
@@ -115,6 +105,9 @@ func propertyInt(value any) int {
 		return number
 	case float64:
 		return int(number)
+	case json.Number:
+		n, _ := strconv.Atoi(number.String())
+		return n
 	case string:
 		n, _ := strconv.Atoi(number)
 		return n
@@ -135,11 +128,7 @@ func (e Entity) project() cells {
 	case KindNode:
 		return props.merge([]values.Property{cell("shape", e.Shape()), cell("class", localRef(KindStyle, e.Class()))})
 	case KindEdge:
-		return props.merge([]values.Property{
-			cell("kind", e.EdgeKind()),
-			cell("from", e.endpoint("from", PortIn)),
-			cell("to", e.endpoint("to", PortOut)),
-		})
+		return e.edgeProperties(props)
 	case KindGroup:
 		return props.merge([]values.Property{cell("nodeIDs", e.memberRefs())})
 	default:

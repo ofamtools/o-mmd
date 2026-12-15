@@ -183,6 +183,222 @@
           }
         }
       }
+    },
+    {
+      "ref": {
+        "kind": "setting",
+        "id": "canvas.infinitePan"
+      },
+      "properties": {
+        "value": true,
+        "description": "Pan freely across an infinite canvas without clamping the viewport to diagram bounds, and center diagrams geometrically in the viewport.",
+        "controls": {
+          "value": {
+            "label": "canvas.infinitePan",
+            "editor": "bool",
+            "type": "bool",
+            "required": true
+          }
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "setting",
+        "id": "showProperties"
+      },
+      "properties": {
+        "value": false,
+        "description": "Show the docked Properties pane.",
+        "controls": {
+          "value": {
+            "label": "showProperties",
+            "editor": "bool",
+            "type": "bool",
+            "required": true
+          }
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "setting",
+        "id": "propertiesRatio"
+      },
+      "properties": {
+        "value": 0.3,
+        "description": "Fraction of the workspace width reserved for the docked Properties pane.",
+        "controls": {
+          "value": {
+            "label": "propertiesRatio",
+            "editor": "number",
+            "type": "number",
+            "required": true
+          }
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "setting",
+        "id": "input.doubleTapMs"
+      },
+      "properties": {
+        "value": 350,
+        "description": "Maximum time between two bare modifier taps, in milliseconds.",
+        "controls": {
+          "value": {
+            "label": "input.doubleTapMs",
+            "editor": "int",
+            "type": "int",
+            "required": true
+          }
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "setting",
+        "id": "nudge.step"
+      },
+      "properties": {
+        "value": 1,
+        "description": "Cells per nudge.",
+        "controls": {
+          "value": {
+            "label": "nudge.step",
+            "editor": "int",
+            "type": "int",
+            "required": true
+          }
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "setting",
+        "id": "nudge.stepAlt"
+      },
+      "properties": {
+        "value": 3,
+        "description": "Cells per Alt nudge in sticky nudge mode.",
+        "controls": {
+          "value": {
+            "label": "nudge.stepAlt",
+            "editor": "int",
+            "type": "int",
+            "required": true
+          }
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "setting",
+        "id": "nudge.stepShift"
+      },
+      "properties": {
+        "value": 5,
+        "description": "Cells per Shift nudge.",
+        "controls": {
+          "value": {
+            "label": "nudge.stepShift",
+            "editor": "int",
+            "type": "int",
+            "required": true
+          }
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "setting",
+        "id": "nudge.stepAltShift"
+      },
+      "properties": {
+        "value": 10,
+        "description": "Cells per Alt+Shift nudge in sticky nudge mode.",
+        "controls": {
+          "value": {
+            "label": "nudge.stepAltShift",
+            "editor": "int",
+            "type": "int",
+            "required": true
+          }
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "setting",
+        "id": "pan.step"
+      },
+      "properties": {
+        "value": 2,
+        "description": "Cells per pan.",
+        "controls": {
+          "value": {
+            "label": "pan.step",
+            "editor": "int",
+            "type": "int",
+            "required": true
+          }
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "setting",
+        "id": "pan.stepCtrl"
+      },
+      "properties": {
+        "value": 4,
+        "description": "Cells per Ctrl pan in sticky pan mode.",
+        "controls": {
+          "value": {
+            "label": "pan.stepCtrl",
+            "editor": "int",
+            "type": "int",
+            "required": true
+          }
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "setting",
+        "id": "pan.stepShift"
+      },
+      "properties": {
+        "value": 8,
+        "description": "Cells per Shift pan.",
+        "controls": {
+          "value": {
+            "label": "pan.stepShift",
+            "editor": "int",
+            "type": "int",
+            "required": true
+          }
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "setting",
+        "id": "pan.stepCtrlShift"
+      },
+      "properties": {
+        "value": 16,
+        "description": "Cells per Ctrl+Shift pan in sticky pan mode.",
+        "controls": {
+          "value": {
+            "label": "pan.stepCtrlShift",
+            "editor": "int",
+            "type": "int",
+            "required": true
+          }
+        }
+      }
     }
   ]
 }

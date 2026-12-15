@@ -113,9 +113,15 @@ func (p overlayPage) handlePicker(command core.Command) string {
 }
 
 func (s *Session) handleWidget(a invocation) error {
-	command := a.native(a.text("command"))
+	return s.handleNativeWidget(a.native(a.text("command")))
+}
+
+func (s *Session) handleNativeWidget(command core.Command) error {
 	if s.page.HasOverlay() {
 		return s.handleOverlayWidget(command)
+	}
+	if s.focus.Is(pane("properties")) {
+		return s.handlePropertyWidget(command)
 	}
 	if s.focus.Is(pane("outline")) {
 		if next, changed := s.page.outlineCommand(command); changed {
@@ -150,15 +156,22 @@ func (p overlayPage) handleForm(command core.Command) bool {
 
 func (s *Session) handleWidgetText(a invocation) error {
 	if id := a.text("widgetCommand"); id != "" {
-		return s.handleOverlayWidget(a.native(id))
+		return s.handleNativeWidget(a.native(id))
 	}
-	if inputText := a.text("text"); inputText != "" {
+	inputText := a.text("text")
+	if s.page.HasOverlay() {
 		return s.page.current().insertText(inputText)
+	}
+	if s.focus.Is(pane("properties")) && s.page.propertiesEditing() && inputText != "" {
+		return s.handlePropertyWidget(core.Command{ID: form.CmdInsert, Args: map[string]any{"text": inputText}})
 	}
 	return nil
 }
 
 func (p overlayPage) insertText(text string) error {
+	if text == "" {
+		return nil
+	}
 	command := core.Command{ID: input.CmdInsert, Args: map[string]any{"text": text}}
 	if p.form != nil {
 		if p.form.editing() {
