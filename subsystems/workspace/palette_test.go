@@ -47,7 +47,7 @@ func selectedEntity(t *testing.T, eng *engine) diagrams.Entity {
 
 func TestPaletteOpensInEveryMode(t *testing.T) {
 	for mode, keys := range map[string][]string{
-		"normal": nil, "nudge": {"m"}, "pan": {"g", "p"}, "connect": {"c"}, "raw": {"v"},
+		"normal": nil, "nudge": {"m"}, "pan": {"g", "p"}, "connect": {"c"}, "structured": {"v"}, "raw": {"v", "g", "r"},
 	} {
 		t.Run(mode, func(t *testing.T) {
 			eng, script := openScriptedSession(t)
@@ -63,7 +63,7 @@ func TestPaletteOpensInEveryMode(t *testing.T) {
 	}
 	t.Run("raw insert types a colon", func(t *testing.T) {
 		eng, script := openScriptedSession(t)
-		script.Keys("v", "o", "%% ", ":", "esc")
+		script.Keys("v", "g", "r", "o", "%% ", ":", "esc")
 		if eng.session.hasOverlay() || !strings.Contains(string(eng.session.Snapshot().Source().Bytes()), "%% :") {
 			t.Fatal("raw insert mode did not type the colon")
 		}

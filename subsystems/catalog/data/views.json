@@ -80,7 +80,6 @@
         "view": {
           "id": "raw",
           "kind": "input",
-          "scope": "raw",
           "border": true,
           "focusable": true,
           "box": {

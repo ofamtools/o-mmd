@@ -98,11 +98,16 @@ func (h *bindingsHelp) view(id string) []ui.ViewNode {
 func (h *bindingsHelp) prompt(id string) ui.ViewNode {
 	node := ui.ViewNode{ID: id, Kind: ui.KindInput}
 	if h.filtering {
-		before := string([]rune(h.line.Value())[:h.line.Cursor])
 		node.Title = "/ " + string(h.model.Tree.MatchMode)
-		node.Props = map[string]any{"value": before + "▏" + strings.TrimPrefix(h.line.Value(), before)}
+		node.Props = map[string]any{"value": withCaret(h.line)}
 	}
 	return node
+}
+
+// withCaret is the text of a line with its cursor drawn in place.
+func withCaret(line input.Line) string {
+	before := string([]rune(line.Value())[:line.Cursor])
+	return before + "▏" + strings.TrimPrefix(line.Value(), before)
 }
 
 func (h *bindingsHelp) handle(command core.Command) (core.Command, bool) {

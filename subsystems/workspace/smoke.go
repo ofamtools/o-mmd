@@ -101,13 +101,28 @@ func (d *smokeWalk) inspector() {
 func (d *smokeWalk) raw() {
 	d.harness.Keys("V")
 	d.check("V enables side-by-side Split View", d.read().configuration().Settings().Bool("splitView", false) && d.contains("Raw Source"))
-	d.harness.Keys("v")
-	d.check("v enters Raw Source Vim mode", d.mode() == "raw" && d.read().rawNormal())
+	d.structured()
+	d.harness.Keys("g", "r")
+	d.check("g r switches to classic Raw Source Vim mode", d.mode() == "raw" && d.read().rawNormal())
 	d.harness.Keys("o", "  smokeRaw[\"Smoke Raw\"]", "esc")
 	_, has := d.read().Snapshot().Graph().Root().Node("smokeRaw")
 	d.check("raw Vim edit syncs bidirectionally into Diagram & Canvas", d.read().rawNormal() && has && d.contains("Smoke Raw"))
-	d.harness.Keys("tab")
+	d.harness.Keys("g", "r")
+	d.check("g r switches back to the structured editor", d.mode() == "structured" && d.focused() == "raw")
+	d.harness.Keys("g", "r", "tab")
 	d.check("tab in raw normal mode returns to Visual Canvas mode", d.mode() == "normal" && d.focused() == "canvas")
+}
+
+func (d *smokeWalk) structured() {
+	d.harness.Keys("v")
+	d.check("v enters the structured source editor", d.mode() == "structured" && d.focused() == "raw" && d.contains("Raw Source", "▸"))
+	d.harness.Keys("o", "r", "smokeBox", "tab", "s", "tab", "Smoke Slot", "enter", "esc")
+	node, has := d.read().Snapshot().Graph().Root().Node("smokeBox")
+	d.check("direct key, shape code and typed label build a box on Canvas",
+		d.mode() == "structured" && has && node.Shape() == "stadium" && node.Label() == "Smoke Slot" && d.contains("Smoke Slot"))
+	d.harness.Keys("d", "d")
+	_, has = d.read().Snapshot().Graph().Root().Node("smokeBox")
+	d.check("dd deletes the structured line and its box", !has)
 }
 
 func (d *smokeWalk) outline() {

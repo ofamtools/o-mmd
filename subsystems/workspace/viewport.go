@@ -160,7 +160,7 @@ func (v Viewport) Position() values.Point { return v.position }
 func measuredPanes() []string {
 	return []string{
 		"canvas", "outline", "raw", "properties",
-		"modal.form", "modal.help", "modal.palette.picker", "modal.palette.form",
+		"modal.form", "modal.help", "modal.slots", "modal.palette.picker", "modal.palette.form",
 	}
 }
 

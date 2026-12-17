@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>o-mmd: ? Binding Helper, : Palette Args &amp; Structured Slot-Line Editor</title>
+<style>
+  :root { color-scheme: light dark; font: 15px/1.6 system-ui, -apple-system, sans-serif; }
+  body { margin: 0; }
+  main { max-width: 64rem; margin: auto; padding: 1.5rem; }
+  section, article { border: 1px solid color-mix(in srgb, CanvasText 22%, transparent); border-radius: .65rem; padding: 1rem 1.2rem; margin-block: 1rem; }
+  h1, h2, h3 { margin-block: 0 .5rem; line-height: 1.3; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .92em; color: light-dark(#095774, #7dd3fc); }
+  kbd { font-family: ui-monospace, monospace; font-size: .88em; padding: .1rem .35rem; border: 1px solid color-mix(in srgb, CanvasText 30%, transparent); border-radius: .3rem; background: color-mix(in srgb, CanvasText 7%, transparent); }
+  .badge { display: inline-block; font-size: .72rem; font-weight: 600; letter-spacing: .04em; padding: .1rem .45rem; border-radius: .3rem; margin-left: .4rem; vertical-align: middle; }
+  .b-internal { background: light-dark(#e0f2fe, #0c4a6e); color: light-dark(#0369a1, #bae6fd); }
+  .b-xtype { background: light-dark(#fef3c7, #78350f); color: light-dark(#92400e, #fde68a); }
+  .b-xsub { background: light-dark(#fce7f3, #831843); color: light-dark(#9d174d, #fbcfe8); }
+  .b-data { background: light-dark(#dcfce7, #14532d); color: light-dark(#166534, #bbf7d0); }
+  .kw-struct { color: light-dark(#7c3aed, #c4b5fd); font-weight: 600; }
+  .kw-func { color: light-dark(#0284c7, #38bdf8); font-weight: 600; }
+  .kw-method { color: light-dark(#d97706, #fbbf24); font-weight: 600; }
+  .kw-file { color: light-dark(#059669, #34d399); font-weight: 600; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; padding: .75rem 1rem; border-radius: .65rem; background: color-mix(in srgb, CanvasText 5%, transparent); margin-block: 1rem; }
+  input[type=search] { font: inherit; padding: .25rem .55rem; border-radius: .35rem; border: 1px solid color-mix(in srgb, CanvasText 30%, transparent); }
+  mark { background: #ffe88e; color: #1c1917; border-radius: .15rem; padding: 0 .1rem; }
+  table { width: 100%; border-collapse: collapse; margin-top: .5rem; }
+  th, td { padding: .4rem .6rem; text-align: left; border-bottom: 1px solid color-mix(in srgb, CanvasText 15%, transparent); vertical-align: top; }
+  pre { overflow-x: auto; padding: .75rem; border-radius: .45rem; background: color-mix(in srgb, CanvasText 6%, transparent); font-family: ui-monospace, monospace; font-size: .88em; }
+  .slot-demo { font-family: ui-monospace, monospace; line-height: 1.9; }
+  .s-val { padding: .1rem .35rem; border-radius: .25rem; background: color-mix(in srgb, #38bdf8 18%, transparent); }
+  .s-sel { padding: .1rem .4rem; border-radius: .25rem; background: #2563eb; color: #fff; font-weight: 700; }
+  .s-empty { padding: .1rem .35rem; border-radius: .25rem; border: 1px dashed color-mix(in srgb, CanvasText 35%, transparent); opacity: .65; }
+  .hidden { display: none !important; }
+  svg { max-width: 100%; height: auto; display: block; margin: .75rem auto; }
+</style>
+<main>
+<h1>o-mmd: <code>?</code> Binding Helper, <code>:</code> Palette Args &amp; Structured Slot-Line Editor</h1>
+<p>Architecture &amp; symbol specification for two parallel lanes under <code>task:026de7a38d47</code> (<code>lane:141913c51af3</code>). Zero special cases, pure JSON catalog schemas, Ochazuke reusable widgets, strict 3-tier subsystem boundaries.</p>
+
+<section>
+  <h2>Symbol Index</h2>
+  <ul>
+    <li><span class="kw-file">subsystems/workspace/bindings.go</span>
+      <ul>
+        <li><span class="kw-struct">helpOverlay</span> — <a href="#help-overlay">Live <code>*bindings.Help</code> wrapper (filter + enter-to-run)</a></li>
+        <li><span class="kw-method">bindingContext.widget</span> — <a href="#help-overlay">Build help outline with scope labels &amp; settings</a></li>
+      </ul>
+    </li>
+    <li><span class="kw-file">subsystems/workspace/palette.go</span>
+      <ul>
+        <li><span class="kw-struct">commandPalette</span> — <a href="#command-palette"><code>ochazuke/widgets/palette</code> wrapper with live args form</a></li>
+        <li><span class="kw-func">newCommandPalette</span> — <a href="#command-palette">Entries + dynamic choice resolver</a></li>
+      </ul>
+    </li>
+    <li><span class="kw-file">subsystems/workspace/structured.go</span>
+      <ul>
+        <li><span class="kw-struct">structuredEditor</span> — <a href="#structured-editor">Slot-line editor state, cursor, Vim Select-mode &amp; code buffer</a></li>
+        <li><span class="kw-method">structuredEditor.view</span> — <a href="#structured-render">ANSI-styled slot chips, placeholders &amp; selection highlight</a></li>
+      </ul>
+    </li>
+    <li><span class="kw-file">subsystems/workspace/structured_lines.go</span>
+      <ul>
+        <li><span class="kw-struct">structuredLine</span> — <a href="#structured-lines">Typed line value object + fixed slot array</a></li>
+        <li><span class="kw-func">parseStructuredLines</span> / <span class="kw-func">serializeStructuredLines</span> — <a href="#structured-lines">Lossless source projection</a></li>
+      </ul>
+    </li>
+    <li><span class="kw-file">subsystems/catalog/data/structured.json</span>
+      <ul>
+        <li><a href="#structured-data">Declarative <code>line-type</code> schemas, slot codes, mode, verbs &amp; bindings</a></li>
+      </ul>
+    </li>
+    <li><span class="kw-file">subsystems/workspace/overlay.go</span> &amp; <span class="kw-file">page.go</span>
+      <ul>
+        <li><a href="#overlay-dispatch">Unified overlay dispatch (help, palette, slot-picker, form)</a></li>
+      </ul>
+    </li>
+  </ul>
+</section>
+
+<div class="toolbar">
+  <label>Filter cards <input type="search" id="filter" placeholder="e.g. palette, slot, help"></label>
+  <label>Highlight <input type="search" id="search" placeholder="highlight text..."></label>
+  <label><input type="checkbox" id="boundary"> Cross-boundary only</label>
+</div>
+
+<section>
+  <h2>Architecture Flow</h2>
+  <svg viewBox="0 0 860 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Architecture diagram">
+    <defs>
+      <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+      </marker>
+    </defs>
+    <rect x="15" y="20" width="190" height="72" rx="8" fill="none" stroke="#34d399" stroke-width="1.5"/>
+    <text x="110" y="47" text-anchor="middle" fill="currentColor" font-weight="600" font-size="13">catalog/data/*.json</text>
+    <text x="110" y="68" text-anchor="middle" fill="currentColor" opacity=".75" font-size="11">keys · verbs · structured.json</text>
+
+    <rect x="250" y="20" width="240" height="72" rx="8" fill="none" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="370" y="47" text-anchor="middle" fill="currentColor" font-weight="600" font-size="13">subsystems/workspace</text>
+    <text x="370" y="68" text-anchor="middle" fill="currentColor" opacity=".75" font-size="11">helpOverlay · commandPalette · structuredEditor</text>
+
+    <rect x="540" y="20" width="150" height="72" rx="8" fill="none" stroke="#c4b5fd" stroke-width="1.5"/>
+    <text x="615" y="47" text-anchor="middle" fill="currentColor" font-weight="600" font-size="13">documents.Buffer</text>
+    <text x="615" y="68" text-anchor="middle" fill="currentColor" opacity=".75" font-size="11">Source ↔ Diagram</text>
+
+    <rect x="720" y="20" width="125" height="72" rx="8" fill="none" stroke="#fbbf24" stroke-width="1.5"/>
+    <text x="782" y="47" text-anchor="middle" fill="currentColor" font-weight="600" font-size="13">presentation</text>
+    <text x="782" y="68" text-anchor="middle" fill="currentColor" opacity=".75" font-size="11">Canvas + Pane UI</text>
+
+    <rect x="250" y="145" width="240" height="96" rx="8" fill="none" stroke="#f472b6" stroke-width="1.5"/>
+    <text x="370" y="170" text-anchor="middle" fill="currentColor" font-weight="600" font-size="13">ochazuke/widgets/*</text>
+    <text x="370" y="191" text-anchor="middle" fill="currentColor" opacity=".75" font-size="11">bindings.NewHelp (tree + filter + run)</text>
+    <text x="370" y="209" text-anchor="middle" fill="currentColor" opacity=".75" font-size="11">palette.Model (picker + live args form)</text>
+    <text x="370" y="227" text-anchor="middle" fill="currentColor" opacity=".75" font-size="11">picker.Model (slot/type picker) · input.Model</text>
+
+    <line x1="205" y1="56" x2="248" y2="56" stroke="#38bdf8" stroke-width="1.5" marker-end="url(#arr)"/>
+    <line x1="490" y1="56" x2="538" y2="56" stroke="#38bdf8" stroke-width="1.5" marker-end="url(#arr)"/>
+    <line x1="690" y1="56" x2="718" y2="56" stroke="#38bdf8" stroke-width="1.5" marker-end="url(#arr)"/>
+    <line x1="370" y1="92" x2="370" y2="143" stroke="#38bdf8" stroke-width="1.5" marker-end="url(#arr)"/>
+  </svg>
+</section>
+
+<article id="help-overlay" data-boundary>
+  <h3><span class="kw-struct">helpOverlay</span> &amp; <span class="kw-method">bindingContext.widget</span> <span class="badge b-xsub">CROSS-SUBSYSTEM</span> <span class="badge b-xtype">CROSS-TYPE</span></h3>
+  <p><strong>Lane 1 (<code>feat/help-palette-args</code>):</strong> Retain the full <code>*bindings.Help</code> instead of discarding it to <code>outline.Tree</code>.</p>
+  <ul>
+    <li><strong>Execute on Enter:</strong> <code>h.Focused()</code> returns the selected <code>bindings.HelpEntry</code>; pressing <kbd>enter</kbd> closes the overlay and emits <code>core.Command{ID: e.Binding.Command, Args: staticArgs, Source: "help"}</code>.</li>
+    <li><strong>Live Filter on <code>/</code>:</strong> Forward filter text and readline keys to <code>h.Tree</code> (filter across <code>key</code>, <code>verb</code>, <code>mode</code>, <code>scope</code>, <code>hint</code>, <code>section</code>, <code>group</code>); <kbd>esc</kbd> clears filter first, second <kbd>esc</kbd> closes help; <kbd>tab</kbd> cycles match mode.</li>
+    <li><strong>All-Mode Coverage:</strong> Bind <kbd>?</kbd> → <code>help.toggle</code> in <code>normal</code>, <code>nudge</code>, <code>pan</code>, <code>connect</code>, <code>raw</code> (when <code>facts.rawNormal</code>), and <code>structured</code>.</li>
+    <li><strong>Readable Scope Labels &amp; Settings:</strong> Merge catalog scope labels over <code>bindings.DefaultHelpLabels()</code> and respect <code>help.groupByVerb</code>, <code>help.order</code>, <code>help.showOverridden</code>.</li>
+  </ul>
+</article>
+
+<article id="command-palette" data-boundary>
+  <h3><span class="kw-struct">commandPalette</span> &amp; <span class="kw-func">newCommandPalette</span> <span class="badge b-xsub">CROSS-SUBSYSTEM</span> <span class="badge b-xtype">CROSS-TYPE</span></h3>
+  <p><strong>Lane 1 (<code>feat/help-palette-args</code>):</strong> Replace bare <code>widgets/picker</code> with Ochazuke's reusable <code>widgets/palette.Model</code>.</p>
+  <ul>
+    <li><strong>Split Layout with Live Args Form:</strong> Left side filters all catalog verbs; right side automatically displays <code>Arguments · &lt;verb&gt;</code> when the highlighted verb declares <code>Params</code>.</li>
+    <li><strong>Dynamic ChoiceResolver:</strong> Supplies live choices from catalog definitions &amp; active level (shapes, edge-kinds, presets, themes, directions, node IDs).</li>
+    <li><strong>Full Keyboard Ergonomics:</strong> Starts in picker filter mode (typing filters live); <kbd>tab</kbd>/<kbd>shift+tab</kbd> toggles between command list and args form (<code>palette.toggle.focus</code>); <kbd>enter</kbd> validates required args (jumping to first invalid field if missing) or submits <code>core.Command{ID, Args: res.Args, Source: "palette"}</code>; <kbd>ctrl+s</kbd> submits immediately from anywhere in the palette; <kbd>esc</kbd> backs out cleanly (field edit → list → clear query → close).</li>
+    <li><strong>Parameterized Verbs:</strong> Enrich <code>verbs.json</code> &amp; <code>workspace.json</code> so <code>node.add</code>, <code>node.add.linked</code>, <code>node.shape.set</code>, <code>node.class.set</code>, <code>edge.kind.set</code>, <code>diagram.direction.set</code>, <code>view.theme.set</code>, <code>canvas.nav</code>, <code>canvas.pan</code>, <code>selection.nudge</code> declare typed <code>params</code> and honor them when called from <code>:</code>.</li>
+    <li><strong>All-Mode Coverage:</strong> Bind <kbd>:</kbd> → <code>palette.open</code> in <code>normal</code>, <code>nudge</code>, <code>pan</code>, <code>connect</code>, <code>raw</code> (when <code>facts.rawNormal</code>), and <code>structured</code>.</li>
+  </ul>
+</article>
+
+<article id="structured-editor" data-boundary>
+  <h3><span class="kw-struct">structuredEditor</span> (Vim Select-Mode Slot Editor) <span class="badge b-internal">INTERNAL</span> <span class="badge b-xtype">CROSS-TYPE</span></h3>
+  <p><strong>Lane 2 (<code>feat/structured-line-editor</code>):</strong> Default source pane mode (<code>raw.structured: true</code>, toggleable with classic Raw Vim via <kbd>g r</kbd>) so editing Mermaid source never requires fighting brackets, quotes, or syntax punctuation.</p>
+  <div class="slot-demo">
+    <div>1 &nbsp;<span class="s-val">flowchart</span> <span class="s-val">LR</span></div>
+    <div>2 &nbsp;<span class="s-val">shop</span> <span class="s-sel">[r] rect □</span> <span class="s-val">"Storefront"</span> <span class="s-empty">‹class›</span></div>
+    <div>3 &nbsp;<span class="s-val">shop</span> <span class="s-val">--&gt; arrow</span> <span class="s-empty">‹label›</span> <span class="s-val">orders</span></div>
+    <div>4 &nbsp;<span class="s-empty">· blank · r/o/s/d/c/u/0/x box · e edge · g group · p picker · a add+cycle</span></div>
+  </div>
+  <ul>
+    <li><strong>Blank-Line Creation (3 Flows):</strong>
+      <ol>
+        <li><em>Direct specific box/line keys:</em> <kbd>r</kbd> rect, <kbd>(</kbd> rounded, <kbd>s</kbd> stadium, <kbd>d</kbd> diamond, <kbd>c</kbd> cylinder, <kbd>u</kbd> subroutine, <kbd>0</kbd> circle, <kbd>x</kbd> hexagon, <kbd>e</kbd> edge, <kbd>g</kbd> subgraph (+ <code>end</code>), <kbd>H</kbd> header, <kbd>D</kbd> direction, <kbd>C</kbd> classDef, <kbd>P</kbd> @prop, <kbd>Z</kbd> @zoom, <kbd>#</kbd> comment.</li>
+        <li><em>Add + Picker (<kbd>p</kbd> or <kbd>enter</kbd>):</em> Opens the reusable <code>slot-picker</code> overlay listing all line types &amp; box shapes with short codes and syntax previews.</li>
+        <li><em>Add + Cycle (<kbd>a</kbd> or <kbd>space</kbd>):</em> Inserts a default box with its <code>shape</code> slot focused in Vim Select-mode so cycling (<kbd>space</kbd>/<kbd>+</kbd>/<kbd>-</kbd>) or typing a code changes the box type immediately!</li>
+      </ol>
+    </li>
+    <li><strong>Every Spot Shown as a Slot + Empty Placeholder:</strong> Existing lines display all slots declared by their <code>line-type</code> schema; missing optional fields render as dimmed placeholders (<code>‹label›</code>, <code>‹class›</code>, <code>‹path›</code>) you can navigate into and populate.</li>
+    <li><strong>Vim Select-Mode Slot Highlighting:</strong> Active slot is highlighted with a full-token visual selection block (theme token <code>structured.select</code> / <code>selection</code>).</li>
+    <li><strong>Code-or-Cycle on Coded/Ref Slots:</strong> On any coded slot (<code>shape</code>, <code>edge-kind</code>, <code>class</code>, <code>direction</code>, <code>dialect</code>, <code>from</code>, <code>to</code>, <code>directive</code>): type its short code (exact unique code commits immediately; prefix commits on <kbd>enter</kbd>/<kbd>tab</kbd>), OR cycle (<kbd>space</kbd>/<kbd>+</kbd>/<kbd>-</kbd>/<kbd>ctrl+n</kbd>/<kbd>ctrl+p</kbd>), OR open the picker (<kbd>p</kbd>/<kbd>enter</kbd>).</li>
+    <li><strong>Text Slot Inline Editing:</strong> Typing in Select-mode replaces the slot immediately (opt-out setting <code>structured.selectReplace</code>); <kbd>i</kbd>/<kbd>enter</kbd> edits existing text inline; <kbd>tab</kbd>/<kbd>enter</kbd> commits and advances to the next slot; <kbd>backspace</kbd>/<kbd>x</kbd> clears an optional slot back to its placeholder.</li>
+  </ul>
+</article>
+
+<article id="structured-lines">
+  <h3><span class="kw-struct">structuredLine</span>, <span class="kw-func">parseStructuredLines</span> &amp; <span class="kw-func">serializeStructuredLines</span> <span class="badge b-internal">INTERNAL</span></h3>
+  <p>Pure bidirectional projection between <code>values.Source</code> lines and <code>[]structuredLine</code> driven by <code>catalog.Definitions</code>.</p>
+  <ul>
+    <li>Recognizes every Mermaid line type: <code>header</code>, <code>node</code>, <code>edge</code>, <code>subgraph</code>, <code>end</code>, <code>direction</code>, <code>classDef</code>, <code>class</code>, <code>prop</code>, <code>zoom</code>, <code>comment</code>, <code>blank</code>, plus lossless <code>raw</code> fallback for any unrecognized line.</li>
+    <li>Every slot edit re-serializes only the modified line and calls <code>buffer.EditSource</code> so <code>diagrams.Diagram</code>, Visual Canvas, Properties, Outline, and <code>History</code> undo/redo stay 100% live-synced.</li>
+    <li>Moving lines (<kbd>j</kbd>/<kbd>k</kbd>) syncs Canvas selection to the node/edge on that line when in split view.</li>
+  </ul>
+</article>
+
+<article id="structured-render">
+  <h3><span class="kw-method">structuredEditor.view</span> <span class="badge b-xtype">CROSS-TYPE</span></h3>
+  <p>Renders <code>ui.KindRaw</code> (scrollable lines with line numbers, active-line gutter <code>▸</code>, indentation guides, typed slot pills, dimmed empty placeholders, inline Vim Select-mode highlight, inline text edit cursor, and live code-buffer indicator) styled solely from <code>ui.Theme</code> tokens. Composed by <code>presentation.Page.rawNode</code> via <code>Native().Widget("raw")</code> — zero duplicate panes.</p>
+</article>
+
+<article id="structured-data">
+  <h3><span class="kw-file">subsystems/catalog/data/structured.json</span> <span class="badge b-data">PURE DATA</span></h3>
+  <p>Auto-embedded by <code>//go:embed data/*.json</code> (priority 2). Declares:</p>
+  <ul>
+    <li><code>code</code> annotations on all 8 shapes (<code>r,o,s,d,c,u,ci,x</code>), 5 edge-kinds (<code>a,d,t,o,b</code> + operators), and 3 C4 presets (<code>a,b,t</code>).</li>
+    <li>All <code>line-type</code> definitions with ordered <code>slots</code> (name, kind, optional, placeholder, choiceKind, choices, codes).</li>
+    <li>Modes <code>structured</code> and <code>structured-edit</code>, overlay <code>slot-picker</code>, settings <code>raw.structured</code> (default <code>true</code>) &amp; <code>structured.selectReplace</code> (default <code>true</code>), verbs, and bindings.</li>
+  </ul>
+</article>
+
+<article id="overlay-dispatch" data-boundary>
+  <h3>Overlay Dispatch &amp; Boundary Crossings <span class="badge b-xsub">CROSS-SUBSYSTEM</span></h3>
+  <table>
+    <thead>
+      <tr><th>Source</th><th>Target</th><th>Contract</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>subsystems/workspace/palette.go</code></td><td><code>ochazuke/widgets/palette</code></td><td>Added to <code>allowedFrameworkImport</code> in <code>deps_test.go</code></td></tr>
+      <tr><td><code>subsystems/workspace/bindings.go</code></td><td><code>ochazuke/widgets/bindings</code></td><td>Already allowed; uses <code>bindings.NewHelp</code> + <code>Focused()</code> + tree filter</td></tr>
+      <tr><td><code>subsystems/workspace/structured*.go</code></td><td><code>documents.Buffer</code> / <code>catalog.Definitions</code></td><td>Existing peer edges; zero new cross-peer imports</td></tr>
+      <tr><td><code>subsystems/presentation/panes.go</code></td><td><code>Native().Widget("raw")</code></td><td>Unchanged single-surface widget composition</td></tr>
+    </tbody>
+  </table>
+</article>
+</main>
+<script>
+const filterInput = document.getElementById('filter');
+const searchInput = document.getElementById('search');
+const boundaryBox = document.getElementById('boundary');
+const cards = [...document.querySelectorAll('article')];
+function apply() {
+  const f = filterInput.value.trim().toLowerCase();
+  const bOnly = boundaryBox.checked;
+  for (const c of cards) {
+    const show = (!f || c.textContent.toLowerCase().includes(f)) && (!bOnly || c.hasAttribute('data-boundary'));
+    c.classList.toggle('hidden', !show);
+  }
+  const q = searchInput.value.trim();
+  for (const c of cards) {
+    c.querySelectorAll('mark').forEach(m => m.replaceWith(document.createTextNode(m.textContent)));
+    c.normalize();
+    if (!q) continue;
+    const re = new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
+    const walker = document.createTreeWalker(c, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    for (const n of nodes) {
+      if (!re.test(n.nodeValue)) continue;
+      re.lastIndex = 0;
+      const frag = document.createDocumentFragment();
+      let last = 0, m;
+      while ((m = re.exec(n.nodeValue)) !== null) {
+        if (m.index > last) frag.append(n.nodeValue.slice(last, m.index));
+        const mark = document.createElement('mark');
+        mark.textContent = m[0];
+        frag.append(mark);
+        last = m.index + m[0].length;
+      }
+      if (last < n.nodeValue.length) frag.append(n.nodeValue.slice(last));
+      n.replaceWith(frag);
+    }
+  }
+}
+filterInput.addEventListener('input', apply);
+searchInput.addEventListener('input', apply);
+boundaryBox.addEventListener('change', apply);
+</script>
+</html>

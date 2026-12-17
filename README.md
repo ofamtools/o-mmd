@@ -116,11 +116,31 @@ Every mode, keybinding, theme token, and UI opt-out lives in embedded declarativ
 | `?` | Bindings help: `/` to filter (`verb:`, `key:`, `mode:` …), `tab` for the match mode, `enter` to run a binding |
 | `q` | Quit |
 
-### Raw Source Editor Mode (`v`) & Split View (`V`)
+### Structured Source Editor (`v`)
+
+Edits `.mmd` source line by line. Every slot a line can have is shown, empty ones as dim placeholders, and the selected slot is highlighted as a whole. Set `raw.structured` to `false`, or press `g r`, for classic Raw Vim. `.ommd` source always opens in classic Raw Vim.
 
 | Key | Action |
 | --- | --- |
-| `v` (from Visual) | Switch to **Raw Source Mode** (`ochazuke/widgets/input` full Vim modal editor: `i`/`a`/`w`/`dw`/`ciw`/`dd`/`yy`/`p`/`u`/`.`/surround) |
+| `r` `(` `s` `d` `c` `u` `0` `x` (blank line) | Add a box: rect, rounded, stadium, diamond, cylinder, subroutine, circle, hexagon |
+| `e` `g` `H` `D` `C` `P` `Z` `#` (blank line) | Add an edge, group (with `end`), header, direction, classDef, `@prop`, `@zoom` (with its end) or comment |
+| `p` / `Enter` | Pick from every line type (blank line) or every choice of a coded slot |
+| `a` / `space` (blank line) | Add a box with its shape selected, ready to cycle |
+| `h` / `l`, `tab` / `shift+tab` | Previous / next slot |
+| A code on a coded slot | Shapes `r o s d c u ci x`, edges `a d t o b` or the operator, classes `a b t -`, node IDs. `enter` or `tab` commits a prefix |
+| `space` / `+` / `ctrl+n`, `-` / `ctrl+p` | Cycle a coded slot (a slot's own codes win: use `ctrl+p` on edges and classes) |
+| Typing on a text slot | Replaces the text, except for keys bound to a command (`structured.selectReplace`). After adding a line every key types, until `esc` |
+| `i` / `Enter` on a text slot | Edit the text; `enter` or `tab` commits, `esc` keeps it and selects the slot |
+| `x` / `backspace` | Clear an optional slot (`x` on a required slot deletes the line) |
+| `j` / `k`, `J` / `K`, `o` / `O`, `dd` | Move between lines, move the line, open a line, delete the line |
+| `u` (not on a blank line) / `ctrl+z`, `ctrl+r` | Undo / Redo |
+| `q` / `g v` / `esc` | Return to Visual Canvas Mode |
+
+### Classic Raw Source Mode (`g r`) & Split View (`V`)
+
+| Key | Action |
+| --- | --- |
+| `g r` (from the structured editor) | Switch to **Raw Source Mode** (`ochazuke/widgets/input` full Vim modal editor: `i`/`a`/`w`/`dw`/`ciw`/`dd`/`yy`/`p`/`u`/`.`/surround) |
 | `V` | Toggle side-by-side **Split View** (`Visual Canvas \| Raw Source`) with live bidirectional sync |
 | `Tab` / `q` / `gv` (in Raw Normal) | Return to Visual Canvas Mode |
 | Live Diagnostics | Half-typed syntax errors show line-numbered diagnostics without wiping the last valid Visual Canvas |

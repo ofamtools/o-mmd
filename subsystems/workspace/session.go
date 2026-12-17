@@ -2,6 +2,7 @@ package workspace
 
 import (
 	"fmt"
+	"maps"
 
 	"ofam.dev/o-mmd/subsystems/canvas"
 	"ofam.dev/o-mmd/subsystems/catalog"
@@ -66,6 +67,9 @@ func (s Session) start(origin values.Location) (Session, error) {
 	}
 	s.documents = documents.NewWithStreams(origin, s.launch.Input(), s.launch.Output())
 	s.page = newPage()
+	if err := s.page.structuredSource().configure(s.definitions); err != nil {
+		return s, err
+	}
 	s.focus = newFocus(canvasPane, "normal")
 	s.viewport = s.viewport.Center()
 	s.revision = s.buffer.Snapshot()
@@ -189,7 +193,7 @@ func (s Session) project() presentation.Snapshot {
 }
 
 func (s Session) publish() Session {
-	frame := presentation.NewNativeFrame(s.activeTheme(), s.page.widgets(), s.facts())
+	frame := presentation.NewNativeFrame(s.activeTheme(), s.page.widgets(s.sourcePane()), s.facts())
 	s.snapshot = s.project().WithNative(frame)
 	return s
 }
@@ -209,6 +213,10 @@ func (s Session) facts() map[string]any {
 		"connectFrom": s.connection.First(), "modalTarget": s.page.current().scope(),
 		"modalNotice": s.page.current().noticeText(), "hasSelection": !s.pair.Empty(),
 		"canZoomOut": !s.pair.AtRoot(), "parseError": len(s.revision.Diagnostics()) > 0,
+	}
+	facts["structured"] = s.structured()
+	if s.structured() {
+		maps.Copy(facts, s.page.structuredSource().facts())
 	}
 	for _, key := range []string{
 		"overlay", "overlayWidget", "overlayQuery", "overlayChoice", "paletteHasArgs",

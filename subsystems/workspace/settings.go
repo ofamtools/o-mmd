@@ -34,6 +34,9 @@ func (s *Session) reloadCatalog(invocation) error {
 	if err != nil {
 		return err
 	}
+	if err := s.page.structuredSource().configure(definitions); err != nil {
+		return fmt.Errorf("reload line types: %w", err)
+	}
 	s.definitions = candidate.definitions
 	s.reloadKeymap = keymap
 	s.page = s.page.withStatus("Reloaded config", "accent")

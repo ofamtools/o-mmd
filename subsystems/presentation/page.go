@@ -91,8 +91,11 @@ func (p Page) body(facts map[string]any) ui.ViewNode {
 	center := p.template("canvas")
 	if preference(facts, definitions, "splitView") {
 		center = p.split("workspace.split", "splitRatio", center, p.template("raw"))
-	} else if facts["mode"] == "raw" {
-		center = p.template("raw")
+	} else if mode, ok := definitions.Lookup(localRef("mode", stringValue(facts["mode"]))); ok {
+		// A mode that works in one pane shows that pane alone.
+		if pane := propertyDefinitionText(mode, "pane"); pane != "" {
+			center = p.template(pane)
+		}
 	}
 	if preference(facts, definitions, "showProperties") {
 		center = p.split("properties.split", "propertiesRatio", center, p.template("properties"))

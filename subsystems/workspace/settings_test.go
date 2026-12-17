@@ -106,7 +106,8 @@ func TestHelpKeysInInteractiveModes(t *testing.T) {
 		{"nudge", []string{"m"}, "0", "selection.nudge.reset"},
 		{"pan", []string{"g", "p"}, "0", "canvas.center"},
 		{"connect", []string{"c"}, "esc", "edge.connect.cancel"},
-		{"raw", []string{"v"}, "q", "mode.visual"},
+		{"structured", []string{"v"}, "q", "mode.visual"},
+		{"raw", []string{"v", "g", "r"}, "q", "mode.visual"},
 	} {
 		t.Run(tt.mode, func(t *testing.T) {
 			eng, script := openScriptedSession(t)
@@ -130,7 +131,7 @@ func TestHelpKeysInInteractiveModes(t *testing.T) {
 
 	t.Run("raw inserts question mark", func(t *testing.T) {
 		eng, script := openScriptedSession(t)
-		script.Keys("V", "v", "o", "%% ", "?", "esc")
+		script.Keys("V", "v", "g", "r", "o", "%% ", "?", "esc")
 		if eng.session.hasOverlay() || !strings.Contains(string(eng.session.Snapshot().Source().Bytes()), "%% ?") {
 			t.Fatal("raw mode did not insert ? into the source")
 		}

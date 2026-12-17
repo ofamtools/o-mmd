@@ -91,7 +91,7 @@ func TestExclusiveFocusAndRenderPurity(t *testing.T) {
 		t.Fatalf("expected raw focus after v, got %q", got)
 	}
 	checkFocus("raw")
-	script.Keys("tab", "E")
+	script.Keys("q", "E")
 	if got := eng.session.Snapshot().Page().Focused().ID(); got != "modal.form" {
 		t.Fatalf("expected modal.form focus after E, got %q", got)
 	}

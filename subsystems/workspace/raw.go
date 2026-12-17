@@ -32,6 +32,10 @@ func (r *rawInput) handle(cmd core.Command) (values.Source, bool) {
 	return values.NewSource(r.source.Location(), r.source.Format(), []byte(after)), true
 }
 
-func (r *rawInput) normal() bool      { return r.model.Mode() == input.ModeNormal }
-func (r *rawInput) mode() input.Mode  { return r.model.Mode() }
-func (r *rawInput) view() ui.ViewNode { return r.model.View("raw") }
+func (r *rawInput) normal() bool     { return r.model.Mode() == input.ModeNormal }
+func (r *rawInput) mode() input.Mode { return r.model.Mode() }
+func (r *rawInput) view() ui.ViewNode {
+	node := r.model.View("raw")
+	node.Scope = "raw"
+	return node
+}
