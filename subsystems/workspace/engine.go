@@ -152,11 +152,24 @@ func (e *engine) transition(state core.State, event values.Event, activeKeymap *
 		step := e.step(result.State, command)
 		result.State = step.State
 		result.Effects = append(result.Effects, step.Effects...)
+		if command.ID == core.CmdModalClose {
+			result.State = e.uncover(result.State)
+		}
 	}
 	if err != nil {
 		result.Effects = append(result.Effects, core.CustomEffect{Kind: "workspace.error", Data: err})
 	}
 	return result
+}
+
+// uncover returns to the page under a closed overlay before the next frame, so
+// a command chosen in that overlay runs with the page's own focus and mode.
+func (e *engine) uncover(state core.State) core.State {
+	if len(state.Modals) == 0 {
+		state.Layout.Trap = layout.FocusTrap{}
+		e.session = e.session.refocus(newFocus(pane(state.ActiveFrame().FocusID), e.keymap.Mode(state)))
+	}
+	return state
 }
 
 func (e *engine) step(state core.State, command core.Command) core.StepResult {

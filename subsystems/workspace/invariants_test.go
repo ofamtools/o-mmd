@@ -267,7 +267,7 @@ func TestAllOverlaysAndInlineLabelEdit(t *testing.T) {
 	if eng.session.focusMode() != "modal" || eng.session.Snapshot().Page().Overlay().ID() != "palette" {
 		t.Fatalf(": did not stay in palette overlay while filtering: mode=%s overlay=%s", eng.session.focusMode(), eng.session.Snapshot().Page().Overlay().ID())
 	}
-	if got := eng.session.page.current().picker.model.Query; got != "help" {
+	if got := paletteNode(t, eng, "modal.palette.picker").Props["query"]; got != "help" {
 		t.Fatalf("palette query = %q, want %q", got, "help")
 	}
 	script.Keys("esc", "esc")

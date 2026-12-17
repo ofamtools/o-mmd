@@ -136,6 +136,7 @@ var atoms = map[string]func(*Session, invocation) error{
 	"connection.cancel":        (*Session).cancelConnection,
 	"setting.toggle":           (*Session).toggleSetting,
 	"setting.cycle":            (*Session).cycleSetting,
+	"setting.set":              (*Session).setSetting,
 	"document.history":         (*Session).historyMove,
 	"document.save":            (*Session).saveDocument,
 	"property.mutate":          (*Session).mutate,

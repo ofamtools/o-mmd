@@ -157,9 +157,16 @@ func (v Viewport) WithScreen(size values.Size) Viewport {
 func (v Viewport) Screen() values.Size    { return v.screen }
 func (v Viewport) Position() values.Point { return v.position }
 
+func measuredPanes() []string {
+	return []string{
+		"canvas", "outline", "raw", "properties",
+		"modal.form", "modal.help", "modal.palette.picker", "modal.palette.form",
+	}
+}
+
 func (v Viewport) Bounds() values.Geometry {
 	bounds := map[values.Ref]values.Rect{}
-	for _, id := range []string{"canvas", "outline", "raw", "properties", "modal.form", "modal.palette", "modal.help"} {
+	for _, id := range measuredPanes() {
 		ref := pane(id)
 		if rect, ok := v.measurements.Bounds(ref); ok {
 			bounds[ref] = rect
@@ -171,7 +178,7 @@ func (v Viewport) Bounds() values.Geometry {
 }
 
 func (v Viewport) SameBounds(other values.Geometry) bool {
-	for _, id := range []string{"canvas", "outline", "raw", "properties", "modal.form", "modal.palette", "modal.help"} {
+	for _, id := range measuredPanes() {
 		before, had := v.measurements.Bounds(pane(id))
 		after, has := other.Bounds(pane(id))
 		if before != after || had != has {

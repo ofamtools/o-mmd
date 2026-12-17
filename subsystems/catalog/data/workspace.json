@@ -678,7 +678,7 @@
             "action": "property.cycle",
             "args": {
               "key": "class",
-              "choicesKind": "preset"
+              "choicesKind": "style"
             }
           }
         ]
@@ -722,7 +722,11 @@
         "steps": [
           {
             "action": "overlay.submit",
-            "when": "facts.overlayWidget == \"form\""
+            "when": "facts.overlayWidget == \"form\" && facts.overlay != \"palette\""
+          },
+          {
+            "action": "overlay.pick",
+            "when": "facts.overlay == \"palette\""
           },
           {
             "action": "overlay.close",
@@ -743,18 +747,25 @@
             "args": {
               "command": "form.stop"
             },
-            "when": "facts.overlayWidget == \"form\" && facts.editing && facts.overlay != \"label\""
+            "when": "facts.overlayWidget == \"form\" && (facts.overlay == \"palette\" || facts.editing && facts.overlay != \"label\")"
           },
           {
             "action": "widget.handle",
             "args": {
               "command": "picker.filter.clear"
             },
+            "when": "facts.overlayWidget != \"form\" && facts.overlayQuery"
+          },
+          {
+            "action": "widget.handle",
+            "args": {
+              "command": "picker.filter.start"
+            },
             "when": "facts.overlayWidget == \"picker\" && facts.overlayQuery"
           },
           {
             "action": "overlay.close",
-            "when": "!(facts.overlayWidget == \"form\" && facts.editing && facts.overlay != \"label\") && !(facts.overlayWidget == \"picker\" && facts.overlayQuery)"
+            "when": "!(facts.overlayWidget == \"form\" && (facts.overlay == \"palette\" || facts.editing && facts.overlay != \"label\")) && !(facts.overlayWidget != \"form\" && facts.overlayQuery)"
           }
         ]
       }
@@ -768,7 +779,7 @@
         "steps": [
           {
             "action": "overlay.submit",
-            "when": "facts.overlayWidget == \"form\" && (facts.overlay == \"label\" || facts.submitRow)"
+            "when": "facts.overlayWidget == \"form\" && facts.overlay != \"palette\" && (facts.overlay == \"label\" || facts.submitRow)"
           },
           {
             "action": "widget.handle",
@@ -789,11 +800,22 @@
             "args": {
               "command": "form.toggle"
             },
-            "when": "facts.overlayWidget == \"form\" && !facts.editing && !facts.submitRow && facts.overlay != \"label\" && !facts.fieldEditable"
+            "when": "facts.overlayWidget == \"form\" && facts.overlay != \"palette\" && !facts.editing && !facts.submitRow && facts.overlay != \"label\" && !facts.fieldEditable"
           },
           {
             "action": "overlay.pick",
-            "when": "facts.overlayWidget == \"picker\""
+            "when": "facts.overlay == \"palette\" && facts.overlayWidget == \"form\" && !facts.editing && !facts.fieldEditable"
+          },
+          {
+            "action": "overlay.pick",
+            "when": "facts.overlayWidget != \"form\" && facts.overlayChoice"
+          },
+          {
+            "action": "widget.handle",
+            "args": {
+              "command": "tree.fold.toggle"
+            },
+            "when": "facts.overlay == \"help\" && !facts.overlayChoice"
           },
           {
             "action": "overlay.close",
@@ -1283,7 +1305,25 @@
     {
       "ref": {
         "kind": "passthrough",
-        "id": "modal.palette"
+        "id": "modal.palette.picker"
+      },
+      "properties": {
+        "command": "modal.key"
+      }
+    },
+    {
+      "ref": {
+        "kind": "passthrough",
+        "id": "modal.palette.form"
+      },
+      "properties": {
+        "command": "modal.key"
+      }
+    },
+    {
+      "ref": {
+        "kind": "passthrough",
+        "id": "modal.help"
       },
       "properties": {
         "command": "modal.key"
@@ -1301,7 +1341,7 @@
         "mode": "modal",
         "scope": "modal",
         "command": "modal.escape",
-        "when": "facts.overlay == \"help\""
+        "when": "facts.overlay == \"help\" && !facts.editing"
       }
     },
     {
@@ -1346,7 +1386,7 @@
         "mode": "modal",
         "scope": "modal",
         "command": "modal.key",
-        "when": "facts.overlayWidget == \"form\" && facts.editing",
+        "when": "facts.editing",
         "args": {
           "widgetCommand": "input.kill.line.back"
         }
@@ -1364,7 +1404,7 @@
         "mode": "modal",
         "scope": "modal",
         "command": "modal.key",
-        "when": "facts.overlayWidget == \"form\" && facts.editing",
+        "when": "facts.editing",
         "args": {
           "widgetCommand": "input.kill.word.back"
         }
@@ -1382,7 +1422,7 @@
         "mode": "modal",
         "scope": "modal",
         "command": "modal.key",
-        "when": "facts.overlayWidget == \"form\" && facts.editing",
+        "when": "facts.editing",
         "args": {
           "widgetCommand": "input.line.start"
         }
@@ -1400,7 +1440,7 @@
         "mode": "modal",
         "scope": "modal",
         "command": "modal.key",
-        "when": "facts.overlayWidget == \"form\" && facts.editing",
+        "when": "facts.editing",
         "args": {
           "widgetCommand": "input.line.start"
         }
@@ -1418,7 +1458,7 @@
         "mode": "modal",
         "scope": "modal",
         "command": "modal.key",
-        "when": "facts.overlayWidget == \"form\" && facts.editing",
+        "when": "facts.editing",
         "args": {
           "widgetCommand": "input.line.end"
         }
@@ -1436,7 +1476,7 @@
         "mode": "modal",
         "scope": "modal",
         "command": "modal.key",
-        "when": "facts.overlayWidget == \"form\" && facts.editing",
+        "when": "facts.editing",
         "args": {
           "widgetCommand": "input.line.end"
         }
@@ -1454,7 +1494,7 @@
         "mode": "modal",
         "scope": "modal",
         "command": "modal.key",
-        "when": "facts.overlayWidget == \"form\" && facts.editing",
+        "when": "facts.editing",
         "args": {
           "widgetCommand": "input.char.left"
         }
@@ -1472,7 +1512,7 @@
         "mode": "modal",
         "scope": "modal",
         "command": "modal.key",
-        "when": "facts.overlayWidget == \"form\" && facts.editing",
+        "when": "facts.editing",
         "args": {
           "widgetCommand": "input.char.right"
         }
@@ -1508,7 +1548,7 @@
         "mode": "modal",
         "scope": "modal",
         "command": "modal.key",
-        "when": "facts.overlayWidget == \"picker\"",
+        "when": "!facts.editing && facts.overlayWidget != \"form\"",
         "args": {
           "widgetCommand": "picker.filter.start"
         }
@@ -1526,7 +1566,7 @@
         "mode": "modal",
         "scope": "modal",
         "command": "modal.key",
-        "when": "facts.overlayWidget == \"picker\"",
+        "when": "facts.editing && facts.overlayWidget != \"form\"",
         "args": {
           "widgetCommand": "input.backspace"
         }
@@ -2259,6 +2299,133 @@
             "action": "native.run",
             "args": {
               "command": "focus.prev"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "setting.set"
+      },
+      "properties": {}
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "node.select"
+      },
+      "properties": {
+        "steps": [
+          {
+            "action": "location.select",
+            "args": {
+              "kind": "node"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "node.shape.set"
+      },
+      "properties": {
+        "steps": [
+          {
+            "action": "property.mutate",
+            "args": {
+              "verb": "edit",
+              "targetKind": "node"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "node.class.set"
+      },
+      "properties": {
+        "steps": [
+          {
+            "action": "property.mutate",
+            "args": {
+              "verb": "edit",
+              "targetKind": "node"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "edge.kind.set"
+      },
+      "properties": {
+        "steps": [
+          {
+            "action": "property.mutate",
+            "args": {
+              "verb": "edit",
+              "scope": "active-edge",
+              "targetKind": "edge"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "diagram.direction.set"
+      },
+      "properties": {
+        "steps": [
+          {
+            "action": "property.mutate",
+            "args": {
+              "verb": "edit",
+              "scope": "level"
+            }
+          },
+          {
+            "action": "viewport.center"
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "view.theme.set"
+      },
+      "properties": {
+        "steps": [
+          {
+            "action": "setting.set",
+            "args": {
+              "key": "theme"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "palette.toggle.focus"
+      },
+      "properties": {
+        "steps": [
+          {
+            "action": "widget.handle",
+            "args": {
+              "command": "palette.toggle.focus"
             }
           }
         ]

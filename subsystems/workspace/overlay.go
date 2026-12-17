@@ -95,21 +95,7 @@ func (p overlayPage) submitValues() (map[string]any, error) {
 }
 
 func (s *Session) pickOverlay(invocation) error {
-	selected := s.page.current().handlePicker(core.Command{ID: picker.CmdConfirm})
-	if err := s.closeOverlay(invocation{}); err != nil {
-		return err
-	}
-	if selected != "" {
-		s.native = append(s.native, core.Command{ID: selected, Source: "palette"})
-	}
-	return nil
-}
-
-func (p overlayPage) handlePicker(command core.Command) string {
-	if p.picker == nil {
-		return ""
-	}
-	return p.picker.handle(command)
+	return s.handleOverlayWidget(core.Command{ID: picker.CmdConfirm})
 }
 
 func (s *Session) handleWidget(a invocation) error {
@@ -143,15 +129,24 @@ func (s *Session) handleOverlayWidget(command core.Command) error {
 	if current.handleForm(command) {
 		return s.submitOverlay(invocation{})
 	}
-	current.handlePicker(command)
-	current.handleWidget(command)
+	focus := current.focusID()
+	chosen, picked := current.handleWidget(command)
+	if picked {
+		if err := s.closeOverlay(invocation{}); err != nil {
+			return err
+		}
+		s.native = append(s.native, chosen)
+	} else if next := current.focusID(); next != focus {
+		s.native = append(s.native, core.Command{ID: core.CmdFocusTo, Args: map[string]any{"id": next}})
+	}
 	return nil
 }
 
-func (p overlayPage) handleWidget(command core.Command) {
-	if p.widget != nil {
-		p.widget.HandleCommand(command)
+func (p overlayPage) handleWidget(command core.Command) (core.Command, bool) {
+	if p.widget == nil {
+		return core.Command{}, false
 	}
+	return p.widget.handle(command)
 }
 
 func (p overlayPage) handleForm(command core.Command) bool {
@@ -167,7 +162,7 @@ func (s *Session) handleWidgetText(a invocation) error {
 	}
 	inputText := a.text("text")
 	if s.page.HasOverlay() {
-		return s.page.current().insertText(inputText)
+		return s.insertOverlayText(inputText)
 	}
 	if s.focus.Is(pane("properties")) && s.page.propertiesEditing() && inputText != "" {
 		return s.handlePropertyWidget(core.Command{ID: form.CmdInsert, Args: map[string]any{"text": inputText}})
@@ -175,23 +170,9 @@ func (s *Session) handleWidgetText(a invocation) error {
 	return nil
 }
 
-func (p overlayPage) insertText(text string) error {
-	if text == "" {
+func (s *Session) insertOverlayText(text string) error {
+	if text == "" || !s.page.current().editing() {
 		return nil
 	}
-	command := core.Command{ID: input.CmdInsert, Args: map[string]any{"text": text}}
-	if p.form != nil {
-		if p.form.editing() {
-			p.form.handle(formInsert(command))
-		}
-	} else if p.picker != nil {
-		p.picker.handle(core.Command{ID: picker.CmdFilterStart})
-		p.picker.handle(command)
-	}
-	return nil
-}
-
-func formInsert(command core.Command) core.Command {
-	command.ID = form.CmdInsert
-	return command
+	return s.handleOverlayWidget(core.Command{ID: input.CmdInsert, Args: map[string]any{"text": text}})
 }

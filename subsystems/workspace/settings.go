@@ -59,11 +59,20 @@ func (s *Session) cycleSetting(a invocation) error {
 	return s.configure(map[string]any{key: next})
 }
 
+func (s *Session) setSetting(a invocation) error {
+	key := a.text("key")
+	return s.configure(map[string]any{key: a.argument(key)})
+}
+
 func (s Session) choices(a invocation) []string {
 	if explicit := a.strings("choices"); len(explicit) > 0 {
 		return explicit
 	}
-	definitions := s.definitions.ByKind(a.text("choicesKind"))
+	return definitionIDs(s.definitions, a.text("choicesKind"))
+}
+
+func definitionIDs(defs catalog.Definitions, kind string) []string {
+	definitions := defs.ByKind(kind)
 	options := make([]string, 0, len(definitions))
 	for _, definition := range definitions {
 		options = append(options, definition.Ref().ID())

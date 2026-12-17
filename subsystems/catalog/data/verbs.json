@@ -433,7 +433,8 @@
               "up",
               "down"
             ],
-            "type": "string"
+            "type": "string",
+            "description": "Direction to move"
           }
         ],
         "adapter": "canvas.nav"
@@ -462,15 +463,18 @@
         "params": [
           {
             "name": "dx",
-            "type": "int"
+            "type": "int",
+            "description": "Columns; negative is left"
           },
           {
             "name": "dy",
-            "type": "int"
+            "type": "int",
+            "description": "Rows; negative is up"
           },
           {
             "name": "stepSetting",
-            "type": "string"
+            "type": "string",
+            "description": "Setting that multiplies the distance, such as nudge.step"
           }
         ],
         "adapter": "canvas.pan"
@@ -522,11 +526,13 @@
         "params": [
           {
             "name": "dx",
-            "type": "int"
+            "type": "int",
+            "description": "Columns; negative is left"
           },
           {
             "name": "dy",
-            "type": "int"
+            "type": "int",
+            "description": "Rows; negative is up"
           }
         ],
         "adapter": "node.nudge"
@@ -644,7 +650,31 @@
       "properties": {
         "id": "node.add",
         "description": "Add a new node to the active level",
-        "adapter": "node.add"
+        "adapter": "node.add",
+        "params": [
+          {
+            "name": "id",
+            "type": "string",
+            "description": "Node ID; blank picks the next free one"
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "description": "Node label; blank uses the ID"
+          },
+          {
+            "name": "shape",
+            "type": "string",
+            "description": "Node shape; blank uses the default",
+            "sourceQuery": "shape"
+          },
+          {
+            "name": "class",
+            "type": "string",
+            "description": "C4 class; blank uses the default",
+            "sourceQuery": "style"
+          }
+        ]
       }
     },
     {
@@ -667,7 +697,37 @@
       "properties": {
         "id": "node.add.linked",
         "description": "Add a new node connected from the selected node",
-        "adapter": "node.add.linked"
+        "adapter": "node.add.linked",
+        "params": [
+          {
+            "name": "id",
+            "type": "string",
+            "description": "Node ID; blank picks the next free one"
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "description": "Node label; blank uses the ID"
+          },
+          {
+            "name": "shape",
+            "type": "string",
+            "description": "Node shape; blank uses the default",
+            "sourceQuery": "shape"
+          },
+          {
+            "name": "class",
+            "type": "string",
+            "description": "C4 class; blank uses the default",
+            "sourceQuery": "style"
+          },
+          {
+            "name": "link",
+            "type": "string",
+            "description": "Edge style; blank uses the default",
+            "sourceQuery": "edge-kind"
+          }
+        ]
       }
     },
     {
@@ -1749,15 +1809,18 @@
         "params": [
           {
             "name": "dx",
-            "type": "int"
+            "type": "int",
+            "description": "Columns; negative is left"
           },
           {
             "name": "dy",
-            "type": "int"
+            "type": "int",
+            "description": "Rows; negative is up"
           },
           {
             "name": "stepSetting",
-            "type": "string"
+            "type": "string",
+            "description": "Setting that multiplies the distance, such as nudge.step"
           }
         ]
       }
@@ -2059,6 +2122,226 @@
         "schema": {
           "kind": "verb",
           "id": "properties.focus.prev"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "node.select"
+      },
+      "properties": {
+        "id": "node.select",
+        "description": "Select a node on the active level by ID",
+        "params": [
+          {
+            "name": "id",
+            "type": "string",
+            "description": "Node to select",
+            "required": true,
+            "sourceQuery": "level:node"
+          }
+        ],
+        "adapter": "node.select"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "node.select"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "node.select"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "node.shape.set"
+      },
+      "properties": {
+        "id": "node.shape.set",
+        "description": "Set the shape of the selected node",
+        "params": [
+          {
+            "name": "shape",
+            "type": "string",
+            "description": "Node shape",
+            "sourceQuery": "shape",
+            "required": true
+          }
+        ],
+        "adapter": "node.shape.set"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "node.shape.set"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "node.shape.set"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "node.class.set"
+      },
+      "properties": {
+        "id": "node.class.set",
+        "description": "Set the C4 class of the selected node",
+        "params": [
+          {
+            "name": "class",
+            "type": "string",
+            "description": "C4 class",
+            "sourceQuery": "style",
+            "required": true
+          }
+        ],
+        "adapter": "node.class.set"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "node.class.set"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "node.class.set"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "edge.kind.set"
+      },
+      "properties": {
+        "id": "edge.kind.set",
+        "description": "Set the style of the selected or attached edge",
+        "params": [
+          {
+            "name": "kind",
+            "type": "string",
+            "description": "Edge style",
+            "required": true,
+            "sourceQuery": "edge-kind"
+          }
+        ],
+        "adapter": "edge.kind.set"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "edge.kind.set"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "edge.kind.set"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "diagram.direction.set"
+      },
+      "properties": {
+        "id": "diagram.direction.set",
+        "description": "Set the flow direction of the active level",
+        "params": [
+          {
+            "name": "direction",
+            "type": "string",
+            "description": "Flow direction",
+            "required": true,
+            "enum": [
+              "TD",
+              "LR",
+              "BT",
+              "RL"
+            ]
+          }
+        ],
+        "adapter": "diagram.direction.set"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "diagram.direction.set"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "diagram.direction.set"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "view.theme.set"
+      },
+      "properties": {
+        "id": "view.theme.set",
+        "description": "Set the theme",
+        "params": [
+          {
+            "name": "theme",
+            "type": "string",
+            "description": "Theme",
+            "required": true,
+            "sourceQuery": "theme"
+          }
+        ],
+        "adapter": "view.theme.set"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "view.theme.set"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "view.theme.set"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "palette.toggle.focus"
+      },
+      "properties": {
+        "id": "palette.toggle.focus",
+        "description": "Move between the command list and its arguments",
+        "adapter": "palette.toggle.focus"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "palette.toggle.focus"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "palette.toggle.focus"
         }
       }
     }

@@ -24,7 +24,10 @@ func (s *Session) commit(change values.Change) error {
 }
 
 func (s *Session) mutate(a invocation) error {
-	target := s.target(a)
+	target := s.scopedTarget(a)
+	if kind := a.text("targetKind"); kind != "" && target.Kind() != kind {
+		return fmt.Errorf("%s needs a selected %s", a.rawEvent().Verb(), kind)
+	}
 	if target.Kind() == "" {
 		return nil
 	}
@@ -89,7 +92,7 @@ func (s *Session) resetProperties(a invocation) error {
 	return s.commit(values.NewChange("edit", entity.Ref(), edits))
 }
 
-func (s Session) cycleTarget(a invocation) values.Ref {
+func (s Session) scopedTarget(a invocation) values.Ref {
 	target := s.target(a)
 	switch a.text("scope") {
 	case "level":
@@ -102,7 +105,7 @@ func (s Session) cycleTarget(a invocation) values.Ref {
 }
 
 func (s *Session) cycleProperty(a invocation) error {
-	ref := s.cycleTarget(a)
+	ref := s.scopedTarget(a)
 	entity, ok := diagrams.Inspect(s.revision.Diagram(), ref)
 	if !ok {
 		return nil
@@ -112,20 +115,38 @@ func (s *Session) cycleProperty(a invocation) error {
 		key = incoming
 	}
 	before, _ := entity.Property(key)
-	next := nextChoice(text(before.Value()), s.choices(a))
+	next := nextChoice(choiceID(before), s.choices(a))
 	if next == "" {
 		return nil
 	}
 	return s.commit(values.NewChange("edit", ref, []values.Property{values.NewProperty(key, next, before.Editor())}))
 }
 
+// choiceID names a property's value the way its choices do: a reference such as
+// a node's class is listed by ID.
+func choiceID(property values.Property) string {
+	if ref, ok := property.Value().(values.Ref); ok {
+		return ref.ID()
+	}
+	return text(property.Value())
+}
+
 func (s *Session) insertEntity(a invocation) error {
 	level := s.pair.ActiveLevel()
 	target, serial := availableRef(level, a.text("kind"), a.text("prefix"))
-	data, _ := a.argument("properties").(map[string]any)
-	props := []values.Property{values.NewProperty("label", a.text("labelPrefix")+strconv.Itoa(serial), "text")}
-	for key, value := range data {
-		props = append(props, values.NewProperty(key, value, ""))
+	label := a.text("labelPrefix") + strconv.Itoa(serial)
+	if id := a.text("id"); id != "" {
+		target, label = values.NewRef(a.text("kind"), id, level.Path()), id
+	}
+	data := map[string]any{"label": label}
+	defaults, _ := a.argument("properties").(map[string]any)
+	maps.Copy(data, defaults)
+	for _, arg := range a.argsExcept("id", "kind", "prefix", "labelPrefix", "properties", "link", "count") {
+		data[arg.Key()] = arg.Value()
+	}
+	var props []values.Property
+	for _, key := range slices.Sorted(maps.Keys(data)) {
+		props = append(props, values.NewProperty(key, data[key], ""))
 	}
 	change := values.NewChange("add", target, props)
 	from := s.target(a)

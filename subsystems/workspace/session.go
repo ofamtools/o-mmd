@@ -167,12 +167,18 @@ func (s Session) settle(focus Focus, geometry values.Geometry, screen values.Siz
 		return s, false
 	}
 	s.focus = focus
+	s.page.current().focused(focus.Active().ID())
 	// Resizing a visible selection can reveal it again. Preserve an intentional
 	// pan away from the selection across focus and geometry changes.
 	reveal := resize && s.viewport.measurable() &&
 		s.viewport.Reveal(s.pair.Location(), s.scene).Position() == s.viewport.Position()
 	s.viewport = s.viewport.Resize(geometry).WithScreen(screen)
 	return s.reconcile(s.pair.Location(), reveal).publish(), true
+}
+
+func (s Session) refocus(focus Focus) Session {
+	s.focus = focus
+	return s.publish()
 }
 
 func (s Session) project() presentation.Snapshot {
@@ -204,7 +210,10 @@ func (s Session) facts() map[string]any {
 		"modalNotice": s.page.current().noticeText(), "hasSelection": !s.pair.Empty(),
 		"canZoomOut": !s.pair.AtRoot(), "parseError": len(s.revision.Diagnostics()) > 0,
 	}
-	for _, key := range []string{"overlay", "overlayWidget", "editing", "overlayQuery", "submitRow", "fieldEditable"} {
+	for _, key := range []string{
+		"overlay", "overlayWidget", "overlayQuery", "overlayChoice", "paletteHasArgs",
+		"editing", "submitRow", "fieldEditable",
+	} {
 		facts[key] = s.page.current().fact(key)
 	}
 	return facts

@@ -56,7 +56,7 @@ func TestBuiltinsProjectIntoNativeSurfaces(t *testing.T) {
 		t.Error("missing nested CLI command descriptors")
 	}
 	n, err := d.Overlay(rootRef("overlay", "help"))
-	if err != nil || n.Kind != ui.KindOverlay || n.Props["focusTrap"] != true || len(n.Children) != 2 {
+	if err != nil || n.Kind != ui.KindOverlay || n.Props["focusTrap"] != true || len(n.Children) != 3 {
 		t.Fatalf("help overlay: %+v, %v", n, err)
 	}
 	var shapes []struct {

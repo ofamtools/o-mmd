@@ -178,14 +178,14 @@ func TestNativeSnapshotDetachesTypedWidgetPayloads(t *testing.T) {
 func TestPaletteContextEnumeratesEveryCommand(t *testing.T) {
 	definitions := defaults(t)
 	graph, path := nestedGraph(definitions, "Node")
-	snapshot := testSnapshot(graph, path, definitions, "modal.palette", localRef("overlay", "palette"), 100, map[string]any{"mode": "modal"})
+	snapshot := testSnapshot(graph, path, definitions, "modal.palette.picker", localRef("overlay", "palette"), 100, map[string]any{"mode": "modal"})
 	root := View(snapshot)
 	ids := make([]string, 0, len(definitions.Commands()))
 	for _, spec := range definitions.Commands() {
 		ids = append(ids, spec.ID)
 	}
-	context := ui.ContextChain(root, "modal.palette", NewPage(snapshot).Facts())
-	palette := root.ByID("modal.palette")
+	context := ui.ContextChain(root, "modal.palette.picker", NewPage(snapshot).Facts())
+	palette := root.ByID("modal.palette.picker")
 	if palette == nil || !reflect.DeepEqual(ids, palette.Facts["paletteEntries"]) || !reflect.DeepEqual(ids, context[len(context)-1].Facts["paletteEntries"]) {
 		t.Fatal("palette did not expose the complete command catalog in native context")
 	}
