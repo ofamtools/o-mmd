@@ -115,7 +115,10 @@ func TestBindingsHelpRunsFocusedBinding(t *testing.T) {
 		{"normal", nil, "verb:view.split.toggle", func(eng *engine) bool {
 			return eng.session.configuration().Settings().Bool("splitView", false)
 		}},
-		{"raw", []string{"v"}, "verb:mode.visual", func(eng *engine) bool {
+		{"structured", []string{"v"}, "verb:mode.visual", func(eng *engine) bool {
+			return eng.session.focusMode() == "normal" && eng.session.Snapshot().Page().Focused().ID() == "canvas"
+		}},
+		{"raw", []string{"v", "g", "r"}, "verb:mode.visual", func(eng *engine) bool {
 			return eng.session.focusMode() == "normal" && eng.session.Snapshot().Page().Focused().ID() == "canvas"
 		}},
 	} {

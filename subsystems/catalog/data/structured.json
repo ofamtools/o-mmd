@@ -1,0 +1,3106 @@
+{
+  "name": "structured",
+  "priority": 2,
+  "entries": [
+    {
+      "ref": {
+        "kind": "line-pattern",
+        "id": "id"
+      },
+      "properties": {
+        "pattern": "[A-Za-z0-9_.]+(?:-+[A-Za-z0-9_.]+)*"
+      }
+    },
+    {
+      "ref": {
+        "kind": "line-pattern",
+        "id": "word"
+      },
+      "properties": {
+        "pattern": "[^\\s;]+"
+      }
+    },
+    {
+      "ref": {
+        "kind": "line-pattern",
+        "id": "line"
+      },
+      "properties": {
+        "pattern": "\\S(?:.*\\S)?"
+      }
+    },
+    {
+      "ref": {
+        "kind": "line-pattern",
+        "id": "statement"
+      },
+      "properties": {
+        "pattern": "[^\\s;](?:.*?[^\\s;])?"
+      }
+    },
+    {
+      "ref": {
+        "kind": "line-pattern",
+        "id": "label"
+      },
+      "properties": {
+        "pattern": "\"(?:[^\"\\\\]|\\\\.)*\"|[^\"\\[\\](){}|\\s](?:[^\"\\[\\](){}|]*[^\"\\[\\](){}|\\s])?",
+        "bare": "[A-Za-z0-9_-]+",
+        "reserved": [
+          "end",
+          "subgraph",
+          "graph",
+          "flowchart",
+          "direction",
+          "classdef",
+          "class",
+          "style"
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "line-pattern",
+        "id": "edge-label"
+      },
+      "properties": {
+        "pattern": "\"(?:[^\"\\\\]|\\\\.)*\"|[^\"|\\s](?:[^\"|]*[^\"|\\s])?",
+        "bare": "[^|\"\\\\\\s](?:[^|\"\\\\]*[^|\"\\\\\\s])?"
+      }
+    },
+    {
+      "ref": {
+        "kind": "line-pattern",
+        "id": "value"
+      },
+      "properties": {
+        "pattern": "\"(?:[^\"\\\\]|\\\\.)*\"|[^\\s\"]+",
+        "bare": "[^\\s\"=\\\\]+"
+      }
+    },
+    {
+      "ref": {
+        "kind": "shape",
+        "id": "rect"
+      },
+      "properties": {
+        "code": "r"
+      }
+    },
+    {
+      "ref": {
+        "kind": "shape",
+        "id": "rounded"
+      },
+      "properties": {
+        "code": "o"
+      }
+    },
+    {
+      "ref": {
+        "kind": "shape",
+        "id": "stadium"
+      },
+      "properties": {
+        "code": "s"
+      }
+    },
+    {
+      "ref": {
+        "kind": "shape",
+        "id": "diamond"
+      },
+      "properties": {
+        "code": "d"
+      }
+    },
+    {
+      "ref": {
+        "kind": "shape",
+        "id": "cylinder"
+      },
+      "properties": {
+        "code": "c"
+      }
+    },
+    {
+      "ref": {
+        "kind": "shape",
+        "id": "subroutine"
+      },
+      "properties": {
+        "code": "u"
+      }
+    },
+    {
+      "ref": {
+        "kind": "shape",
+        "id": "circle"
+      },
+      "properties": {
+        "code": "ci"
+      }
+    },
+    {
+      "ref": {
+        "kind": "shape",
+        "id": "hexagon"
+      },
+      "properties": {
+        "code": "x"
+      }
+    },
+    {
+      "ref": {
+        "kind": "edge-kind",
+        "id": "arrow"
+      },
+      "properties": {
+        "code": "a"
+      }
+    },
+    {
+      "ref": {
+        "kind": "edge-kind",
+        "id": "dotted"
+      },
+      "properties": {
+        "code": "d"
+      }
+    },
+    {
+      "ref": {
+        "kind": "edge-kind",
+        "id": "thick"
+      },
+      "properties": {
+        "code": "t"
+      }
+    },
+    {
+      "ref": {
+        "kind": "edge-kind",
+        "id": "open"
+      },
+      "properties": {
+        "code": "o"
+      }
+    },
+    {
+      "ref": {
+        "kind": "edge-kind",
+        "id": "bidirectional"
+      },
+      "properties": {
+        "code": "b"
+      }
+    },
+    {
+      "ref": {
+        "kind": "style",
+        "id": "app"
+      },
+      "properties": {
+        "code": "a"
+      }
+    },
+    {
+      "ref": {
+        "kind": "style",
+        "id": "biz"
+      },
+      "properties": {
+        "code": "b"
+      }
+    },
+    {
+      "ref": {
+        "kind": "style",
+        "id": "dat"
+      },
+      "properties": {
+        "code": "t"
+      }
+    },
+    {
+      "ref": {
+        "kind": "mermaid-operator",
+        "id": "dotted.both"
+      },
+      "properties": {
+        "label": "Dotted, both ways",
+        "code": "<-.->"
+      }
+    },
+    {
+      "ref": {
+        "kind": "mermaid-operator",
+        "id": "dotted.none"
+      },
+      "properties": {
+        "label": "Dotted link",
+        "code": "-.-"
+      }
+    },
+    {
+      "ref": {
+        "kind": "mermaid-operator",
+        "id": "thick.both"
+      },
+      "properties": {
+        "label": "Thick, both ways",
+        "code": "<==>"
+      }
+    },
+    {
+      "ref": {
+        "kind": "mermaid-operator",
+        "id": "thick.none"
+      },
+      "properties": {
+        "label": "Thick link",
+        "code": "==="
+      }
+    },
+    {
+      "ref": {
+        "kind": "dialect",
+        "id": "flowchart"
+      },
+      "properties": {
+        "code": "f"
+      }
+    },
+    {
+      "ref": {
+        "kind": "direction",
+        "id": "TD"
+      },
+      "properties": {
+        "code": "T",
+        "label": "Top down",
+        "aliases": [
+          "TB"
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "direction",
+        "id": "LR"
+      },
+      "properties": {
+        "code": "L",
+        "label": "Left to right",
+        "aliases": []
+      }
+    },
+    {
+      "ref": {
+        "kind": "direction",
+        "id": "BT"
+      },
+      "properties": {
+        "code": "B",
+        "label": "Bottom up",
+        "aliases": []
+      }
+    },
+    {
+      "ref": {
+        "kind": "direction",
+        "id": "RL"
+      },
+      "properties": {
+        "code": "R",
+        "label": "Right to left",
+        "aliases": []
+      }
+    },
+    {
+      "ref": {
+        "kind": "directive",
+        "id": "zoom-begin"
+      },
+      "properties": {
+        "code": "b",
+        "label": "Begin zoom level"
+      }
+    },
+    {
+      "ref": {
+        "kind": "directive",
+        "id": "zoom-end"
+      },
+      "properties": {
+        "code": "e",
+        "label": "End zoom level"
+      }
+    },
+    {
+      "ref": {
+        "kind": "directive",
+        "id": "zoom-file"
+      },
+      "properties": {
+        "code": "f",
+        "label": "Link zoom file"
+      }
+    },
+    {
+      "ref": {
+        "kind": "line-type",
+        "id": "blank"
+      },
+      "properties": {
+        "label": "Blank",
+        "placeholder": "‹type›  r ( s d c u 0 x box · e edge · g group · # note · p pick · a cycle",
+        "slots": []
+      }
+    },
+    {
+      "ref": {
+        "kind": "line-type",
+        "id": "header"
+      },
+      "properties": {
+        "label": "Header",
+        "key": "H",
+        "indents": true,
+        "slots": [
+          {
+            "id": "dialect",
+            "kind": "code",
+            "placeholder": "‹dialect›",
+            "sources": [
+              "dialect"
+            ],
+            "initial": "flowchart",
+            "tone": "accent"
+          },
+          {
+            "id": "direction",
+            "kind": "code",
+            "placeholder": "‹direction›",
+            "sources": [
+              "direction"
+            ],
+            "prefix": " ",
+            "initial": "TD",
+            "optional": true,
+            "noneCode": "-",
+            "tone": "accent"
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "line-type",
+        "id": "end"
+      },
+      "properties": {
+        "label": "End of group",
+        "lead": "end",
+        "slots": []
+      }
+    },
+    {
+      "ref": {
+        "kind": "line-type",
+        "id": "direction"
+      },
+      "properties": {
+        "label": "Direction",
+        "key": "D",
+        "lead": "direction",
+        "slots": [
+          {
+            "id": "direction",
+            "kind": "code",
+            "placeholder": "‹direction›",
+            "sources": [
+              "direction"
+            ],
+            "prefix": " ",
+            "initial": "LR",
+            "pending": true,
+            "tone": "accent"
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "line-type",
+        "id": "subgraph"
+      },
+      "properties": {
+        "label": "Group",
+        "key": "g",
+        "lead": "subgraph",
+        "indents": true,
+        "closing": {
+          "type": "end"
+        },
+        "subject": {
+          "kind": "group",
+          "slot": "id"
+        },
+        "slots": [
+          {
+            "id": "id",
+            "kind": "text",
+            "placeholder": "‹id›",
+            "prefix": " ",
+            "pattern": "id",
+            "unique": "group",
+            "tone": "text"
+          },
+          {
+            "id": "title",
+            "kind": "text",
+            "placeholder": "‹title›",
+            "prefix": " [",
+            "suffix": "]",
+            "pattern": "label",
+            "optional": true,
+            "tone": "text"
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "line-type",
+        "id": "classDef"
+      },
+      "properties": {
+        "label": "Class style",
+        "key": "C",
+        "lead": "classDef",
+        "subject": {
+          "kind": "style",
+          "slot": "name"
+        },
+        "slots": [
+          {
+            "id": "name",
+            "kind": "text",
+            "placeholder": "‹name›",
+            "prefix": " ",
+            "pattern": "word",
+            "unique": "style",
+            "declares": "style",
+            "tone": "class.*"
+          },
+          {
+            "id": "styles",
+            "kind": "text",
+            "placeholder": "‹styles›",
+            "prefix": " ",
+            "pattern": "statement",
+            "initial": "stroke-width:2px",
+            "pending": true,
+            "tone": "text"
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "line-type",
+        "id": "class"
+      },
+      "properties": {
+        "label": "Class members",
+        "lead": "class",
+        "key": "",
+        "slots": [
+          {
+            "id": "ids",
+            "kind": "text",
+            "placeholder": "‹ids›",
+            "prefix": " ",
+            "pattern": "word",
+            "tone": "text"
+          },
+          {
+            "id": "class",
+            "kind": "code",
+            "placeholder": "‹class›",
+            "sources": [
+              "style"
+            ],
+            "prefix": " ",
+            "pattern": "word",
+            "pending": true,
+            "tone": "class.*"
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "line-type",
+        "id": "prop"
+      },
+      "properties": {
+        "label": "Property",
+        "key": "P",
+        "lead": "%% @prop",
+        "subject": {
+          "kind": "node",
+          "slot": "id"
+        },
+        "slots": [
+          {
+            "id": "id",
+            "kind": "code",
+            "placeholder": "‹id›",
+            "sources": [
+              "level:node"
+            ],
+            "prefix": " ",
+            "pattern": "id",
+            "recent": 1,
+            "initial": "node1",
+            "tone": "text"
+          },
+          {
+            "id": "key",
+            "kind": "text",
+            "placeholder": "‹key›",
+            "prefix": " ",
+            "pattern": "id",
+            "initial": "note",
+            "pending": true,
+            "tone": "accent"
+          },
+          {
+            "id": "value",
+            "kind": "text",
+            "placeholder": "‹value›",
+            "prefix": "=",
+            "pattern": "value",
+            "initial": "value",
+            "pending": true,
+            "tone": "text"
+          },
+          {
+            "id": "more",
+            "kind": "text",
+            "placeholder": "‹more›",
+            "prefix": " ",
+            "pattern": "line",
+            "optional": true,
+            "tone": "text"
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "line-type",
+        "id": "zoom"
+      },
+      "properties": {
+        "label": "C4 zoom",
+        "key": "Z",
+        "lead": "%%",
+        "subject": {
+          "kind": "node",
+          "slot": "id"
+        },
+        "nests": {
+          "slot": "directive",
+          "open": "@zoom-begin",
+          "close": "@zoom-end",
+          "into": "id",
+          "margin": "%%"
+        },
+        "closing": {
+          "type": "zoom",
+          "values": {
+            "directive": "zoom-end"
+          }
+        },
+        "slots": [
+          {
+            "id": "directive",
+            "kind": "code",
+            "placeholder": "‹directive›",
+            "sources": [
+              "directive"
+            ],
+            "prefix": " ",
+            "only": [
+              "zoom-begin",
+              "zoom-end",
+              "zoom-file"
+            ],
+            "initial": "zoom-begin",
+            "tone": "accent"
+          },
+          {
+            "id": "id",
+            "kind": "code",
+            "placeholder": "‹id›",
+            "sources": [
+              "level:node"
+            ],
+            "prefix": " ",
+            "pattern": "id",
+            "recent": 1,
+            "initial": "node1",
+            "pending": true,
+            "tone": "text"
+          },
+          {
+            "id": "path",
+            "kind": "text",
+            "placeholder": "‹path›",
+            "prefix": " ",
+            "pattern": "value",
+            "optional": true,
+            "tone": "text"
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "line-type",
+        "id": "comment"
+      },
+      "properties": {
+        "label": "Comment",
+        "key": "#",
+        "lead": "%%",
+        "slots": [
+          {
+            "id": "comment",
+            "kind": "text",
+            "placeholder": "‹comment›",
+            "prefix": " ",
+            "pattern": "line",
+            "optional": true,
+            "loose": true,
+            "tone": "muted"
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "line-type",
+        "id": "edge"
+      },
+      "properties": {
+        "label": "Edge",
+        "key": "e",
+        "subject": {
+          "kind": "edge",
+          "slot": "from",
+          "to": "to"
+        },
+        "slots": [
+          {
+            "id": "from",
+            "kind": "code",
+            "placeholder": "‹from›",
+            "sources": [
+              "level:node"
+            ],
+            "pattern": "id",
+            "declares": "level:node",
+            "recent": 2,
+            "initial": "node1",
+            "tone": "text"
+          },
+          {
+            "id": "kind",
+            "kind": "code",
+            "placeholder": "‹kind›",
+            "sources": [
+              "edge-kind",
+              "mermaid-operator"
+            ],
+            "prefix": " ",
+            "symbols": true,
+            "initial": "arrow",
+            "tone": "accent"
+          },
+          {
+            "id": "label",
+            "kind": "text",
+            "placeholder": "‹label›",
+            "prefix": "|",
+            "suffix": "|",
+            "loose": true,
+            "pattern": "edge-label",
+            "optional": true,
+            "tone": "text"
+          },
+          {
+            "id": "to",
+            "kind": "code",
+            "placeholder": "‹to›",
+            "sources": [
+              "level:node"
+            ],
+            "prefix": " ",
+            "pattern": "id",
+            "declares": "level:node",
+            "recent": 1,
+            "initial": "node2",
+            "pending": true,
+            "tone": "text"
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "line-type",
+        "id": "node"
+      },
+      "properties": {
+        "label": "Box",
+        "key": "r",
+        "expand": "shape",
+        "subject": {
+          "kind": "node",
+          "slot": "id"
+        },
+        "slots": [
+          {
+            "id": "id",
+            "kind": "text",
+            "placeholder": "‹id›",
+            "pattern": "id",
+            "unique": "node",
+            "declares": "level:node",
+            "tone": "text"
+          },
+          {
+            "id": "shape",
+            "kind": "code",
+            "placeholder": "‹shape›",
+            "sources": [
+              "shape"
+            ],
+            "pending": true,
+            "initial": "rect",
+            "tone": "accent"
+          },
+          {
+            "id": "label",
+            "kind": "text",
+            "placeholder": "‹label›",
+            "wraps": "shape",
+            "pattern": "label",
+            "optional": true,
+            "tone": "text"
+          },
+          {
+            "id": "class",
+            "kind": "code",
+            "placeholder": "‹class›",
+            "sources": [
+              "style"
+            ],
+            "prefix": ":::",
+            "pattern": "id",
+            "optional": true,
+            "noneCode": "-",
+            "tone": "class.*"
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "line-type",
+        "id": "raw"
+      },
+      "properties": {
+        "label": "Mermaid source",
+        "slots": [
+          {
+            "id": "source",
+            "kind": "text",
+            "placeholder": "‹source›",
+            "pattern": "line",
+            "tone": "text"
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "setting",
+        "id": "raw.structured"
+      },
+      "properties": {
+        "value": true,
+        "description": "Edit Mermaid source line by line, slot by slot. Off uses the classic Raw Vim text editor.",
+        "controls": {
+          "value": {
+            "label": "raw.structured",
+            "editor": "bool",
+            "type": "bool",
+            "required": true
+          }
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "setting",
+        "id": "structured.selectReplace"
+      },
+      "properties": {
+        "value": true,
+        "description": "Typing on a selected text slot replaces its text. Off needs i or enter to edit.",
+        "controls": {
+          "value": {
+            "label": "structured.selectReplace",
+            "editor": "bool",
+            "type": "bool",
+            "required": true
+          }
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "mode",
+        "id": "raw"
+      },
+      "properties": {
+        "pane": "raw"
+      }
+    },
+    {
+      "ref": {
+        "kind": "mode",
+        "id": "structured"
+      },
+      "properties": {
+        "name": "structured",
+        "passthrough": true,
+        "label": "Structured",
+        "tone": "class.biz",
+        "followsFocus": true,
+        "pane": "raw"
+      }
+    },
+    {
+      "ref": {
+        "kind": "mode",
+        "id": "structured-edit"
+      },
+      "properties": {
+        "name": "structured-edit",
+        "passthrough": true,
+        "label": "Structured edit",
+        "tone": "class.dat",
+        "followsFocus": true,
+        "pane": "raw"
+      }
+    },
+    {
+      "ref": {
+        "kind": "page",
+        "id": "raw"
+      },
+      "properties": {
+        "structuredFormats": [
+          "mmd"
+        ],
+        "modes": [
+          {
+            "mode": "structured-edit",
+            "when": "facts.structured && facts.slotEditing"
+          },
+          {
+            "mode": "structured",
+            "when": "facts.structured"
+          },
+          {
+            "mode": "raw"
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "help-labels",
+        "id": "workspace"
+      },
+      "properties": {
+        "scopes": {
+          "app": "Everywhere",
+          "canvas": "Canvas",
+          "raw": "Raw source",
+          "structured": "Structured source",
+          "outline": "Outline",
+          "properties": "Properties pane",
+          "modal": "Overlay",
+          "bindings": "Bindings help"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "overlay",
+        "id": "slot-picker"
+      },
+      "properties": {
+        "mode": "modal",
+        "widget": "picker",
+        "source": "slots",
+        "focus": "modal.slots",
+        "form": "",
+        "submit": "",
+        "submitLabel": "",
+        "submitRow": false,
+        "editing": false,
+        "extra": "",
+        "view": {
+          "id": "modal",
+          "kind": "overlay",
+          "scope": "modal",
+          "title": "Pick · type to filter · enter choose · esc back",
+          "facts": {
+            "isolate": true
+          },
+          "props": {
+            "focusTrap": true,
+            "isolate": true,
+            "widthPct": 60,
+            "heightPct": 60
+          },
+          "children": [
+            {
+              "id": "modal.slots",
+              "kind": "picker",
+              "focusable": true,
+              "scope": "modal",
+              "box": {
+                "flex": 1
+              },
+              "traits": [
+                "nav",
+                "scroll",
+                "filter",
+                "select"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "passthrough",
+        "id": "modal.slots"
+      },
+      "properties": {
+        "command": "modal.key"
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "line.move"
+      },
+      "properties": {}
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "line.open"
+      },
+      "properties": {}
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "line.insert"
+      },
+      "properties": {}
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "line.delete"
+      },
+      "properties": {}
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "line.shift"
+      },
+      "properties": {}
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "line.reveal"
+      },
+      "properties": {}
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "slot.move"
+      },
+      "properties": {}
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "slot.cycle"
+      },
+      "properties": {}
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "slot.set"
+      },
+      "properties": {}
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "slot.clear"
+      },
+      "properties": {}
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "slot.edit"
+      },
+      "properties": {}
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "slot.commit"
+      },
+      "properties": {}
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "slot.leave"
+      },
+      "properties": {}
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "slot.type"
+      },
+      "properties": {}
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "structured.toggle"
+      },
+      "properties": {
+        "id": "structured.toggle",
+        "description": "Switch between the structured slot editor and classic Raw Vim",
+        "adapter": "structured.toggle",
+        "steps": [
+          {
+            "action": "setting.toggle",
+            "args": {
+              "key": "raw.structured"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "structured.toggle"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "structured.toggle"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "structured.line.move"
+      },
+      "properties": {
+        "id": "structured.line.move",
+        "description": "Move to another source line",
+        "adapter": "structured.line.move",
+        "steps": [
+          {
+            "action": "line.move",
+            "args": {
+              "direction": "down"
+            }
+          }
+        ],
+        "params": [
+          {
+            "name": "direction",
+            "type": "enum",
+            "description": "Which way",
+            "enum": [
+              "down",
+              "up",
+              "first",
+              "last"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "structured.line.move"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "structured.line.move"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "structured.line.open"
+      },
+      "properties": {
+        "id": "structured.line.open",
+        "description": "Open a blank source line",
+        "adapter": "structured.line.open",
+        "steps": [
+          {
+            "action": "line.open",
+            "args": {
+              "direction": "below"
+            }
+          }
+        ],
+        "params": [
+          {
+            "name": "direction",
+            "type": "enum",
+            "description": "Which way",
+            "enum": [
+              "below",
+              "above"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "structured.line.open"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "structured.line.open"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "structured.line.delete"
+      },
+      "properties": {
+        "id": "structured.line.delete",
+        "description": "Delete the current source line",
+        "adapter": "structured.line.delete",
+        "steps": [
+          {
+            "action": "line.delete"
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "structured.line.delete"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "structured.line.delete"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "structured.line.shift"
+      },
+      "properties": {
+        "id": "structured.line.shift",
+        "description": "Move the current source line",
+        "adapter": "structured.line.shift",
+        "steps": [
+          {
+            "action": "line.shift",
+            "args": {
+              "direction": "down"
+            }
+          }
+        ],
+        "params": [
+          {
+            "name": "direction",
+            "type": "enum",
+            "description": "Which way",
+            "enum": [
+              "down",
+              "up"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "structured.line.shift"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "structured.line.shift"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "structured.insert"
+      },
+      "properties": {
+        "id": "structured.insert",
+        "description": "Insert a line of one type on the blank line, or below the current one",
+        "adapter": "structured.insert",
+        "steps": [
+          {
+            "action": "line.insert",
+            "args": {
+              "type": "node"
+            }
+          }
+        ],
+        "params": [
+          {
+            "name": "type",
+            "type": "string",
+            "description": "Line type",
+            "sourceQuery": "line-type"
+          },
+          {
+            "name": "value",
+            "type": "string",
+            "description": "Shape of a box",
+            "sourceQuery": "shape"
+          },
+          {
+            "name": "focus",
+            "type": "string",
+            "description": "Slot to select first"
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "structured.insert"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "structured.insert"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "structured.slot.move"
+      },
+      "properties": {
+        "id": "structured.slot.move",
+        "description": "Move to another slot on the line",
+        "adapter": "structured.slot.move",
+        "steps": [
+          {
+            "action": "slot.move",
+            "args": {
+              "direction": "next"
+            }
+          }
+        ],
+        "params": [
+          {
+            "name": "direction",
+            "type": "enum",
+            "description": "Which way",
+            "enum": [
+              "next",
+              "previous",
+              "first",
+              "last"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "structured.slot.move"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "structured.slot.move"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "structured.slot.cycle"
+      },
+      "properties": {
+        "id": "structured.slot.cycle",
+        "description": "Cycle the selected slot through its choices",
+        "adapter": "structured.slot.cycle",
+        "steps": [
+          {
+            "action": "slot.cycle",
+            "args": {
+              "direction": "next"
+            }
+          }
+        ],
+        "params": [
+          {
+            "name": "direction",
+            "type": "enum",
+            "description": "Which way",
+            "enum": [
+              "next",
+              "previous"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "structured.slot.cycle"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "structured.slot.cycle"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "structured.set"
+      },
+      "properties": {
+        "id": "structured.set",
+        "description": "Set the selected slot",
+        "adapter": "structured.set",
+        "steps": [
+          {
+            "action": "slot.set"
+          }
+        ],
+        "params": [
+          {
+            "name": "value",
+            "type": "string",
+            "description": "Choice id or text"
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "structured.set"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "structured.set"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "structured.clear"
+      },
+      "properties": {
+        "id": "structured.clear",
+        "description": "Clear the selected slot to its placeholder",
+        "adapter": "structured.clear",
+        "steps": [
+          {
+            "action": "slot.clear"
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "structured.clear"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "structured.clear"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "structured.edit"
+      },
+      "properties": {
+        "id": "structured.edit",
+        "description": "Edit the text of the selected slot",
+        "adapter": "structured.edit",
+        "steps": [
+          {
+            "action": "slot.edit"
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "structured.edit"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "structured.edit"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "structured.commit"
+      },
+      "properties": {
+        "id": "structured.commit",
+        "description": "Commit the slot and go to another one",
+        "adapter": "structured.commit",
+        "steps": [
+          {
+            "action": "slot.commit",
+            "args": {
+              "direction": "next"
+            }
+          }
+        ],
+        "params": [
+          {
+            "name": "direction",
+            "type": "enum",
+            "description": "Which way",
+            "enum": [
+              "next",
+              "previous",
+              "stay"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "structured.commit"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "structured.commit"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "structured.leave"
+      },
+      "properties": {
+        "id": "structured.leave",
+        "description": "Stop typing and select the slot",
+        "adapter": "structured.leave",
+        "steps": [
+          {
+            "action": "slot.leave"
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "structured.leave"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "structured.leave"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "structured.pick"
+      },
+      "properties": {
+        "id": "structured.pick",
+        "description": "Pick from every line type or slot choice",
+        "adapter": "structured.pick",
+        "steps": [
+          {
+            "action": "overlay.open",
+            "args": {
+              "overlay": "slot-picker"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "structured.pick"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "structured.pick"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "structured.enter"
+      },
+      "properties": {
+        "id": "structured.enter",
+        "description": "Commit a typed code, edit text, or open the picker",
+        "adapter": "structured.enter",
+        "steps": [
+          {
+            "action": "slot.commit",
+            "args": {
+              "direction": "stay"
+            },
+            "when": "facts.slotCode != \"\""
+          },
+          {
+            "action": "overlay.open",
+            "args": {
+              "overlay": "slot-picker"
+            },
+            "when": "facts.slotCode == \"\" && (facts.lineBlank || facts.slotKind == \"code\")"
+          },
+          {
+            "action": "slot.edit",
+            "when": "facts.slotKind == \"text\""
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "structured.enter"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "structured.enter"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "structured.save"
+      },
+      "properties": {
+        "id": "structured.save",
+        "description": "Commit the edited slot and save",
+        "adapter": "structured.save",
+        "steps": [
+          {
+            "action": "slot.commit",
+            "args": {
+              "direction": "stay"
+            }
+          },
+          {
+            "action": "document.save"
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "structured.save"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "structured.save"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "structured.key"
+      },
+      "properties": {
+        "id": "structured.key",
+        "description": "Forward a key to the selected slot",
+        "adapter": "structured.key",
+        "steps": [
+          {
+            "action": "slot.type"
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "capability",
+        "id": "structured.key"
+      },
+      "properties": {
+        "schema": {
+          "kind": "verb",
+          "id": "structured.key"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "raw.key"
+      },
+      "properties": {
+        "steps": [
+          {
+            "action": "slot.type",
+            "when": "facts.structured"
+          },
+          {
+            "action": "widget.handle",
+            "args": {
+              "command": "input.key"
+            },
+            "when": "!facts.structured"
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "mode.raw"
+      },
+      "properties": {
+        "steps": [
+          {
+            "action": "line.reveal",
+            "when": "facts.structured"
+          },
+          {
+            "action": "native.run",
+            "args": {
+              "command": "focus.to",
+              "id": "raw"
+            }
+          },
+          {
+            "action": "native.run",
+            "args": {
+              "command": "mode.set",
+              "mode": "structured"
+            },
+            "when": "facts.structured"
+          },
+          {
+            "action": "native.run",
+            "args": {
+              "command": "mode.set",
+              "mode": "raw"
+            },
+            "when": "!facts.structured"
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "verb",
+        "id": "modal.submit"
+      },
+      "properties": {
+        "steps": [
+          {
+            "action": "overlay.submit",
+            "when": "facts.overlayWidget == \"form\" && facts.overlay != \"palette\""
+          },
+          {
+            "action": "overlay.pick",
+            "when": "facts.overlay == \"palette\" || facts.overlay == \"slot-picker\""
+          },
+          {
+            "action": "overlay.close",
+            "when": "facts.overlayWidget == \"markdown\""
+          }
+        ]
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "structured/p"
+      },
+      "properties": {
+        "mode": "structured",
+        "scope": "structured",
+        "keys": [
+          "p"
+        ],
+        "command": "structured.pick",
+        "when": "!(\"p\" in facts.slotClaims) && (facts.lineBlank || facts.slotKind == \"code\")",
+        "hint": "pick"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "structured/enter"
+      },
+      "properties": {
+        "mode": "structured",
+        "scope": "structured",
+        "keys": [
+          "enter"
+        ],
+        "command": "structured.enter",
+        "hint": "pick/edit"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "structured/space.next"
+      },
+      "properties": {
+        "mode": "structured",
+        "scope": "structured",
+        "keys": [
+          "space"
+        ],
+        "command": "structured.slot.cycle",
+        "when": "!(\"space\" in facts.slotClaims) && facts.slotKind == \"code\"",
+        "args": {
+          "direction": "next"
+        },
+        "hint": "cycle"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "structured/+.next"
+      },
+      "properties": {
+        "mode": "structured",
+        "scope": "structured",
+        "keys": [
+          "+"
+        ],
+        "command": "structured.slot.cycle",
+        "when": "!(\"+\" in facts.slotClaims) && facts.slotKind == \"code\"",
+        "args": {
+          "direction": "next"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "structured/ctrl+n"
+      },
+      "properties": {
+        "mode": "structured",
+        "scope": "structured",
+        "keys": [
+          "ctrl+n"
+        ],
+        "command": "structured.slot.cycle",
+        "when": "facts.slotKind == \"code\"",
+        "args": {
+          "direction": "next"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "structured/-"
+      },
+      "properties": {
+        "mode": "structured",
+        "scope": "structured",
+        "keys": [
+          "-"
+        ],
+        "command": "structured.slot.cycle",
+        "when": "!(\"-\" in facts.slotClaims) && facts.slotKind == \"code\"",
+        "args": {
+          "direction": "previous"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "structured/ctrl+p"
+      },
+      "properties": {
+        "mode": "structured",
+        "scope": "structured",
+        "keys": [
+          "ctrl+p"
+        ],
+        "command": "structured.slot.cycle",
+        "when": "facts.slotKind == \"code\"",
+        "args": {
+          "direction": "previous"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "structured/j"
+      },
+      "properties": {
+        "mode": "structured",
+        "scope": "structured",
+        "keys": [
+          "j"
+        ],
+        "command": "structured.line.move",
+        "when": "!(\"j\" in facts.slotClaims)",
+        "args": {
+          "direction": "down"
+        },
+        "hint": "line"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "structured/k"
+      },
+      "properties": {
+        "mode": "structured",
+        "scope": "structured",
+        "keys": [
+          "k"
+        ],
+        "command": "structured.line.move",
+        "when": "!(\"k\" in facts.slotClaims)",
+        "args": {
+          "direction": "up"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "structured/down"
+      },
+      "properties": {
+        "mode": "structured",
+        "scope": "structured",
+        "keys": [
+          "down"
+        ],
+        "command": "structured.line.move",
+        "args": {
+          "direction": "down"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "structured/up"
+      },
+      "properties": {
+        "mode": "structured",
+        "scope": "structured",
+        "keys": [
+          "up"
+        ],
+        "command": "structured.line.move",
+        "args": {
+          "direction": "up"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "structured/h"
+      },
+      "properties": {
+        "mode": "structured",
+        "scope": "structured",
+        "keys": [
+          "h"
+        ],
+        "command": "structured.slot.move",
+        "when": "!(\"h\" in facts.slotClaims)",
+        "args": {
+          "direction": "previous"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "structured/l"
+      },
+      "properties": {
+        "mode": "structured",
+        "scope": "structured",
+        "keys": [
+          "l"
+        ],
+        "command": "structured.slot.move",
+        "when": "!(\"l\" in facts.slotClaims)",
+        "args": {
+          "direction": "next"
+        },
+        "hint": "slot"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "structured/left"
+      },
+      "properties": {
+        "mode": "structured",
+        "scope": "structured",
+        "keys": [
+          "left"
+        ],
+        "command": "structured.slot.move",
+        "args": {
+          "direction": "previous"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "structured/right"
+      },
+      "properties": {
+        "mode": "structured",
+        "scope": "structured",
+        "keys": [
+          "right"
+        ],
+        "command": "structured.slot.move",
+        "args": {
+          "direction": "next"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "structured/tab"
+      },
+      "properties": {
+        "mode": "structured",
+        "scope": "structured",
+        "keys": [
+          "tab"
+        ],
+        "command": "structured.commit",
+        "args": {
+          "direction": "next"
+        },
+        "hint": "next slot"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "structured/shift+tab"
+      },
+      "properties": {
+        "mode": "structured",
+        "scope": "structured",
+        "keys": [
+          "shift+tab"
+        ],
+        "command": "structured.commit",
+        "args": {
+          "direction": "previous"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "structured/i"
+      },
+      "properties": {
+        "mode": "structured",
+        "scope": "structured",
+        "keys": [
+          "i"
+        ],
+        "command": "structured.edit",
+        "when": "!(\"i\" in facts.slotClaims) && facts.slotKind == \"text\"",
+        "hint": "edit"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "structured/o"
+      },
+      "properties": {
+        "mode": "structured",
+        "scope": "structured",
+        "keys": [
+          "o"
+        ],
+        "command": "structured.line.open",
+        "when": "!(\"o\" in facts.slotClaims)",
+        "args": {
+          "direction": "below"
+        },
+        "hint": "new line"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "structured/O"
+      },
+      "properties": {
+        "mode": "structured",
+        "scope": "structured",
+        "keys": [
+          "O"
+        ],
+        "command": "structured.line.open",
+        "when": "!(\"O\" in facts.slotClaims)",
+        "args": {
+          "direction": "above"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "structured/d d"
+      },
+      "properties": {
+        "mode": "structured",
+        "scope": "structured",
+        "keys": [
+          "d",
+          "d"
+        ],
+        "command": "structured.line.delete",
+        "when": "!(\"d\" in facts.slotClaims)",
+        "hint": "delete line"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "structured/x.clear"
+      },
+      "properties": {
+        "mode": "structured",
+        "scope": "structured",
+        "keys": [
+          "x"
+        ],
+        "command": "structured.clear",
+        "when": "!(\"x\" in facts.slotClaims) && !facts.lineBlank && facts.slotOptional",
+        "hint": "clear"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "structured/x.delete"
+      },
+      "properties": {
+        "mode": "structured",
+        "scope": "structured",
+        "keys": [
+          "x"
+        ],
+        "command": "structured.line.delete",
+        "when": "!(\"x\" in facts.slotClaims) && !facts.lineBlank && !facts.slotOptional",
+        "hint": "delete line"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "structured/backspace"
+      },
+      "properties": {
+        "mode": "structured",
+        "scope": "structured",
+        "keys": [
+          "backspace"
+        ],
+        "command": "structured.clear",
+        "when": "(facts.slotOptional || facts.slotCode != \"\")"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "structured/J"
+      },
+      "properties": {
+        "mode": "structured",
+        "scope": "structured",
+        "keys": [
+          "J"
+        ],
+        "command": "structured.line.shift",
+        "when": "!(\"J\" in facts.slotClaims)",
+        "args": {
+          "direction": "down"
+        },
+        "hint": "move line"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "structured/K"
+      },
+      "properties": {
+        "mode": "structured",
+        "scope": "structured",
+        "keys": [
+          "K"
+        ],
+        "command": "structured.line.shift",
+        "when": "!(\"K\" in facts.slotClaims)",
+        "args": {
+          "direction": "up"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "structured/u.undo"
+      },
+      "properties": {
+        "mode": "structured",
+        "scope": "structured",
+        "keys": [
+          "u"
+        ],
+        "command": "history.undo",
+        "when": "!(\"u\" in facts.slotClaims) && !facts.lineBlank",
+        "hint": "undo"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "structured/ctrl+z"
+      },
+      "properties": {
+        "mode": "structured",
+        "scope": "structured",
+        "keys": [
+          "ctrl+z"
+        ],
+        "command": "history.undo"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "structured/ctrl+r"
+      },
+      "properties": {
+        "mode": "structured",
+        "scope": "structured",
+        "keys": [
+          "ctrl+r"
+        ],
+        "command": "history.redo",
+        "hint": "redo"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "structured/g r"
+      },
+      "properties": {
+        "mode": "structured",
+        "scope": "structured",
+        "keys": [
+          "g",
+          "r"
+        ],
+        "command": "structured.toggle",
+        "when": "!(\"g\" in facts.slotClaims)",
+        "hint": "classic raw"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "structured/g v"
+      },
+      "properties": {
+        "mode": "structured",
+        "scope": "structured",
+        "keys": [
+          "g",
+          "v"
+        ],
+        "command": "mode.visual",
+        "when": "!(\"g\" in facts.slotClaims)",
+        "hint": "visual"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "structured/q"
+      },
+      "properties": {
+        "mode": "structured",
+        "scope": "structured",
+        "keys": [
+          "q"
+        ],
+        "command": "mode.visual",
+        "when": "!(\"q\" in facts.slotClaims)",
+        "hint": "visual"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "structured/esc.leave"
+      },
+      "properties": {
+        "mode": "structured",
+        "scope": "structured",
+        "keys": [
+          "esc"
+        ],
+        "command": "structured.leave",
+        "when": "(facts.slotCode != \"\" || facts.slotFilling)"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "structured/esc"
+      },
+      "properties": {
+        "mode": "structured",
+        "scope": "structured",
+        "keys": [
+          "esc"
+        ],
+        "command": "mode.visual",
+        "when": "facts.slotCode == \"\" && !facts.slotFilling"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "structured/?"
+      },
+      "properties": {
+        "mode": "structured",
+        "scope": "structured",
+        "keys": [
+          "?"
+        ],
+        "command": "help.toggle",
+        "when": "!(\"?\" in facts.slotClaims)",
+        "hint": "bindings"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "structured/:"
+      },
+      "properties": {
+        "mode": "structured",
+        "scope": "structured",
+        "keys": [
+          ":"
+        ],
+        "command": "palette.open",
+        "when": "!(\":\" in facts.slotClaims)",
+        "hint": "cmd"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "structured/V"
+      },
+      "properties": {
+        "mode": "structured",
+        "scope": "structured",
+        "keys": [
+          "V"
+        ],
+        "command": "view.split.toggle",
+        "when": "!(\"V\" in facts.slotClaims)",
+        "hint": "split"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "structured/ctrl+s"
+      },
+      "properties": {
+        "mode": "structured",
+        "scope": "structured",
+        "keys": [
+          "ctrl+s"
+        ],
+        "command": "file.save",
+        "hint": "save"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "structured/ctrl+c"
+      },
+      "properties": {
+        "mode": "structured",
+        "scope": "structured",
+        "keys": [
+          "ctrl+c"
+        ],
+        "command": "app.quit"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "structured/r.insert"
+      },
+      "properties": {
+        "mode": "structured",
+        "scope": "structured",
+        "keys": [
+          "r"
+        ],
+        "command": "structured.insert",
+        "when": "!(\"r\" in facts.slotClaims) && facts.lineBlank",
+        "args": {
+          "type": "node",
+          "value": "rect"
+        },
+        "hint": "rect"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "structured/(.insert"
+      },
+      "properties": {
+        "mode": "structured",
+        "scope": "structured",
+        "keys": [
+          "("
+        ],
+        "command": "structured.insert",
+        "when": "!(\"(\" in facts.slotClaims) && facts.lineBlank",
+        "args": {
+          "type": "node",
+          "value": "rounded"
+        },
+        "hint": "rounded"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "structured/s.insert"
+      },
+      "properties": {
+        "mode": "structured",
+        "scope": "structured",
+        "keys": [
+          "s"
+        ],
+        "command": "structured.insert",
+        "when": "!(\"s\" in facts.slotClaims) && facts.lineBlank",
+        "args": {
+          "type": "node",
+          "value": "stadium"
+        },
+        "hint": "stadium"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "structured/d.insert"
+      },
+      "properties": {
+        "mode": "structured",
+        "scope": "structured",
+        "keys": [
+          "d"
+        ],
+        "command": "structured.insert",
+        "when": "!(\"d\" in facts.slotClaims) && facts.lineBlank",
+        "args": {
+          "type": "node",
+          "value": "diamond"
+        },
+        "hint": "diamond"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "structured/c.insert"
+      },
+      "properties": {
+        "mode": "structured",
+        "scope": "structured",
+        "keys": [
+          "c"
+        ],
+        "command": "structured.insert",
+        "when": "!(\"c\" in facts.slotClaims) && facts.lineBlank",
+        "args": {
+          "type": "node",
+          "value": "cylinder"
+        },
+        "hint": "cylinder"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "structured/u.insert"
+      },
+      "properties": {
+        "mode": "structured",
+        "scope": "structured",
+        "keys": [
+          "u"
+        ],
+        "command": "structured.insert",
+        "when": "!(\"u\" in facts.slotClaims) && facts.lineBlank",
+        "args": {
+          "type": "node",
+          "value": "subroutine"
+        },
+        "hint": "subroutine"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "structured/0.insert"
+      },
+      "properties": {
+        "mode": "structured",
+        "scope": "structured",
+        "keys": [
+          "0"
+        ],
+        "command": "structured.insert",
+        "when": "!(\"0\" in facts.slotClaims) && facts.lineBlank",
+        "args": {
+          "type": "node",
+          "value": "circle"
+        },
+        "hint": "circle"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "structured/x.insert"
+      },
+      "properties": {
+        "mode": "structured",
+        "scope": "structured",
+        "keys": [
+          "x"
+        ],
+        "command": "structured.insert",
+        "when": "!(\"x\" in facts.slotClaims) && facts.lineBlank",
+        "args": {
+          "type": "node",
+          "value": "hexagon"
+        },
+        "hint": "hexagon"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "structured/e.insert"
+      },
+      "properties": {
+        "mode": "structured",
+        "scope": "structured",
+        "keys": [
+          "e"
+        ],
+        "command": "structured.insert",
+        "when": "!(\"e\" in facts.slotClaims) && facts.lineBlank",
+        "args": {
+          "type": "edge"
+        },
+        "hint": "edge"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "structured/g.insert"
+      },
+      "properties": {
+        "mode": "structured",
+        "scope": "structured",
+        "keys": [
+          "g"
+        ],
+        "command": "structured.insert",
+        "when": "!(\"g\" in facts.slotClaims) && facts.lineBlank",
+        "args": {
+          "type": "subgraph"
+        },
+        "hint": "group"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "structured/H.insert"
+      },
+      "properties": {
+        "mode": "structured",
+        "scope": "structured",
+        "keys": [
+          "H"
+        ],
+        "command": "structured.insert",
+        "when": "!(\"H\" in facts.slotClaims) && facts.lineBlank",
+        "args": {
+          "type": "header"
+        },
+        "hint": "header"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "structured/D.insert"
+      },
+      "properties": {
+        "mode": "structured",
+        "scope": "structured",
+        "keys": [
+          "D"
+        ],
+        "command": "structured.insert",
+        "when": "!(\"D\" in facts.slotClaims) && facts.lineBlank",
+        "args": {
+          "type": "direction"
+        },
+        "hint": "direction"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "structured/C.insert"
+      },
+      "properties": {
+        "mode": "structured",
+        "scope": "structured",
+        "keys": [
+          "C"
+        ],
+        "command": "structured.insert",
+        "when": "!(\"C\" in facts.slotClaims) && facts.lineBlank",
+        "args": {
+          "type": "classDef"
+        },
+        "hint": "class style"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "structured/P.insert"
+      },
+      "properties": {
+        "mode": "structured",
+        "scope": "structured",
+        "keys": [
+          "P"
+        ],
+        "command": "structured.insert",
+        "when": "!(\"P\" in facts.slotClaims) && facts.lineBlank",
+        "args": {
+          "type": "prop"
+        },
+        "hint": "property"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "structured/Z.insert"
+      },
+      "properties": {
+        "mode": "structured",
+        "scope": "structured",
+        "keys": [
+          "Z"
+        ],
+        "command": "structured.insert",
+        "when": "!(\"Z\" in facts.slotClaims) && facts.lineBlank",
+        "args": {
+          "type": "zoom"
+        },
+        "hint": "zoom"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "structured/#.insert"
+      },
+      "properties": {
+        "mode": "structured",
+        "scope": "structured",
+        "keys": [
+          "#"
+        ],
+        "command": "structured.insert",
+        "when": "!(\"#\" in facts.slotClaims) && facts.lineBlank",
+        "args": {
+          "type": "comment"
+        },
+        "hint": "comment"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "structured/a.cycle"
+      },
+      "properties": {
+        "mode": "structured",
+        "scope": "structured",
+        "keys": [
+          "a"
+        ],
+        "command": "structured.insert",
+        "when": "!(\"a\" in facts.slotClaims) && facts.lineBlank",
+        "args": {
+          "type": "node",
+          "value": "rect",
+          "focus": "shape"
+        },
+        "hint": "box, then cycle"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "structured/space.cycle"
+      },
+      "properties": {
+        "mode": "structured",
+        "scope": "structured",
+        "keys": [
+          "space"
+        ],
+        "command": "structured.insert",
+        "when": "!(\"space\" in facts.slotClaims) && facts.lineBlank",
+        "args": {
+          "type": "node",
+          "value": "rect",
+          "focus": "shape"
+        },
+        "hint": "box, then cycle"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "structured-edit/enter"
+      },
+      "properties": {
+        "mode": "structured-edit",
+        "scope": "structured",
+        "keys": [
+          "enter"
+        ],
+        "command": "structured.commit",
+        "args": {
+          "direction": "next"
+        },
+        "hint": "commit"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "structured-edit/tab"
+      },
+      "properties": {
+        "mode": "structured-edit",
+        "scope": "structured",
+        "keys": [
+          "tab"
+        ],
+        "command": "structured.commit",
+        "args": {
+          "direction": "next"
+        },
+        "hint": "next slot"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "structured-edit/shift+tab"
+      },
+      "properties": {
+        "mode": "structured-edit",
+        "scope": "structured",
+        "keys": [
+          "shift+tab"
+        ],
+        "command": "structured.commit",
+        "args": {
+          "direction": "previous"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "structured-edit/esc"
+      },
+      "properties": {
+        "mode": "structured-edit",
+        "scope": "structured",
+        "keys": [
+          "esc"
+        ],
+        "command": "structured.leave",
+        "hint": "select"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "structured-edit/ctrl+s"
+      },
+      "properties": {
+        "mode": "structured-edit",
+        "scope": "structured",
+        "keys": [
+          "ctrl+s"
+        ],
+        "command": "structured.save",
+        "hint": "save"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "structured-edit/ctrl+c"
+      },
+      "properties": {
+        "mode": "structured-edit",
+        "scope": "structured",
+        "keys": [
+          "ctrl+c"
+        ],
+        "command": "app.quit"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "structured-edit/backspace"
+      },
+      "properties": {
+        "mode": "structured-edit",
+        "scope": "structured",
+        "keys": [
+          "backspace"
+        ],
+        "command": "structured.key",
+        "args": {
+          "widgetCommand": "input.backspace"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "structured-edit/ctrl+u"
+      },
+      "properties": {
+        "mode": "structured-edit",
+        "scope": "structured",
+        "keys": [
+          "ctrl+u"
+        ],
+        "command": "structured.key",
+        "args": {
+          "widgetCommand": "input.kill.line.back"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "structured-edit/ctrl+k"
+      },
+      "properties": {
+        "mode": "structured-edit",
+        "scope": "structured",
+        "keys": [
+          "ctrl+k"
+        ],
+        "command": "structured.key",
+        "args": {
+          "widgetCommand": "input.kill.line.forward"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "structured-edit/ctrl+w"
+      },
+      "properties": {
+        "mode": "structured-edit",
+        "scope": "structured",
+        "keys": [
+          "ctrl+w"
+        ],
+        "command": "structured.key",
+        "args": {
+          "widgetCommand": "input.kill.word.back"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "structured-edit/ctrl+a"
+      },
+      "properties": {
+        "mode": "structured-edit",
+        "scope": "structured",
+        "keys": [
+          "ctrl+a"
+        ],
+        "command": "structured.key",
+        "args": {
+          "widgetCommand": "input.line.start"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "structured-edit/home"
+      },
+      "properties": {
+        "mode": "structured-edit",
+        "scope": "structured",
+        "keys": [
+          "home"
+        ],
+        "command": "structured.key",
+        "args": {
+          "widgetCommand": "input.line.start"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "structured-edit/ctrl+e"
+      },
+      "properties": {
+        "mode": "structured-edit",
+        "scope": "structured",
+        "keys": [
+          "ctrl+e"
+        ],
+        "command": "structured.key",
+        "args": {
+          "widgetCommand": "input.line.end"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "structured-edit/end"
+      },
+      "properties": {
+        "mode": "structured-edit",
+        "scope": "structured",
+        "keys": [
+          "end"
+        ],
+        "command": "structured.key",
+        "args": {
+          "widgetCommand": "input.line.end"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "structured-edit/left"
+      },
+      "properties": {
+        "mode": "structured-edit",
+        "scope": "structured",
+        "keys": [
+          "left"
+        ],
+        "command": "structured.key",
+        "args": {
+          "widgetCommand": "input.char.left"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "structured-edit/right"
+      },
+      "properties": {
+        "mode": "structured-edit",
+        "scope": "structured",
+        "keys": [
+          "right"
+        ],
+        "command": "structured.key",
+        "args": {
+          "widgetCommand": "input.char.right"
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "raw/app/g r"
+      },
+      "properties": {
+        "mode": "raw",
+        "keys": [
+          "g",
+          "r"
+        ],
+        "command": "structured.toggle",
+        "when": "facts.rawNormal",
+        "hint": "structured"
+      }
+    }
+  ]
+}

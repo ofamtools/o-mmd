@@ -1,6 +1,7 @@
 package workspace
 
 import (
+	"cmp"
 	"context"
 	"errors"
 	"fmt"
@@ -190,7 +191,7 @@ func (e *engine) settle(state core.State) (core.State, bool) {
 	}
 	if len(state.Modals) == 0 && (followsFocus == true || resetOnBlur == true && paneChanged) {
 		ref := rootRef("page", frame.FocusID)
-		focusMode := definitionText(definitions, ref, "focusMode")
+		focusMode := cmp.Or(e.session.paneMode(ref), definitionText(definitions, ref, "focusMode"))
 		if editMode := definitionText(definitions, ref, "editMode"); editMode != "" && e.session.propertiesEditing() {
 			focusMode = editMode
 		}

@@ -88,6 +88,10 @@ func TestDockedPropertiesEditsAndHistory(t *testing.T) {
 	if eng.session.focus.Active() != canvasPane {
 		t.Fatalf("Esc did not return to Canvas: %v", eng.session.focus.Active())
 	}
+	// Tab moves between slots in the structured editor and between panes in classic raw.
+	if err := eng.session.configure(map[string]any{"raw.structured": false}); err != nil {
+		t.Fatal(err)
+	}
 	script.Keys("V", "z", "t")
 	combined := view()
 	for _, id := range []string{"outline", "raw", "canvas", "properties"} {

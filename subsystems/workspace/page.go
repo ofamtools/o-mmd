@@ -157,13 +157,14 @@ func (p overlayPage) withNoticeText(text string) overlayPage {
 type Page struct {
 	outline    *outline
 	raw        *rawInput
+	structured *structuredEditor
 	overlays   []overlayPage
 	properties propertyPane
 	status     values.Notice
 }
 
 func newPage() Page {
-	return Page{outline: &outline{}, raw: &rawInput{}}
+	return Page{outline: &outline{}, raw: &rawInput{}, structured: &structuredEditor{}}
 }
 
 func (p Page) Open(ref values.Ref) Page {
@@ -212,6 +213,7 @@ func (p Page) Submit(target values.Ref) (values.Change, error) {
 
 func (p Page) sync(graph diagrams.Diagram, source values.Source, rebuild bool) {
 	p.raw.sync(source)
+	p.structured.sync(source)
 	if rebuild {
 		p.outline.replace(graph)
 	}
@@ -224,12 +226,15 @@ func (p Page) withGeometry(g values.Geometry, reveal bool, pair LocationPair) {
 	if reveal {
 		p.outline.reveal(pair.Location(), pair.ActiveLevel())
 	}
+	if bounds, ok := g.Bounds(pane("raw")); ok {
+		p.structured.resize(bounds.Size())
+	}
 	p.current().measure(g)
 	p.properties.measure(g)
 }
 
-func (p Page) widgets() []ui.ViewNode {
-	widgets := []ui.ViewNode{p.raw.view(), p.outline.view()}
+func (p Page) widgets(source ui.ViewNode) []ui.ViewNode {
+	widgets := []ui.ViewNode{source, p.outline.view()}
 	if node := p.properties.view(); node.Kind != "" {
 		widgets = append(widgets, node)
 	}
@@ -243,6 +248,13 @@ func newOverlay(ref, target values.Ref, s Session, keys bindingContext) (overlay
 		return overlayPage{}, err
 	}
 	layer := overlayPage{ref: ref, target: target, definition: declaration}
+	if declaration.sourceName() == "slots" {
+		slots, err := newSlotPicker(s.structuredSource())
+		if err != nil {
+			return overlayPage{}, err
+		}
+		return layer.withWidget(slots), nil
+	}
 	if declaration.sourceName() == "bindings" {
 		help, err := keys.help(s)
 		if err != nil {
@@ -280,6 +292,8 @@ func rootRef(kind, id string) values.Ref { return values.NewRef(kind, id, values
 
 func (p overlayPage) noticeText() string                          { return p.notice.Text() }
 func (p Page) outlineOffset() int                                 { return p.outline.offset() }
+func (p Page) rawView() ui.ViewNode                               { return p.raw.view() }
+func (p Page) structuredSource() *structuredEditor                { return p.structured }
 func (p Page) rawMode() string                                    { return string(p.raw.mode()) }
 func (p Page) rawNormal() bool                                    { return p.raw.normal() }
 func (p Page) rawCommand(cmd core.Command) (values.Source, bool)  { return p.raw.handle(cmd) }
