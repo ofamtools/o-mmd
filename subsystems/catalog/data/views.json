@@ -321,30 +321,39 @@
           "id": "modal",
           "kind": "overlay",
           "scope": "modal",
-          "title": "Command Palette · type to filter · enter run · esc close",
+          "title": "Command Palette · type to filter · tab args · enter run · esc back",
           "facts": {
             "isolate": true
           },
           "props": {
             "focusTrap": true,
             "isolate": true,
-            "widthPct": 68,
+            "widthPct": 86,
             "heightPct": 68
           },
           "children": [
             {
               "id": "modal.palette",
-              "kind": "picker",
-              "focusable": true,
-              "scope": "modal",
+              "kind": "vstack",
               "box": {
                 "flex": 1
               },
-              "traits": [
-                "nav",
-                "scroll",
-                "filter",
-                "select"
+              "children": [
+                {
+                  "id": "modal.palette.picker",
+                  "kind": "picker",
+                  "focusable": true,
+                  "scope": "modal",
+                  "box": {
+                    "flex": 1
+                  },
+                  "traits": [
+                    "nav",
+                    "scroll",
+                    "filter",
+                    "select"
+                  ]
+                }
               ]
             }
           ]
@@ -362,7 +371,7 @@
           "id": "modal",
           "kind": "overlay",
           "scope": "modal",
-          "title": "Active Keybindings · ↑/↓ move · h/l fold · esc/? close",
+          "title": "Active Keybindings · enter run · / filter · h/l fold · esc/? close",
           "facts": {
             "isolate": true
           },
@@ -377,6 +386,10 @@
           {
             "kind": "help",
             "id": "workflow"
+          },
+          {
+            "kind": "help",
+            "id": "filter"
           },
           {
             "kind": "help",
@@ -424,6 +437,24 @@
     {
       "ref": {
         "kind": "help",
+        "id": "filter"
+      },
+      "properties": {
+        "view": {
+          "id": "modal.help.filter",
+          "kind": "input",
+          "box": {
+            "fixedH": 1
+          },
+          "props": {
+            "placeholder": "/ to filter · key: verb: mode: scope: when: hint: section: group:"
+          }
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "help",
         "id": "workspace"
       },
       "properties": {
@@ -440,6 +471,23 @@
             "scroll",
             "fold"
           ]
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "help-labels",
+        "id": "workspace"
+      },
+      "properties": {
+        "scopes": {
+          "app": "Everywhere",
+          "canvas": "Canvas",
+          "raw": "Raw source",
+          "outline": "Outline",
+          "properties": "Properties pane",
+          "modal": "Overlay",
+          "bindings": "Bindings help"
         }
       }
     },

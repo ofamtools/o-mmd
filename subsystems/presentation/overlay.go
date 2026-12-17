@@ -1,6 +1,7 @@
 package presentation
 
 import (
+	"slices"
 	"strings"
 
 	"ofam.dev/o-mmd/subsystems/values"
@@ -57,8 +58,18 @@ func (p Page) overlayChild(template ui.ViewNode, overlay, target values.Ref, fac
 			node.Children[i] = p.overlayChild(child, overlay, target, facts)
 		}
 	}
+	return p.withPaletteEntries(node, facts)
+}
+
+// withPaletteEntries reaches the command list whether it stands alone or
+// shares a split with the argument form.
+func (p Page) withPaletteEntries(node ui.ViewNode, facts map[string]any) ui.ViewNode {
 	if node.Kind == ui.KindPicker {
-		node = p.paletteNode(node, facts)
+		return p.paletteNode(node, facts)
+	}
+	node.Children = slices.Clone(node.Children)
+	for i, child := range node.Children {
+		node.Children[i] = p.withPaletteEntries(child, facts)
 	}
 	return node
 }

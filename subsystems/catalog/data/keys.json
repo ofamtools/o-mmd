@@ -47,6 +47,20 @@
     {
       "ref": {
         "kind": "binding",
+        "id": "connect/app/:"
+      },
+      "properties": {
+        "mode": "connect",
+        "keys": [
+          ":"
+        ],
+        "command": "palette.open",
+        "hint": "cmd"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
         "id": "normal/app/g B"
       },
       "properties": {
@@ -1181,6 +1195,36 @@
     {
       "ref": {
         "kind": "binding",
+        "id": "raw/app/?"
+      },
+      "properties": {
+        "mode": "raw",
+        "keys": [
+          "?"
+        ],
+        "when": "facts.rawNormal",
+        "command": "help.toggle",
+        "hint": "bindings"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "raw/app/:"
+      },
+      "properties": {
+        "mode": "raw",
+        "keys": [
+          ":"
+        ],
+        "when": "facts.rawNormal",
+        "command": "palette.open",
+        "hint": "cmd"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
         "id": "modal/app/ctrl+c"
       },
       "properties": {
@@ -1273,7 +1317,7 @@
         "keys": [
           "tab"
         ],
-        "when": "facts.overlayWidget == \"form\"",
+        "when": "facts.overlayWidget == \"form\" && !facts.paletteHasArgs",
         "command": "form.focus.next"
       }
     },
@@ -1287,7 +1331,7 @@
         "keys": [
           "shift+tab"
         ],
-        "when": "facts.overlayWidget == \"form\"",
+        "when": "facts.overlayWidget == \"form\" && !facts.paletteHasArgs",
         "command": "form.focus.prev"
       }
     },
@@ -1301,7 +1345,7 @@
         "keys": [
           "tab"
         ],
-        "when": "facts.overlayWidget != \"form\"",
+        "when": "facts.overlayWidget != \"form\" && !facts.paletteHasArgs",
         "command": "motion.down"
       }
     },
@@ -1315,7 +1359,93 @@
         "keys": [
           "shift+tab"
         ],
-        "when": "facts.overlayWidget != \"form\"",
+        "when": "facts.overlayWidget != \"form\" && !facts.paletteHasArgs",
+        "command": "motion.up"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "modal/app/tab.palette"
+      },
+      "properties": {
+        "mode": "modal",
+        "keys": [
+          "tab"
+        ],
+        "when": "facts.paletteHasArgs",
+        "command": "palette.toggle.focus",
+        "hint": "list/args"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "modal/app/shift+tab.palette"
+      },
+      "properties": {
+        "mode": "modal",
+        "keys": [
+          "shift+tab"
+        ],
+        "when": "facts.paletteHasArgs",
+        "command": "palette.toggle.focus",
+        "hint": "list/args"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "modal/app/down.filter"
+      },
+      "properties": {
+        "mode": "modal",
+        "keys": [
+          "down"
+        ],
+        "when": "facts.editing && facts.overlayWidget != \"form\"",
+        "command": "motion.down"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "modal/app/ctrl+n.filter"
+      },
+      "properties": {
+        "mode": "modal",
+        "keys": [
+          "ctrl+n"
+        ],
+        "when": "facts.editing && facts.overlayWidget != \"form\"",
+        "command": "motion.down"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "modal/app/up.filter"
+      },
+      "properties": {
+        "mode": "modal",
+        "keys": [
+          "up"
+        ],
+        "when": "facts.editing && facts.overlayWidget != \"form\"",
+        "command": "motion.up"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "modal/app/ctrl+p.filter"
+      },
+      "properties": {
+        "mode": "modal",
+        "keys": [
+          "ctrl+p"
+        ],
+        "when": "facts.editing && facts.overlayWidget != \"form\"",
         "command": "motion.up"
       }
     },
@@ -3553,7 +3683,8 @@
           "h"
         ],
         "command": "tree.fold.out",
-        "hint": "collapse or parent"
+        "hint": "collapse or parent",
+        "when": "!facts.editing"
       }
     },
     {
@@ -3568,7 +3699,8 @@
           "l"
         ],
         "command": "tree.fold.in",
-        "hint": "expand or child"
+        "hint": "expand or child",
+        "when": "!facts.editing"
       }
     },
     {
@@ -3583,7 +3715,8 @@
           "tab"
         ],
         "command": "focus.cycle",
-        "hint": "next focus"
+        "hint": "next focus",
+        "when": "!facts.editing"
       }
     },
     {
@@ -3598,7 +3731,27 @@
           "shift+tab"
         ],
         "command": "focus.cycle.prev",
-        "hint": "previous focus"
+        "hint": "previous focus",
+        "when": "!facts.editing"
+      }
+    },
+    {
+      "ref": {
+        "kind": "binding",
+        "id": "modal/bindings/tab.filter"
+      },
+      "properties": {
+        "scope": "bindings",
+        "mode": "modal",
+        "keys": [
+          "tab"
+        ],
+        "when": "facts.editing",
+        "command": "modal.key",
+        "args": {
+          "widgetCommand": "picker.mode.cycle"
+        },
+        "hint": "match mode"
       }
     }
   ]

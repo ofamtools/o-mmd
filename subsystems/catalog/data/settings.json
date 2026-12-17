@@ -399,6 +399,64 @@
           }
         }
       }
+    },
+    {
+      "ref": {
+        "kind": "setting",
+        "id": "help.groupByVerb"
+      },
+      "properties": {
+        "value": true,
+        "description": "Group the rows of each bindings help section by verb prefix.",
+        "controls": {
+          "value": {
+            "label": "help.groupByVerb",
+            "editor": "bool",
+            "type": "bool",
+            "required": true
+          }
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "setting",
+        "id": "help.order"
+      },
+      "properties": {
+        "value": "specific-first",
+        "description": "Order of the bindings help sections.",
+        "controls": {
+          "value": {
+            "label": "help.order",
+            "editor": "enum",
+            "type": "string",
+            "choices": [
+              "specific-first",
+              "general-first"
+            ],
+            "required": true
+          }
+        }
+      }
+    },
+    {
+      "ref": {
+        "kind": "setting",
+        "id": "help.showOverridden"
+      },
+      "properties": {
+        "value": true,
+        "description": "List bindings that a more specific binding takes the key from.",
+        "controls": {
+          "value": {
+            "label": "help.showOverridden",
+            "editor": "bool",
+            "type": "bool",
+            "required": true
+          }
+        }
+      }
     }
   ]
 }

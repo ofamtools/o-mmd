@@ -21,6 +21,12 @@ func (s *Session) selectNeighbor(a invocation) error {
 
 func (s *Session) selectLocation(a invocation) error {
 	ref := a.scope()
+	if id := a.text("id"); id != "" {
+		ref = values.NewRef(a.text("kind"), id, s.pair.ActiveLevel().Path())
+		if _, ok := s.pair.ActiveLevel().Entity(ref); !ok {
+			return fmt.Errorf("%s %q does not exist", ref.Kind(), id)
+		}
+	}
 	if ref == (values.Ref{}) {
 		return fmt.Errorf("selection needs an entity reference")
 	}

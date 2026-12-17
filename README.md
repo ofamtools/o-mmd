@@ -112,7 +112,9 @@ Every mode, keybinding, theme token, and UI opt-out lives in embedded declarativ
 | `u` / `ctrl+r` | Unlimited Undo / Redo via immutable `ChangeSet` history |
 | `W` / `ctrl+s` | Save diagram to disk |
 | `X` | Open Export modal (`level`, `flatten`, `markdown`, `ommd`, `svg`, `png`, `html`) |
-| `:` / `?` / `q` | Command Palette / Help overlay / Quit |
+| `:` | Command Palette: type to filter, `tab` to the arguments form, `enter` or `ctrl+s` to run |
+| `?` | Bindings help: `/` to filter (`verb:`, `key:`, `mode:` …), `tab` for the match mode, `enter` to run a binding |
+| `q` | Quit |
 
 ### Raw Source Editor Mode (`v`) & Split View (`V`)
 

@@ -62,7 +62,6 @@ type overlayPage struct {
 	target     values.Ref
 	definition overlayDefinition
 	form       *draftForm
-	picker     *commandPicker
 	widget     overlayWidget
 	notice     values.Notice
 }
@@ -72,15 +71,16 @@ func newOverlayRef(ref values.Ref) overlayPage { return overlayPage{ref: ref} }
 func (p overlayPage) reference() values.Ref     { return p.ref }
 func (p overlayPage) scope() values.Ref         { return p.target }
 func (p overlayPage) config() overlayDefinition { return p.definition }
-func (p overlayPage) focusID() string           { return p.definition.focusTarget() }
-func (p overlayPage) modeID() string            { return p.definition.modeName() }
-func (p overlayPage) submitVerb() string        { return p.definition.submitName() }
+func (p overlayPage) focusID() string {
+	if p.widget != nil {
+		return p.widget.focusID(p.definition.focusTarget())
+	}
+	return p.definition.focusTarget()
+}
+func (p overlayPage) modeID() string     { return p.definition.modeName() }
+func (p overlayPage) submitVerb() string { return p.definition.submitName() }
 func (p overlayPage) withForm(f *draftForm) overlayPage {
 	p.form = f
-	return p
-}
-func (p overlayPage) withPicker(pk *commandPicker) overlayPage {
-	p.picker = pk
 	return p
 }
 func (p overlayPage) submitChange(target values.Ref) (values.Change, error) {
@@ -90,19 +90,23 @@ func (p overlayPage) submitChange(target values.Ref) (values.Change, error) {
 	return p.form.change(target)
 }
 func (p overlayPage) editing() bool {
-	return p.form != nil && p.form.editing() || p.picker != nil && p.picker.filtering()
+	editing, _ := p.fact("editing").(bool)
+	return editing
 }
 
 func (p overlayPage) fact(name string) any {
+	if p.widget != nil {
+		if value := p.widget.fact(name); value != nil {
+			return value
+		}
+	}
 	switch name {
 	case "overlay":
 		return p.ref.ID()
 	case "overlayWidget":
 		return p.definition.widgetKind()
 	case "editing":
-		return p.editing()
-	case "overlayQuery":
-		return p.picker != nil && p.picker.hasQuery()
+		return p.form != nil && p.form.editing()
 	case "submitRow":
 		return p.form != nil && p.form.onSubmitRow()
 	case "fieldEditable":
@@ -116,35 +120,31 @@ func (p overlayPage) view() []ui.ViewNode {
 	if p.form != nil {
 		return p.withNotice(p.form.view(p.focusID()))
 	}
-	if p.picker != nil {
-		return p.withNotice(p.picker.view(p.focusID()))
-	}
 	if p.widget != nil {
-		return p.withNotice(p.widget.View(p.focusID()))
+		return p.withNotice(p.widget.view(p.definition.focusTarget())...)
 	}
 	return nil
 }
 
-func (p overlayPage) withNotice(node ui.ViewNode) []ui.ViewNode {
+func (p overlayPage) withNotice(nodes ...ui.ViewNode) []ui.ViewNode {
 	if p.notice.Text() == "" {
-		return []ui.ViewNode{node}
+		return nodes
 	}
-	return []ui.ViewNode{node, ui.ViewNode{ID: "modal.notice", Kind: ui.KindText, Tone: p.notice.Tone(), Props: map[string]any{"text": p.notice.Text()}}}
+	return append(nodes, ui.ViewNode{ID: "modal.notice", Kind: ui.KindText, Tone: p.notice.Tone(), Props: map[string]any{"text": p.notice.Text()}})
+}
+
+func (p overlayPage) focused(node string) {
+	if p.widget != nil {
+		p.widget.focused(p.definition.focusTarget(), node)
+	}
 }
 
 func (p overlayPage) measure(geometry values.Geometry) {
-	rect, ok := geometry.Bounds(pane(p.focusID()))
-	if !ok {
-		return
-	}
-	if p.form != nil {
-		p.form.resize(rect.Size().Height)
-	}
-	if p.picker != nil {
-		p.picker.resize(rect.Size().Height)
-	}
 	if p.widget != nil {
-		p.widget.SetViewportHeight(rect.Size().Height)
+		p.widget.measure(p.definition.focusTarget(), geometry)
+	}
+	if rect, ok := geometry.Bounds(pane(p.focusID())); ok && p.form != nil {
+		p.form.resize(rect.Size().Height)
 	}
 }
 
@@ -244,8 +244,11 @@ func newOverlay(ref, target values.Ref, s Session, keys bindingContext) (overlay
 	}
 	layer := overlayPage{ref: ref, target: target, definition: declaration}
 	if declaration.sourceName() == "bindings" {
-		widget, err := keys.widget(s)
-		return layer.withWidget(widget), err
+		help, err := keys.help(s)
+		if err != nil {
+			return overlayPage{}, err
+		}
+		return layer.withWidget(help), nil
 	}
 	switch declaration.widgetKind() {
 	case "form":
@@ -255,7 +258,7 @@ func newOverlay(ref, target values.Ref, s Session, keys bindingContext) (overlay
 		}
 		layer = layer.withForm(form)
 	case "picker":
-		layer = layer.withPicker(newCommandPicker(defs.Commands()))
+		layer = layer.withWidget(newCommandPalette(defs, s.ActiveLevel()))
 	}
 	return layer, nil
 }

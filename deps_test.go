@@ -136,7 +136,7 @@ func allowedFrameworkImport(file, importPath string) bool {
 			ochazuke + "/traits", ochazuke + "/traits/filter", ochazuke + "/traits/motion",
 			ochazuke + "/traits/scroll", ochazuke + "/traits/spill", ochazuke + "/traits/viewport",
 			ochazuke + "/widgets/bindings", ochazuke + "/widgets/form", ochazuke + "/widgets/input",
-			ochazuke + "/widgets/picker", ochazuke + "/widgets/tree":
+			ochazuke + "/widgets/palette", ochazuke + "/widgets/picker", ochazuke + "/widgets/tree":
 			return true
 		}
 	}

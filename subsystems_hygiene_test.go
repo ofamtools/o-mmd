@@ -590,6 +590,11 @@ var frameworkDescriptors = map[typeID]string{
 
 	{ochazuke + "/core", "KeyQuery"}:               "detached mode, scope, and input context for native binding lookup",
 	{ochazuke + "/widgets/bindings", "HelpSource"}: "detached context descriptor for the native bindings outline",
+
+	{ochazuke + "/widgets/bindings", "HelpEntry"}:   "detached binding row returned by the native bindings outline",
+	{ochazuke + "/widgets/bindings", "HelpOptions"}: "declarative grouping and order options for the native bindings outline",
+	{ochazuke + "/widgets/palette", "Entry"}:        "detached command row consumed by the native palette",
+	{ochazuke + "/widgets/palette", "Result"}:       "detached palette command result value",
 }
 
 // The catalog alone owns these private wire types. The enumerated shapes are
@@ -817,10 +822,15 @@ func adapterField(file string, id typeID, field string) bool {
 		return id == (typeID{ochazuke + "/widgets/tree", "Model"}) && field == "Offset"
 	case "subsystems/workspace/bindings.go":
 		// The native bindings outline exposes its shared navigator as Tree.
-		return id == (typeID{ochazuke + "/widgets/bindings", "Help"}) && field == "Tree"
-	case "subsystems/workspace/picker.go":
-		return id == (typeID{ochazuke + "/widgets/picker", "Model"}) &&
-			slices.Contains([]string{"Filtering", "Query"}, field)
+		return id == (typeID{ochazuke + "/widgets/bindings", "Help"}) && field == "Tree" ||
+			id == (typeID{ochazuke + "/widgets/tree", "Model"}) && field == "MatchMode" ||
+			id == (typeID{ochazuke + "/widgets/input", "Line"}) && field == "Cursor"
+	case "subsystems/workspace/palette.go":
+		// The native palette exposes its list, argument form and settings as fields.
+		return id == (typeID{ochazuke + "/widgets/palette", "Model"}) &&
+			slices.Contains([]string{"ActiveEntry", "ActiveForm", "ChoiceResolver", "FocusForm", "Picker", "Placeholder"}, field) ||
+			id == (typeID{ochazuke + "/widgets/picker", "Model"}) && field == "Filtering" ||
+			id == (typeID{ochazuke + "/widgets/form", "Model"}) && slices.Contains([]string{"ChoiceResolver", "SubmitRow"}, field)
 	}
 	// exec.Cmd has no stream setters. Its command-local I/O wiring belongs
 	// only to the exec adapter; no state elsewhere can read these fields.
